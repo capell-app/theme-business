@@ -139,22 +139,22 @@
         "description": "Business gives quote-led trades and local-service businesses a bold, high-visibility site: state-driven emergency-availability banner, before/after proof, a numbered quote path, accreditation strips, and a review wall.",
         "screenshots": [
             {
-                "path": "docs/screenshots/business-homepage.png",
+                "path": "docs/screenshots/business-homepage.webp",
                 "alt": "Business homepage for a local-service company",
                 "caption": "Quote-led homepage with availability and proof"
             },
             {
-                "path": "docs/screenshots/business-directory.png",
+                "path": "docs/screenshots/business-directory.webp",
                 "alt": "Business services directory",
                 "caption": "Browsable service and coverage directory"
             },
             {
-                "path": "docs/screenshots/business-detail.png",
+                "path": "docs/screenshots/business-detail.webp",
                 "alt": "Business service detail page",
                 "caption": "Service detail with process and trust signals"
             },
             {
-                "path": "docs/screenshots/business-cta.png",
+                "path": "docs/screenshots/business-cta.webp",
                 "alt": "Business call-to-action page",
                 "caption": "Emergency and planned-work conversion paths"
             }

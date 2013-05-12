@@ -33,9 +33,9 @@ Evidence: [`src/BusinessThemeServiceProvider.php`](src/BusinessThemeServiceProvi
 
 Screenshot contract: `docs/screenshots.json`.
 
-![Business Homepage](docs/screenshots/business-homepage.png)
+![Business Homepage](docs/screenshots/business-homepage.webp)
 
-![Business Directory](docs/screenshots/business-directory.png)
+![Business Directory](docs/screenshots/business-directory.webp)
 
 Desktop, tablet, and mobile variants remain defined in the screenshot contract; this list groups them by workflow.
 

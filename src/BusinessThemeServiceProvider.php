@@ -64,7 +64,7 @@ final class BusinessThemeServiceProvider extends ServiceProvider
             name: 'Business',
             description: 'Bold, high-visibility conversion pages for quote-led trades and local-service businesses — plumbers, electricians, clinics, and salons. State-driven emergency-availability urgency, before/after proof, and a clear numbered path to a quote.',
             package: self::$packageName,
-            previewImage: '/vendor/capell/themes/business.png',
+            previewImage: '/vendor/capell/themes/business.webp',
             tags: ['Trades', 'Local Services', 'Service Business', 'Conversion', 'Emergency Callout'],
             bestFit: ['Plumbers and electricians', 'Local clinics and salons', 'Home-service contractors', 'Emergency business trades', 'Field-service businesses'],
             presets: [
@@ -72,7 +72,7 @@ final class BusinessThemeServiceProvider extends ServiceProvider
                     key: self::THEME_KEY,
                     name: 'Business',
                     description: 'Business visual preset: a high-visibility amber accent on a clean white surface, bold headings, and bordered cards — built for quote-led trades and local-service conversion.',
-                    previewImage: '/vendor/capell/themes/business.png',
+                    previewImage: '/vendor/capell/themes/business.webp',
                     values: [
                         'primaryColor' => '#1c2530',
                         'accentColor' => '#d97706',
@@ -98,7 +98,7 @@ final class BusinessThemeServiceProvider extends ServiceProvider
                     key: 'after-hours',
                     name: 'After Hours',
                     description: 'A dark "dispatch console" counterpart for emergency/after-hours business branding — near-black surface, the same amber accent turned into a glowing beacon, bordered cards.',
-                    previewImage: '/vendor/capell/themes/business.png',
+                    previewImage: '/vendor/capell/themes/business.webp',
                     values: [
                         'primaryColor' => '#f4f1ea',
                         'accentColor' => '#f59e0b',
