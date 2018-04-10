@@ -49,14 +49,49 @@ Desktop, tablet, and mobile variants remain defined in the screenshot contract; 
 
 ## Technical Shape
 
-- Service providers: `Capell\ThemeBusiness\BusinessThemeServiceProvider`.
-- Actions: `InstallBusinessThemeDemoAction`.
-- Command signatures: `capell:theme-business-demo`.
-- Console command classes: `BusinessDemoCommand`.
-- Manifest contributions: `admin-page: Capell\ThemeBusiness\Manifest\ThemeManagementPageContribution`.
-- Health checks: `Capell\ThemeBusiness\Health\ThemeBusinessHealthCheck`.
-- Blade views: `packages/theme-business/resources/views/components/blog-tips-rail.blade.php`, `packages/theme-business/resources/views/components/business-footer.blade.php`, `packages/theme-business/resources/views/components/business-header.blade.php`, `packages/theme-business/resources/views/components/quote-request-path.blade.php`, `packages/theme-business/resources/views/widget/accreditation-insurance-strips.blade.php`, `packages/theme-business/resources/views/widget/before-after-comparison.blade.php`, `packages/theme-business/resources/views/widget/emergency-availability-banner.blade.php`, `packages/theme-business/resources/views/widget/pricing-guide-table.blade.php`, `packages/theme-business/resources/views/widget/quote-path-stepper.blade.php`, `packages/theme-business/resources/views/widget/review-proof-wall.blade.php`, `packages/theme-business/resources/views/widget/service-area-map-grid.blade.php`, `packages/theme-business/resources/views/widget/team-on-the-road-cards.blade.php`.
-- Cache tags: `theme-business`.
+### Service providers
+
+- `Capell\ThemeBusiness\BusinessThemeServiceProvider`
+
+### Actions
+
+- `InstallBusinessThemeDemoAction`
+
+### Command signatures
+
+- `capell:theme-business-demo`
+
+### Console command classes
+
+- `BusinessDemoCommand`
+
+### Manifest contributions
+
+- `admin-page: Capell\ThemeBusiness\Manifest\ThemeManagementPageContribution`
+
+### Health checks
+
+- `Capell\ThemeBusiness\Health\ThemeBusinessHealthCheck`
+
+### Blade views
+
+- `packages/theme-business/resources/views/components/blog-tips-rail.blade.php`
+- `packages/theme-business/resources/views/components/business-footer.blade.php`
+- `packages/theme-business/resources/views/components/business-header.blade.php`
+- `packages/theme-business/resources/views/components/quote-request-path.blade.php`
+- `packages/theme-business/resources/views/widget/accreditation-insurance-strips.blade.php`
+- `packages/theme-business/resources/views/widget/before-after-comparison.blade.php`
+- `packages/theme-business/resources/views/widget/emergency-availability-banner.blade.php`
+- `packages/theme-business/resources/views/widget/pricing-guide-table.blade.php`
+- `packages/theme-business/resources/views/widget/quote-path-stepper.blade.php`
+- `packages/theme-business/resources/views/widget/review-proof-wall.blade.php`
+- `packages/theme-business/resources/views/widget/service-area-map-grid.blade.php`
+- `packages/theme-business/resources/views/widget/team-on-the-road-cards.blade.php`
+
+### Cache tags
+
+- `theme-business`
+
 
 ## Data Model
 
@@ -67,7 +102,7 @@ This theme has no schema impact. It relies on core Capell site, page, locale, an
 - Required packages: `capell-app/core`, `capell-app/theme-foundation`, `capell-app/frontend`, `capell-app/layout-builder`.
 - Admin navigation: declares `admin-page: ThemeManagementPageContribution`; each Filament page or resource controls its own navigation visibility.
 - Admin/editor extensions: none declared.
-- Permissions: none declared in `capell.json`.
+- Permissions: no package permission declarations or Shield gates detected; host access rules still apply.
 - Public routes: none declared.
 - Database changes: no package migrations declared.
 - Config: no package config files.
@@ -92,7 +127,7 @@ This theme has no schema impact. It relies on core Capell site, page, locale, an
 ## Quick Start
 
 1. Install the package: `composer require capell-app/theme-business`.
-2. No package-specific setup command or migrations are declared.
+2. See it working: run `php artisan capell:theme-business-demo`.
 3. Open `/theme-business` and confirm the public output renders without admin state.
 
 ## Next Steps
