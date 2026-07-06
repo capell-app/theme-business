@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 use Capell\Core\Facades\CapellCore;
-use Capell\ThemeStudio\Business\Support\BlogAvailability;
-use Capell\ThemeStudio\Business\Support\BookingsAvailability;
-use Capell\ThemeStudio\Business\Support\FormBuilderAvailability;
-use Capell\ThemeStudio\Business\View\Components\QuoteRequestPath;
+use Capell\ThemeBusiness\Support\BlogAvailability;
+use Capell\ThemeBusiness\Support\BookingsAvailability;
+use Capell\ThemeBusiness\Support\FormBuilderAvailability;
+use Capell\ThemeBusiness\View\Components\QuoteRequestPath;
 
 /**
  * Provider-resolved optional-integration fallbacks (Wave 5 spec step 4):

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Capell\ThemeStudio\Business\View\Components;
+namespace Capell\ThemeBusiness\View\Components;
 
-use Capell\ThemeStudio\Business\Support\BookingsAvailability;
-use Capell\ThemeStudio\Business\Support\FormBuilderAvailability;
+use Capell\ThemeBusiness\Support\BookingsAvailability;
+use Capell\ThemeBusiness\Support\FormBuilderAvailability;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 

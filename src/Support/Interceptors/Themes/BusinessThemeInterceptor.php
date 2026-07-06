@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Capell\ThemeStudio\Business\Support\Interceptors\Themes;
+namespace Capell\ThemeBusiness\Support\Interceptors\Themes;
 
 use Capell\Core\Contracts\ModelInterceptors\ThemeInterceptorInterface;
 use Capell\Core\Models\Theme;
@@ -11,7 +11,7 @@ use Capell\Core\Models\Theme;
  * Sets Business's default header/footer chrome on its own `Theme` row.
  *
  * Registered scoped to `BusinessThemeServiceProvider::THEME_KEY`, mirroring
- * `Capell\ThemeStudio\Platform\Support\Interceptors\Themes\PlatformThemeInterceptor`.
+ * `Capell\ThemePlatform\Support\Interceptors\Themes\PlatformThemeInterceptor`.
  * Business has no bespoke header/footer views of its own, so `header_file`/
  * `footer_file` point at Foundation's own default chrome components —
  * `x-capell::layout.index`'s per-theme override seam only falls through to

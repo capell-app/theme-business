@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Capell\ThemeStudio\Business\Support;
+namespace Capell\ThemeBusiness\Support;
 
 use Capell\Core\Facades\CapellCore;
 

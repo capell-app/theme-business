@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Capell\Core\Facades\CapellCore;
 use Capell\Core\ThemeStudio\Data\ThemePresetData;
 use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
-use Capell\ThemeStudio\Business\BusinessThemeServiceProvider;
+use Capell\ThemeBusiness\BusinessThemeServiceProvider;
 
 it('defines the business theme contract', function (): void {
     $definition = BusinessThemeServiceProvider::definition();

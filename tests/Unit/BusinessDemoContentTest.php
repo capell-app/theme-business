@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Capell\ThemeStudio\Business\Support\Demo\BusinessDemoContent;
+use Capell\ThemeBusiness\Support\Demo\BusinessDemoContent;
 
 /**
  * Asserts BusinessDemoContent's per-surface section ordering/types are

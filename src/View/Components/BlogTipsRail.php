@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Capell\ThemeStudio\Business\View\Components;
+namespace Capell\ThemeBusiness\View\Components;
 
-use Capell\ThemeStudio\Business\Support\BlogAvailability;
+use Capell\ThemeBusiness\Support\BlogAvailability;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
@@ -13,7 +13,7 @@ use Illuminate\View\Component;
  * rail: a real PHP class component that decides, at render time, whether
  * `capell-app/blog` is installed. When it is not, this component renders
  * nothing at all (an empty rail is worse than no rail) rather than a
- * generic empty-state placeholder — see `Capell\ThemeStudio\Business\Support\BlogAvailability`.
+ * generic empty-state placeholder — see `Capell\ThemeBusiness\Support\BlogAvailability`.
  */
 final class BlogTipsRail extends Component
 {

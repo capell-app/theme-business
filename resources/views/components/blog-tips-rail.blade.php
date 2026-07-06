@@ -1,7 +1,7 @@
 {{--
     Renders nothing when the optional blog package is not installed or
     there are no items — decided by
-    `Capell\ThemeStudio\Business\View\Components\BlogTipsRail`'s constructor,
+    `Capell\ThemeBusiness\View\Components\BlogTipsRail`'s constructor,
     never by this Blade file.
 --}}
 @if ($available)

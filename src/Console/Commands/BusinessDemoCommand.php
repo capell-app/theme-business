@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Capell\ThemeStudio\Business\Console\Commands;
+namespace Capell\ThemeBusiness\Console\Commands;
 
 use Capell\FoundationTheme\Data\ThemeDemoInstallData;
-use Capell\ThemeStudio\Business\Actions\InstallBusinessThemeDemoAction;
+use Capell\ThemeBusiness\Actions\InstallBusinessThemeDemoAction;
 use Illuminate\Console\Command;
 
 final class BusinessDemoCommand extends Command

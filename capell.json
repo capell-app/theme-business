@@ -12,7 +12,7 @@
         "tier": "premium",
         "bundle": "themes"
     },
-    "namespace": "Capell\\ThemeStudio\\Business",
+    "namespace": "Capell\\ThemeBusiness",
     "surfaces": ["frontend"],
     "dependencies": {
         "requires": [
@@ -27,9 +27,7 @@
     "providers": {
         "metadata": [],
         "install": [],
-        "runtime": [
-            "Capell\\ThemeStudio\\Business\\BusinessThemeServiceProvider"
-        ],
+        "runtime": ["Capell\\ThemeBusiness\\BusinessThemeServiceProvider"],
         "admin": [],
         "frontend": []
     },

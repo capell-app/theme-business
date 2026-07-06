@@ -16,18 +16,18 @@
     },
     "autoload": {
         "psr-4": {
-            "Capell\\ThemeStudio\\Business\\": "src/"
+            "Capell\\ThemeBusiness\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Capell\\ThemeStudio\\Business\\Tests\\": "tests/"
+            "Capell\\ThemeBusiness\\Tests\\": "tests/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Capell\\ThemeStudio\\Business\\BusinessThemeServiceProvider"
+                "Capell\\ThemeBusiness\\BusinessThemeServiceProvider"
             ]
         },
         "branch-alias": {

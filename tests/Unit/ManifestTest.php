@@ -40,7 +40,7 @@ it('registers its own runtime service provider', function (): void {
 
     throw_unless(is_array($runtimeProviders), RuntimeException::class, 'Expected providers.runtime to be an array.');
 
-    expect($runtimeProviders)->toContain('Capell\ThemeStudio\Business\\BusinessThemeServiceProvider');
+    expect($runtimeProviders)->toContain('Capell\ThemeBusiness\\BusinessThemeServiceProvider');
 });
 
 it('requires theme-foundation and layout-builder', function (): void {

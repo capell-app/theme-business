@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Capell\ThemeStudio\Business\Enums;
+namespace Capell\ThemeBusiness\Enums;
 
-use Capell\ThemeStudio\Business\BusinessThemeServiceProvider;
+use Capell\ThemeBusiness\BusinessThemeServiceProvider;
 
 /**
  * Business's own bespoke layout-builder widget component keys.
@@ -12,7 +12,7 @@ use Capell\ThemeStudio\Business\BusinessThemeServiceProvider;
  * Registered against the shared, cross-package
  * `Capell\Core\Support\Renderables\RenderableRegistry` (type
  * `layout-widget`) by {@see BusinessThemeServiceProvider}, mirroring the
- * pattern established by `Capell\ThemeStudio\Platform\Enums\WidgetComponentEnum`
+ * pattern established by `Capell\ThemePlatform\Enums\WidgetComponentEnum`
  * for the reference layout-native theme conversion.
  *
  * These eight are Business's Part 2 §E signature widgets for the

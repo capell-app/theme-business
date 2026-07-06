@@ -13,9 +13,9 @@ use Capell\FoundationTheme\Providers\FoundationThemeServiceProvider;
 use Capell\FoundationTheme\Support\Demo\ThemeDemoPageInstaller;
 use Capell\LayoutBuilder\Models\Widget;
 use Capell\LayoutBuilder\Support\Creator\WidgetCreator;
-use Capell\ThemeStudio\Business\BusinessThemeServiceProvider;
-use Capell\ThemeStudio\Business\Enums\WidgetComponentEnum;
-use Capell\ThemeStudio\Business\Support\Demo\BusinessDemoContent;
+use Capell\ThemeBusiness\BusinessThemeServiceProvider;
+use Capell\ThemeBusiness\Enums\WidgetComponentEnum;
+use Capell\ThemeBusiness\Support\Demo\BusinessDemoContent;
 use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\View;
 

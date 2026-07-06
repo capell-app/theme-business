@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Capell\ThemeStudio\Business\Support\Demo;
+namespace Capell\ThemeBusiness\Support\Demo;
 
 use Capell\Core\Enums\LayoutEnum;
 use Capell\Core\Enums\PageTypeEnum;
 use Capell\FoundationTheme\Contracts\ProvidesThemeDemoContent;
 use Capell\FoundationTheme\Support\Demo\ThemeDemoMedia;
 use Capell\FoundationTheme\Support\Demo\ThemeDemoPageDefinition;
-use Capell\ThemeStudio\Business\Enums\WidgetComponentEnum;
+use Capell\ThemeBusiness\Enums\WidgetComponentEnum;
 
 /**
  * Complete, vertical-authentic demo content for the Business theme: a

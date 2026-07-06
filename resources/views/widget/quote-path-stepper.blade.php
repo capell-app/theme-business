@@ -2,7 +2,7 @@
     /**
      * quote-path-stepper — a numbered "how to get a quote" flow. The final
      * step's CTA is the provider-resolved
-     * `Capell\ThemeStudio\Business\View\Components\QuoteRequestPath` component
+     * `Capell\ThemeBusiness\View\Components\QuoteRequestPath` component
      * (form-builder / bookings / mailto fallback — see that class's
      * docblock), never a static link, and never decided from this `@php`
      * block itself.

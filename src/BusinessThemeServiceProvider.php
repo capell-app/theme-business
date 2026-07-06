@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Capell\ThemeStudio\Business;
+namespace Capell\ThemeBusiness;
 
 use Capell\Core\Data\RenderableDefinitionData;
 use Capell\Core\Data\VendorAssetData;
@@ -16,9 +16,9 @@ use Capell\Core\ThemeStudio\Data\ThemePresetData;
 use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
 use Capell\FoundationTheme\Support\Editor\StandardThemeEditorSchema;
 use Capell\FoundationTheme\Support\Providers\RegistersLayoutNativeThemeDefaults;
-use Capell\ThemeStudio\Business\Console\Commands\BusinessDemoCommand;
-use Capell\ThemeStudio\Business\Enums\WidgetComponentEnum;
-use Capell\ThemeStudio\Business\Support\Interceptors\Themes\BusinessThemeInterceptor;
+use Capell\ThemeBusiness\Console\Commands\BusinessDemoCommand;
+use Capell\ThemeBusiness\Enums\WidgetComponentEnum;
+use Capell\ThemeBusiness\Support\Interceptors\Themes\BusinessThemeInterceptor;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 use Override;
@@ -26,7 +26,7 @@ use Override;
 /**
  * Definition-only, layout-native theme provider for Business — the
  * service-business (quote-led trades and local services) vertical theme,
- * modelled on `Capell\ThemeStudio\Platform\PlatformThemeServiceProvider`.
+ * modelled on `Capell\ThemePlatform\PlatformThemeServiceProvider`.
  * Registers a `ThemeDefinitionData`, the shared `header`/`footer` layout
  * areas, and eight bespoke `capell.widget.business.*` widgets (Part 2 §E).
  * It registers no `ThemeRenderer` or section renderers, so every public
@@ -147,12 +147,12 @@ final class BusinessThemeServiceProvider extends ServiceProvider
         // Class-based Blade components (QuoteRequestPath, BlogTipsRail) live
         // under their own PHP namespace and need a *component* namespace
         // registration (resolves `<x-capell-theme-business::quote-request-path>`
-        // to `Capell\ThemeStudio\Business\View\Components\QuoteRequestPath`),
+        // to `Capell\ThemeBusiness\View\Components\QuoteRequestPath`),
         // distinct from the anonymous-view-component namespace above —
         // mirrors FoundationThemeServiceProvider's
         // `Blade::componentNamespace('Capell\FoundationTheme\View\Components', 'capell-theme-foundation')`
         // registration for the same reason.
-        Blade::componentNamespace('Capell\\ThemeStudio\\Business\\View\\Components', 'capell-theme-business');
+        Blade::componentNamespace('Capell\\ThemeBusiness\\View\\Components', 'capell-theme-business');
 
         $this->registerVendorCssAssets();
         $this->registerLayoutAreas();

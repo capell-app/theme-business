@@ -1,6 +1,6 @@
 {{--
     Renders one of three provider-resolved quote-request paths, decided by
-    `Capell\ThemeStudio\Business\View\Components\QuoteRequestPath`'s
+    `Capell\ThemeBusiness\View\Components\QuoteRequestPath`'s
     constructor (never by this Blade file, and never by an `@php` block —
     see that class's docblock). `$path` is one of "form", "bookings", or
     "mailto".
