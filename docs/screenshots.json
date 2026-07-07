@@ -190,7 +190,7 @@
             "useCase": "Business conversion preview",
             "package": "theme-business",
             "scenario": "frontend-page",
-            "waitFor": ".content-component",
+            "waitFor": "#contact-form",
             "colorSchemes": ["light"],
             "viewport": "desktop",
             "fullPage": true
@@ -209,7 +209,7 @@
             "useCase": "Business conversion preview",
             "package": "theme-business",
             "scenario": "frontend-page",
-            "waitFor": ".content-component",
+            "waitFor": "#contact-form",
             "colorSchemes": ["light"],
             "viewport": "tablet",
             "fullPage": true
@@ -228,7 +228,7 @@
             "useCase": "Business conversion preview",
             "package": "theme-business",
             "scenario": "frontend-page",
-            "waitFor": ".content-component",
+            "waitFor": "#contact-form",
             "colorSchemes": ["light"],
             "viewport": "mobile",
             "fullPage": true

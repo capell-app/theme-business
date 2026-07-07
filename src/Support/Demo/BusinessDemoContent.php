@@ -188,10 +188,10 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
         return new ThemeDemoPageDefinition(
             surface: 'homepage',
             name: self::BRAND . ' Home',
-            title: self::BRAND . ' — Fast, licensed plumbing and electrical businesss',
+            title: self::BRAND . ' — Fast, licensed plumbing and electrical businesses',
             slug: 'theme-' . $themeKey,
             content: $this->prose(
-                'Plumbing and electrical businesss you can trust',
+                'Plumbing and electrical businesses you can trust',
                 'Rapid Response Plumbing & Electrical sends licensed, insured technicians to homes and businesses across the region, same day, most days within the hour.',
             ),
             renderData: [
@@ -651,7 +651,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
         return [
             'brand' => self::BRAND,
             'brandName' => self::BRAND,
-            'summary' => 'Licensed, insured plumbing and electrical businesss across the region, same day, most days within the hour.',
+            'summary' => 'Licensed, insured plumbing and electrical businesses across the region, same day, most days within the hour.',
             'items' => $columns,
             'columns' => $columns,
         ];
