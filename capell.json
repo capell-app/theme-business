@@ -105,7 +105,15 @@
             "queueInvalidation": false
         }
     },
-    "healthChecks": [],
+    "healthChecks": [
+        {
+            "key": "theme-business.package-health",
+            "label": "Business package surfaces, providers, and install health are discoverable by Diagnostics.",
+            "class": "Capell\\ThemeBusiness\\Health\\ThemeBusinessHealthCheck",
+            "severity": "critical",
+            "surface": "frontend"
+        }
+    ],
     "commercial": {
         "proposedLicense": "paid",
         "requestedCertification": "first-party",
