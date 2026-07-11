@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Capell\ThemeBusiness\Support;
 
-use Capell\Core\Facades\CapellCore;
+use Capell\FoundationTheme\Contracts\OptionalExtensionAvailability;
 
 /**
  * Provider-resolved availability check for the optional `capell-app/blog`
@@ -24,6 +24,7 @@ final class BlogAvailability
 
     public static function check(): bool
     {
-        return CapellCore::isPackageInstalled(self::PACKAGE_NAME);
+        return resolve(OptionalExtensionAvailability::class)
+            ->packageAvailable(self::PACKAGE_NAME);
     }
 }
