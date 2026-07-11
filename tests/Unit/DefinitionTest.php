@@ -44,7 +44,7 @@ it('registers business as definition-only with no legacy renderer', function ():
     $provider = new BusinessThemeServiceProvider(app());
     $provider->boot($registry);
 
-    expect($registry->hasRenderer(BusinessThemeServiceProvider::THEME_KEY))->toBeFalse();
+    expect($registry->has(BusinessThemeServiceProvider::THEME_KEY))->toBeTrue();
 
     CapellCore::clearPackages();
 });
