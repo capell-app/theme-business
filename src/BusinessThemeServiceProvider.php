@@ -1,0 +1,244 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Capell\ThemeBusiness;
+
+use Capell\Core\Data\RenderableDefinitionData;
+use Capell\Core\Data\VendorAssetData;
+use Capell\Core\Enums\FrontendRuntime;
+use Capell\Core\Enums\VendorAssetEnum;
+use Capell\Core\Facades\CapellCore;
+use Capell\Core\Models\Theme;
+use Capell\Core\Support\Renderables\RenderableRegistry;
+use Capell\Core\ThemeStudio\Data\ThemeDefinitionData;
+use Capell\Core\ThemeStudio\Data\ThemePresetData;
+use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
+use Capell\FoundationTheme\Support\Editor\StandardThemeEditorSchema;
+use Capell\FoundationTheme\Support\Providers\RegistersLayoutNativeThemeDefaults;
+use Capell\ThemeBusiness\Console\Commands\BusinessDemoCommand;
+use Capell\ThemeBusiness\Enums\WidgetComponentEnum;
+use Capell\ThemeBusiness\Support\Interceptors\Themes\BusinessThemeInterceptor;
+use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\ServiceProvider;
+use Override;
+
+/**
+ * Definition-only, layout-native theme provider for Business — the
+ * service-business (quote-led trades and local services) vertical theme,
+ * modelled on `Capell\ThemePlatform\PlatformThemeServiceProvider`.
+ * Registers a `ThemeDefinitionData`, the shared `header`/`footer` layout
+ * areas, and eight bespoke `capell.widget.business.*` widgets (Part 2 §E).
+ * It registers no `ThemeRenderer` or section renderers, so every public
+ * surface renders through the shared `x-capell::layout` + layout-builder
+ * container pipeline instead of a theme-owned page shell.
+ *
+ * Two Theme Studio presets (Wave 5 spec): `business` (high-vis accent, bold
+ * headings, bordered cards, light surface) and `after-hours` (dark dispatch
+ * console — the "closed"/emergency-hours counterpart). Layout-native themes
+ * render entirely through Layout Builder widgets, so each signature widget declares
+ * its >= 2 variants by branching on a payload `variant` key instead — see
+ * each `resources/views/widget/*.blade.php` file's own docblock for its
+ * specific variant pair, mirroring `LiquidGlassThemeServiceProvider`'s
+ * documented approach for the same constraint.
+ */
+final class BusinessThemeServiceProvider extends ServiceProvider
+{
+    use RegistersLayoutNativeThemeDefaults;
+
+    public const string THEME_KEY = 'business';
+
+    public static string $packageName = 'capell-app/theme-business';
+
+    public static function definition(): ThemeDefinitionData
+    {
+        return new ThemeDefinitionData(
+            key: self::THEME_KEY,
+            name: 'Business',
+            description: 'Bold, high-visibility conversion pages for quote-led trades and local-service businesses — plumbers, electricians, clinics, and salons. State-driven emergency-availability urgency, before/after proof, and a clear numbered path to a quote.',
+            package: self::$packageName,
+            previewImage: '/vendor/capell/themes/business.png',
+            tags: ['Trades', 'Local Services', 'Service Business', 'Conversion', 'Emergency Callout'],
+            bestFit: ['Plumbers and electricians', 'Local clinics and salons', 'Home-service contractors', 'Emergency business trades', 'Field-service businesses'],
+            presets: [
+                new ThemePresetData(
+                    key: self::THEME_KEY,
+                    name: 'Business',
+                    description: 'Business visual preset: a high-visibility amber accent on a clean white surface, bold headings, and bordered cards — built for quote-led trades and local-service conversion.',
+                    previewImage: '/vendor/capell/themes/business.png',
+                    values: [
+                        'primaryColor' => '#1c2530',
+                        'accentColor' => '#d97706',
+                        'neutralColor' => '#1c2530',
+                        'surfaceColor' => '#ffffff',
+                        'foregroundColor' => '#1c2530',
+                        'headingFont' => 'sora',
+                        'bodyFont' => 'inter',
+                        'spacing' => 'balanced',
+                        'alignment' => 'left',
+                        'cardStyle' => 'bordered',
+                        'navigationStyle' => 'prominent',
+                        'layoutPresentation' => 'structured',
+                        'motionIntensity' => 'subtle',
+                        'mediaTreatment' => 'natural',
+                        'radius' => 'md',
+                        'headingScale' => 'expressive',
+                        'cardDensity' => 'comfortable',
+                    ],
+                ),
+                new ThemePresetData(
+                    key: 'after-hours',
+                    name: 'After Hours',
+                    description: 'A dark "dispatch console" counterpart for emergency/after-hours business branding — near-black surface, the same amber accent turned into a glowing beacon, bordered cards.',
+                    previewImage: '/vendor/capell/themes/business.png',
+                    values: [
+                        'primaryColor' => '#f4f1ea',
+                        'accentColor' => '#f59e0b',
+                        'neutralColor' => '#11151b',
+                        'surfaceColor' => '#0d1117',
+                        'foregroundColor' => '#f4f1ea',
+                        'headingFont' => 'sora',
+                        'bodyFont' => 'inter',
+                        'spacing' => 'balanced',
+                        'alignment' => 'left',
+                        'cardStyle' => 'bordered',
+                        'navigationStyle' => 'prominent',
+                        'layoutPresentation' => 'structured',
+                        'motionIntensity' => 'subtle',
+                        'mediaTreatment' => 'natural',
+                        'radius' => 'md',
+                        'headingScale' => 'expressive',
+                        'cardDensity' => 'comfortable',
+                    ],
+                ),
+            ],
+            assets: ['css' => 'vendor/capell/themes/business.css'],
+            runtime: FrontendRuntime::Blade,
+            extends: 'default',
+            frontend: [
+                'editor' => StandardThemeEditorSchema::definition(),
+            ],
+        );
+    }
+
+    #[Override]
+    public function register(): void {}
+
+    public function boot(ThemeRegistry $registry): void
+    {
+        if ($this->app->runningInConsole()) {
+            $this->commands([BusinessDemoCommand::class]);
+        }
+
+        if (! CapellCore::isPackageInstalled(self::$packageName)) {
+            return;
+        }
+
+        $this->loadTranslationsFrom(__DIR__ . '/../resources/lang', 'capell-theme-business');
+
+        // See RegistersLayoutNativeThemeDefaults::registerThemeViewNamespace()'s
+        // docblock for why this theme needs both a plain view namespace AND
+        // an anonymous-component namespace registered for the same views —
+        // mirrors PlatformThemeServiceProvider's identical registration.
+        $this->registerThemeViewNamespace('capell-theme-business', __DIR__ . '/../resources/views');
+
+        // Class-based Blade components (QuoteRequestPath, BlogTipsRail) live
+        // under their own PHP namespace and need a *component* namespace
+        // registration (resolves `<x-capell-theme-business::quote-request-path>`
+        // to `Capell\ThemeBusiness\View\Components\QuoteRequestPath`),
+        // distinct from the anonymous-view-component namespace above —
+        // mirrors FoundationThemeServiceProvider's
+        // `Blade::componentNamespace('Capell\FoundationTheme\View\Components', 'capell-theme-foundation')`
+        // registration for the same reason.
+        Blade::componentNamespace('Capell\\ThemeBusiness\\View\\Components', 'capell-theme-business');
+
+        $this->registerVendorCssAssets();
+        $this->registerLayoutAreas();
+        $this->registerBespokeWidgetRenderables();
+        $this->registerModelInterceptors();
+
+        // Definition-only registration: this theme ships no ThemeRenderer or
+        // section renderers. Public pages render through the shared
+        // `x-capell::layout` + layout-builder container pipeline instead of a
+        // theme-owned page shell.
+        $registry->register(definition: self::definition());
+    }
+
+    private function registerVendorCssAssets(): void
+    {
+        CapellCore::registerVendorAsset(new VendorAssetData(
+            type: VendorAssetEnum::TailwindImport,
+            value: 'resources/css/theme-business.css',
+            packageName: self::$packageName,
+            condition: 'theme-css:business',
+        ));
+        CapellCore::registerVendorAsset(VendorAssetData::tailwindSource('resources/views/**/*.blade.php', self::$packageName));
+    }
+
+    /**
+     * Registers this theme's own layout-builder areas: `header` and
+     * `footer`, via `RegistersLayoutNativeThemeDefaults::registerStandardLayoutAreas()`.
+     * Business renders through Foundation's own shared header/footer chrome
+     * — no bespoke chrome views of its own, unlike Platform; its
+     * differentiation lives in the eight bespoke widgets and the
+     * state-driven urgency mechanic instead. `registerModelInterceptors()`
+     * still points `header_file`/`footer_file` at Foundation's default
+     * components explicitly, since `x-capell::layout.index`'s fallback to
+     * those defaults only fires when a freshly-seeded layout-native Theme's
+     * `header`/`footer` layout meta is null, which is not guaranteed
+     * without this seam (see `BusinessThemeInterceptor`).
+     */
+    private function registerLayoutAreas(): void
+    {
+        $this->registerStandardLayoutAreas();
+    }
+
+    /**
+     * Sets `header_file`/`footer_file` on this theme's `Theme` row so public
+     * pages render Foundation's default header/footer chrome, mirroring
+     * `PlatformThemeServiceProvider::registerModelInterceptors()`.
+     */
+    private function registerModelInterceptors(): void
+    {
+        CapellCore::registerModelInterceptor(Theme::class, interceptorClass: BusinessThemeInterceptor::class, key: self::THEME_KEY);
+    }
+
+    /**
+     * Registers Business's eight bespoke layout-builder widget component
+     * keys (`capell.widget.business.*`) against the shared
+     * `RenderableRegistry`, mirroring
+     * `PlatformThemeServiceProvider::registerBespokeWidgetRenderables()`.
+     *
+     * Defensive registration, NOT graceful degradation at render time: each
+     * blade target is only registered if `view()->exists()` for it.
+     */
+    private function registerBespokeWidgetRenderables(): void
+    {
+        $registry = resolve(RenderableRegistry::class);
+
+        $blade = [
+            WidgetComponentEnum::ServiceAreaMapGrid->value => 'capell-theme-business::widget.service-area-map-grid',
+            WidgetComponentEnum::BeforeAfterComparison->value => 'capell-theme-business::widget.before-after-comparison',
+            WidgetComponentEnum::EmergencyAvailabilityBanner->value => 'capell-theme-business::widget.emergency-availability-banner',
+            WidgetComponentEnum::QuotePathStepper->value => 'capell-theme-business::widget.quote-path-stepper',
+            WidgetComponentEnum::AccreditationInsuranceStrips->value => 'capell-theme-business::widget.accreditation-insurance-strips',
+            WidgetComponentEnum::ReviewProofWall->value => 'capell-theme-business::widget.review-proof-wall',
+            WidgetComponentEnum::PricingGuideTable->value => 'capell-theme-business::widget.pricing-guide-table',
+            WidgetComponentEnum::TeamOnTheRoadCards->value => 'capell-theme-business::widget.team-on-the-road-cards',
+        ];
+
+        foreach (WidgetComponentEnum::cases() as $widgetComponent) {
+            $bladeView = $blade[$widgetComponent->value];
+
+            if (! view()->exists($bladeView)) {
+                continue;
+            }
+
+            $registry->register(new RenderableDefinitionData(
+                key: $widgetComponent->value,
+                type: 'layout-widget',
+                blade: $bladeView,
+            ));
+        }
+    }
+}

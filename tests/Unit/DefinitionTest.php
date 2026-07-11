@@ -1,0 +1,50 @@
+<?php
+
+declare(strict_types=1);
+
+use Capell\Core\Facades\CapellCore;
+use Capell\Core\ThemeStudio\Data\ThemePresetData;
+use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
+use Capell\ThemeBusiness\BusinessThemeServiceProvider;
+
+it('defines the business theme contract', function (): void {
+    $definition = BusinessThemeServiceProvider::definition();
+
+    expect($definition->package)->toBe('capell-app/theme-business')
+        ->and($definition->key)->toBe(BusinessThemeServiceProvider::THEME_KEY)
+        ->and($definition->name)->toBe('Business')
+        ->and($definition->extends)->toBe('default')
+        ->and($definition->runtime->value)->toBe('blade')
+        ->and($definition->presets)->toHaveCount(2);
+});
+
+it('declares the business and after-hours presets with distinct surface colours', function (): void {
+    $definition = BusinessThemeServiceProvider::definition();
+
+    $presetKeys = collect($definition->presets)->map(fn ($preset) => $preset->key)->all();
+
+    expect($presetKeys)->toBe(['business', 'after-hours']);
+
+    $callOutPreset = collect($definition->presets)->firstWhere('key', 'business');
+    $afterHoursPreset = collect($definition->presets)->firstWhere('key', 'after-hours');
+
+    throw_unless($callOutPreset instanceof ThemePresetData, RuntimeException::class, 'Expected a "business" preset.');
+    throw_unless($afterHoursPreset instanceof ThemePresetData, RuntimeException::class, 'Expected an "after-hours" preset.');
+
+    expect($callOutPreset->values['surfaceColor'])->toBe('#ffffff')
+        ->and($afterHoursPreset->values['surfaceColor'])->toBe('#0d1117')
+        ->and($callOutPreset->values['surfaceColor'])->not->toBe($afterHoursPreset->values['surfaceColor']);
+});
+
+it('registers business as definition-only with no legacy renderer', function (): void {
+    CapellCore::clearPackages();
+    CapellCore::forcePackageInstalled(BusinessThemeServiceProvider::$packageName);
+
+    $registry = new ThemeRegistry;
+    $provider = new BusinessThemeServiceProvider(app());
+    $provider->boot($registry);
+
+    expect($registry->has(BusinessThemeServiceProvider::THEME_KEY))->toBeTrue();
+
+    CapellCore::clearPackages();
+});
