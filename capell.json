@@ -13,7 +13,9 @@
         "bundle": "themes"
     },
     "namespace": "Capell\\ThemeBusiness",
-    "surfaces": ["frontend"],
+    "surfaces": [
+        "frontend"
+    ],
     "dependencies": {
         "requires": [
             "capell-app/core",
@@ -31,7 +33,9 @@
     "providers": {
         "metadata": [],
         "install": [],
-        "runtime": ["Capell\\ThemeBusiness\\BusinessThemeServiceProvider"],
+        "runtime": [
+            "Capell\\ThemeBusiness\\BusinessThemeServiceProvider"
+        ],
         "admin": [],
         "frontend": []
     },
@@ -40,7 +44,9 @@
             "type": "admin-page",
             "class": "Capell\\ThemeBusiness\\Manifest\\ThemeManagementPageContribution",
             "pageClass": "Capell\\Marketplace\\Filament\\Pages\\ThemeExtensionPage",
-            "pageParameters": { "themeKey": "business" },
+            "pageParameters": {
+                "themeKey": "business"
+            },
             "labelKey": "capell-marketplace::marketplace.theme_extension.management_entry_label"
         }
     ],
@@ -53,12 +59,19 @@
         "install": null,
         "setup": null,
         "demo": "capell:theme-business-demo",
-        "demoParams": ["url", "languages", "sites"],
+        "demoParams": [
+            "url",
+            "languages",
+            "sites"
+        ],
         "doctor": null
     },
     "settings": [],
     "permissions": [],
-    "capabilities": ["theme-business", "theme-business-frontend"],
+    "capabilities": [
+        "theme-business",
+        "theme-business-frontend"
+    ],
     "security": {
         "riskTier": "low",
         "publicSurface": {
@@ -95,23 +108,38 @@
     "performance": {
         "criticalCss": {
             "required": true,
-            "parityViewports": ["mobile", "tablet", "desktop"]
+            "parityViewports": [
+                "mobile",
+                "tablet",
+                "desktop"
+            ]
         },
         "frontendRenderBudgetMs": 20,
         "adminQueryBudget": 0,
-        "cacheTags": ["theme-business"],
+        "cacheTags": [
+            "theme-business"
+        ],
         "cacheSafety": {
             "cacheable": false,
-            "variesBy": ["site", "locale"],
+            "variesBy": [
+                "site",
+                "locale"
+            ],
             "sensitiveOutput": false,
             "invalidationSources": [
                 {
                     "model": "Capell\\Core\\Models\\Layout",
-                    "events": ["saved", "deleted"]
+                    "events": [
+                        "saved",
+                        "deleted"
+                    ]
                 },
                 {
                     "model": "Capell\\LayoutBuilder\\Models\\Widget",
-                    "events": ["saved", "deleted"]
+                    "events": [
+                        "saved",
+                        "deleted"
+                    ]
                 }
             ],
             "queueInvalidation": false
@@ -152,17 +180,15 @@
                 "caption": "Service detail with process and trust signals"
             },
             {
-                "path": "docs/screenshots/business-contact.png",
-                "alt": "Business quote request page",
-                "caption": "Conversion-focused quote request"
-            },
-            {
                 "path": "docs/screenshots/business-cta.png",
                 "alt": "Business call-to-action page",
                 "caption": "Emergency and planned-work conversion paths"
             }
         ],
-        "categories": ["frontend", "themes"]
+        "categories": [
+            "frontend",
+            "themes"
+        ]
     },
     "extends": "default",
     "themeKey": "business"
