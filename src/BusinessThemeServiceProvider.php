@@ -36,9 +36,7 @@ use Override;
  * Two Theme Studio presets (Wave 5 spec): `business` (high-vis accent, bold
  * headings, bordered cards, light surface) and `after-hours` (dark dispatch
  * console — the "closed"/emergency-hours counterpart). Layout-native themes
- * have no `VariantViewSectionRenderer` sidecar-view seam (see
- * `PhotographyThemeServiceProvider::sectionRenderers()` for that classic-pattern
- * mechanism, which does not apply here), so each signature widget declares
+ * render entirely through Layout Builder widgets, so each signature widget declares
  * its >= 2 variants by branching on a payload `variant` key instead — see
  * each `resources/views/widget/*.blade.php` file's own docblock for its
  * specific variant pair, mirroring `LiquidGlassThemeServiceProvider`'s
