@@ -1,65 +1,114 @@
-# Business Theme
+# Business
 
-## What This Extension Adds
+<!-- prettier-ignore-start -->
 
-Business is a Premium Capell theme with no schema impact for quote-driven trades and local-service businesses. It extends Foundation (default) and registers the business theme key.
+## What This Plugin Adds
 
-- Composer package: **capell-app/theme-business**
-- Namespace: **Capell\ThemeBusiness**
-- Provider: **Capell\ThemeBusiness\BusinessThemeServiceProvider**
-- Required packages: Core, Foundation Theme, Frontend, and Layout Builder
-- Optional integrations: Blog and Form Builder
+Business is an **Available**, **No schema impact** Capell theme in the **Capell Themes** product group. It ships as `capell-app/theme-business` and extends these surfaces: frontend.
 
-The package adds a Theme Studio definition, public presentation, widgets, and Layout Builder containers. It has no package migrations, settings migrations, or setup command.
+Business is a conversion-led theme for quote-driven trades and local-service businesses: state-driven emergency-availability urgency, before/after proof, and a clear path to a quote.
+
+After install, admins can select the theme through the core theme management surface. Editors keep using normal Capell content workflows while the package controls public presentation.
+
+Status details:
+
+- Status: Available
+- Tier: premium
+- Bundle: themes
+- Composer package: `capell-app/theme-business`
+- Namespace: `Capell\ThemeBusiness`
+- Theme key: `business`
+
+## Why It Matters
+
+**For developers:** The package gives developers package-owned service providers, Actions, and Blade views instead of pushing this behaviour into core or application code.
+
+**For teams:** Conversion-first theme for plumbers, electricians, and local-service trades.
 
 ## Screens And Workflow
 
-Screenshot contract: [docs/screenshots.json](docs/screenshots.json).
+Screenshot contract: `docs/screenshots.json`.
 
-The Rapid Response Plumbing & Electrical demo covers the homepage, service directory, job detail, contact page, and desktop/tablet/mobile states.
+![Business Homepage](docs/screenshots/business-homepage.png)
+
+![Business Directory](docs/screenshots/business-directory.png)
+
+- Business Homepage (frontend, required).
+- Business Homepage - Tablet (frontend, optional).
+- Business Homepage - Mobile (frontend, optional).
+- Business Directory (frontend, required).
+- Business Directory - Tablet (frontend, optional).
+- Business Directory - Mobile (frontend, optional).
+- Business Detail (frontend, required).
+- Business Detail - Tablet (frontend, optional).
+- Business Detail - Mobile (frontend, optional).
+- Business Contact form (frontend, required).
+- Business Contact form - Tablet (frontend, optional).
+- Business Contact form - Mobile (frontend, optional).
+- Business Empty state (frontend, optional).
+- Business Empty state - Tablet (frontend, optional).
+- Business Empty state - Mobile (frontend, optional).
+- Business 404 (frontend, optional).
+- Business 404 - Tablet (frontend, optional).
+- Business 404 - Mobile (frontend, optional).
+- Business Get started (frontend, required).
+- Business Get started - Tablet (frontend, optional).
+- Business Get started - Mobile (frontend, optional).
 
 ## Technical Shape
 
-- Theme key: business; extends Foundation (default).
-- Demo command: **capell:theme-business-demo**.
-- The provider registers the public definition, widgets, header/footer chrome, and Layout Builder containers.
-- It uses Foundation-native layouts and shared Layout Builder rendering rather than a package-owned renderer.
-- Cache tag: **theme-business**.
+- Service providers: `Capell\ThemeBusiness\BusinessThemeServiceProvider`.
+- Actions: `InstallBusinessThemeDemoAction`.
+- Command signatures: `capell:theme-business-demo`.
+- Console command classes: `BusinessDemoCommand`.
+- Health checks: `Capell\ThemeBusiness\Health\ThemeBusinessHealthCheck`.
+- Blade views: `packages/theme-business/resources/views/components/blog-tips-rail.blade.php`, `packages/theme-business/resources/views/components/quote-request-path.blade.php`, `packages/theme-business/resources/views/widget/accreditation-insurance-strips.blade.php`, `packages/theme-business/resources/views/widget/before-after-comparison.blade.php`, `packages/theme-business/resources/views/widget/emergency-availability-banner.blade.php`, `packages/theme-business/resources/views/widget/pricing-guide-table.blade.php`, `packages/theme-business/resources/views/widget/quote-path-stepper.blade.php`, `packages/theme-business/resources/views/widget/review-proof-wall.blade.php`, `packages/theme-business/resources/views/widget/service-area-map-grid.blade.php`, `packages/theme-business/resources/views/widget/team-on-the-road-cards.blade.php`.
+- Cache tags: `theme-business`.
+
+## Data Model
+
+This theme has no schema impact. It relies on core Capell site, page, locale, and theme records instead of declaring package-owned tables.
 
 ## Install Impact
 
-Business uses Capell site, page, locale, theme, and Layout Builder records; it owns no database tables or routes. Composer installs all hard dependencies. Blog and Form Builder are available when installed but are not required for the theme to render.
+- Admin navigation: no admin surface declared.
+- Permissions: none declared in `capell.json`.
+- Public routes: none detected in package route files.
+- Database changes: no package migrations declared.
+- Settings: no package settings declared.
+- Queues or schedules: none detected in standard package paths.
+- Cache tags: `theme-business`.
+- Commands: `capell:theme-business-demo`.
 
-## Quick Start
+## Common Pitfalls
 
-~~~bash
-composer require capell-app/theme-business
-php artisan capell:theme-business-demo
-~~~
-
-The demo command accepts **--url**, comma-separated **--languages**, comma-separated **--sites**, and **--force**. It seeds the Rapid Response Plumbing & Electrical content.
-
-Then open **System → Themes**, create Business, preview it for the intended site/page/preset, and apply it globally or to selected sites.
-
-## Public Output Boundary
-
-Business extends Foundation instead of replacing Capell’s public rendering path. Keep customisation in the theme definition, Foundation token surface, Layout Builder areas, and package views.
-
-Public Blade and cached HTML must not expose editor controls, authoring markers, model IDs, field paths, permissions, package internals, or signed editor URLs. Public views receive hydrated render data rather than querying or lazy-loading models.
+- Keep public Blade and cached HTML free of authoring markers, model IDs, permissions, signed editor URLs, and lazy database queries.
+- Keep `composer.json`, `composer.local.json`, `capell.json`, docs, screenshots, and tests aligned when the package surface changes.
 
 ## Troubleshooting
 
-| Symptom | Check | Fix |
-| --- | --- | --- |
-| Business is missing from **System → Themes** | Confirm Composer installation and package discovery | Refresh Composer autoload, clear host caches, and confirm the provider is registered |
-| Demo pages are missing | Check the command URL, sites, and languages | Re-run the demo command with the intended options; use **--force** only when replacement is intended |
-| Blog or enquiry surfaces are unavailable | Check whether Blog or Form Builder is installed | Install the optional package or use the theme fallback presentation |
-| Public output includes editor state | Run package public-output tests and inspect public views | Move data loading out of Blade and preserve anonymous-safe output |
+| Symptom | Likely cause | Check | Fix |
+| --- | --- | --- | --- |
+| Package surface is missing after install | Provider or manifest is not loaded | Confirm `capell.json`, package `composer.json`, and provider registration | Reinstall the package, refresh Composer autoload, and clear host caches |
+| Background work does not run | Queue worker or scheduled command is not active | Check package jobs, commands, and host scheduler configuration | Start the queue or scheduler, then run the focused command or package test |
+| Public output leaks unexpected state | Render data, cache variation, or authoring boundary has regressed | Check public Blade, cache tags, and public-output safety tests | Move data loading out of Blade and rerun the package public-output tests |
 
-## Verification And Next Steps
+## Quick Start
 
+1. Install the package: `composer require capell-app/theme-business`.
+2. Run the required setup: `php artisan capell:theme-business-demo`.
+3. Verify the package provider is registered and the related frontend, command, or extension point is active.
+
+## Next Steps
+
+- [Package docs](docs/README.md)
 - [Overview](docs/overview.md)
 - [Screenshot contract](docs/screenshots.json)
 - [Marketplace assets](docs/assets/marketplace/)
-- Focused tests: **vendor/bin/pest packages/theme-business/tests --configuration=phpunit.xml**
-- Related package: [Foundation Theme](../theme-foundation/README.md)
+- [Capell content language plan](../../docs/CONTENT_LANGUAGE_PLAN.md)
+- [Capell documentation design system](../../docs/DESIGN_SYSTEM.md)
+- [Capell and package ERD notes](../../docs/erd/capell-and-package-erds.md)
+- Related packages: [Theme Foundation](../theme-foundation/README.md), [Layout Builder](../layout-builder/README.md), [Blog](../blog/README.md), [Bookings](../bookings/README.md), [Form Builder](../form-builder/README.md).
+- Focused tests: `vendor/bin/pest packages/theme-business/tests --configuration=phpunit.xml`.
+
+<!-- prettier-ignore-end -->
