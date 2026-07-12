@@ -2,7 +2,7 @@
     "name": "capell-app/theme-business",
     "description": "Business is a conversion-led Capell theme for quote-driven trades and local-service businesses.",
     "type": "library",
-    "license": "MIT",
+    "license": "proprietary",
     "require": {
         "php": "^8.4",
         "capell-app/core": "^1.0",
