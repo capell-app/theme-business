@@ -187,7 +187,7 @@
             "target": "/theme-business-contact",
             "url": "/theme-business-contact",
             "screenshotPath": "packages/theme-business/docs/screenshots/business-contact.png",
-            "required": true,
+            "required": false,
             "user": false,
             "notes": "Contact or conversion form page.",
             "useCase": "Business conversion preview",
