@@ -4,8 +4,8 @@
     "slug": "theme-business",
     "displayName": "Business",
     "kind": "theme",
-    "capellApiVersion": "^4.0",
-    "version": "1.x-dev",
+    "capellApiVersion": "^0.0",
+    "version": "0.0.x-dev",
     "description": "Business is a conversion-led theme for quote-driven trades and local-service businesses: state-driven emergency-availability urgency, before/after proof, and a clear path to a quote.",
     "product": {
         "group": "Capell Themes",
