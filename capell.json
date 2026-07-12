@@ -40,7 +40,9 @@
             "type": "admin-page",
             "class": "Capell\\ThemeBusiness\\Manifest\\ThemeManagementPageContribution",
             "pageClass": "Capell\\Marketplace\\Filament\\Pages\\ThemeExtensionPage",
-            "pageParameters": { "themeKey": "business" },
+            "pageParameters": {
+                "themeKey": "business"
+            },
             "labelKey": "capell-marketplace::marketplace.theme_extension.management_entry_label"
         }
     ],
@@ -150,11 +152,6 @@
                 "path": "docs/screenshots/business-detail.png",
                 "alt": "Business service detail page",
                 "caption": "Service detail with process and trust signals"
-            },
-            {
-                "path": "docs/screenshots/business-contact.png",
-                "alt": "Business quote request page",
-                "caption": "Conversion-focused quote request"
             },
             {
                 "path": "docs/screenshots/business-cta.png",

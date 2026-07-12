@@ -22,7 +22,8 @@
             "waitFor": ".content-component",
             "colorSchemes": ["light"],
             "viewport": "desktop",
-            "fullPage": true
+            "fullPage": true,
+            "surfaceName": "homepage"
         },
         {
             "id": "business-homepage-tablet",
@@ -41,7 +42,8 @@
             "waitFor": ".content-component",
             "colorSchemes": ["light"],
             "viewport": "tablet",
-            "fullPage": true
+            "fullPage": true,
+            "surfaceName": "homepage"
         },
         {
             "id": "business-homepage-mobile",
@@ -60,7 +62,8 @@
             "waitFor": ".content-component",
             "colorSchemes": ["light"],
             "viewport": "mobile",
-            "fullPage": true
+            "fullPage": true,
+            "surfaceName": "homepage"
         },
         {
             "id": "business-directory",
@@ -307,7 +310,8 @@
             "waitFor": ".content-component",
             "colorSchemes": ["light"],
             "viewport": "desktop",
-            "fullPage": true
+            "fullPage": true,
+            "surfaceName": "not-found"
         },
         {
             "id": "business-not-found-tablet",
@@ -326,7 +330,8 @@
             "waitFor": ".content-component",
             "colorSchemes": ["light"],
             "viewport": "tablet",
-            "fullPage": true
+            "fullPage": true,
+            "surfaceName": "not-found"
         },
         {
             "id": "business-not-found-mobile",
@@ -345,7 +350,8 @@
             "waitFor": ".content-component",
             "colorSchemes": ["light"],
             "viewport": "mobile",
-            "fullPage": true
+            "fullPage": true,
+            "surfaceName": "not-found"
         },
         {
             "id": "business-cta",
@@ -364,7 +370,8 @@
             "waitFor": ".content-component",
             "colorSchemes": ["light"],
             "viewport": "desktop",
-            "fullPage": true
+            "fullPage": true,
+            "surfaceName": "cta"
         },
         {
             "id": "business-cta-tablet",
@@ -383,7 +390,8 @@
             "waitFor": ".content-component",
             "colorSchemes": ["light"],
             "viewport": "tablet",
-            "fullPage": true
+            "fullPage": true,
+            "surfaceName": "cta"
         },
         {
             "id": "business-cta-mobile",
@@ -402,7 +410,8 @@
             "waitFor": ".content-component",
             "colorSchemes": ["light"],
             "viewport": "mobile",
-            "fullPage": true
+            "fullPage": true,
+            "surfaceName": "cta"
         }
     ]
 }
