@@ -1,0 +1,161 @@
+{
+    "manifest-version": 3,
+    "name": "capell-app/theme-business",
+    "slug": "theme-business",
+    "displayName": "Business",
+    "kind": "theme",
+    "capellApiVersion": "^0.0.1",
+    "version": "0.0.x-dev",
+    "description": "Business is a conversion-led theme for quote-driven trades and local-service businesses: state-driven emergency-availability urgency, before/after proof, and a clear path to a quote.",
+    "product": {
+        "group": "Capell Themes",
+        "tier": "premium",
+        "bundle": "themes"
+    },
+    "namespace": "Capell\\ThemeBusiness",
+    "surfaces": ["frontend"],
+    "dependencies": {
+        "requires": [
+            "capell-app/core",
+            "capell-app/theme-foundation",
+            "capell-app/frontend",
+            "capell-app/layout-builder"
+        ],
+        "supports": [
+            "capell-app/blog",
+            "capell-app/bookings",
+            "capell-app/form-builder"
+        ],
+        "conflicts": []
+    },
+    "providers": {
+        "metadata": [],
+        "install": [],
+        "runtime": ["Capell\\ThemeBusiness\\BusinessThemeServiceProvider"],
+        "admin": [],
+        "frontend": []
+    },
+    "contributes": [],
+    "database": {
+        "migrations": false,
+        "settings": false,
+        "requiredTables": []
+    },
+    "commands": {
+        "install": null,
+        "setup": null,
+        "demo": "capell:theme-business-demo",
+        "demoParams": ["url", "languages", "sites"],
+        "doctor": null
+    },
+    "settings": [],
+    "permissions": [],
+    "capabilities": ["theme-business", "theme-business-frontend"],
+    "security": {
+        "riskTier": "low",
+        "publicSurface": {
+            "routeNames": [],
+            "auth": "none",
+            "csrfExemptRoutes": [],
+            "signedRoutes": [],
+            "tokenizedRoutes": [],
+            "webhookRoutes": [],
+            "throttledRoutes": []
+        },
+        "sensitiveData": {
+            "encryptedFields": [],
+            "hashedTokenFields": [],
+            "redactedOutputClasses": [],
+            "plaintextJustifications": []
+        },
+        "publicOutput": {
+            "cacheSafe": true,
+            "forbidAuthoringSurface": true,
+            "forbidSecrets": true,
+            "forbidPublicBladeQueries": true
+        },
+        "externalHttpClients": {
+            "requiresTimeouts": false,
+            "requiresSecretRedaction": false,
+            "clients": []
+        },
+        "adminSurface": {
+            "authorization": "none",
+            "permissions": []
+        }
+    },
+    "performance": {
+        "criticalCss": {
+            "required": true,
+            "parityViewports": ["mobile", "tablet", "desktop"]
+        },
+        "frontendRenderBudgetMs": 20,
+        "adminQueryBudget": 0,
+        "cacheTags": ["theme-business"],
+        "cacheSafety": {
+            "cacheable": false,
+            "variesBy": ["site", "locale"],
+            "sensitiveOutput": false,
+            "invalidationSources": [
+                {
+                    "model": "Capell\\Core\\Models\\Layout",
+                    "events": ["saved", "deleted"]
+                },
+                {
+                    "model": "Capell\\LayoutBuilder\\Models\\Widget",
+                    "events": ["saved", "deleted"]
+                }
+            ],
+            "queueInvalidation": false
+        }
+    },
+    "healthChecks": [
+        {
+            "key": "theme-business.package-health",
+            "label": "Business package surfaces, providers, and install health are discoverable by Diagnostics.",
+            "class": "Capell\\ThemeBusiness\\Health\\ThemeBusinessHealthCheck",
+            "severity": "critical",
+            "surface": "frontend"
+        }
+    ],
+    "commercial": {
+        "proposedLicense": "paid",
+        "requestedCertification": "first-party",
+        "supportPolicy": "priority",
+        "privateDocsRequested": true
+    },
+    "marketplace": {
+        "summary": "Conversion-first theme for plumbers, electricians, and local-service trades.",
+        "description": "Business gives quote-led trades and local-service businesses a bold, high-visibility site: state-driven emergency-availability banner, before/after proof, a numbered quote path, accreditation strips, and a review wall.",
+        "screenshots": [
+            {
+                "path": "docs/screenshots/business-homepage.png",
+                "alt": "Business homepage for a local-service company",
+                "caption": "Quote-led homepage with availability and proof"
+            },
+            {
+                "path": "docs/screenshots/business-directory.png",
+                "alt": "Business services directory",
+                "caption": "Browsable service and coverage directory"
+            },
+            {
+                "path": "docs/screenshots/business-detail.png",
+                "alt": "Business service detail page",
+                "caption": "Service detail with process and trust signals"
+            },
+            {
+                "path": "docs/screenshots/business-contact.png",
+                "alt": "Business quote request page",
+                "caption": "Conversion-focused quote request"
+            },
+            {
+                "path": "docs/screenshots/business-cta.png",
+                "alt": "Business call-to-action page",
+                "caption": "Emergency and planned-work conversion paths"
+            }
+        ],
+        "categories": ["frontend", "themes"]
+    },
+    "extends": "default",
+    "themeKey": "business"
+}
