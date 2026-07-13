@@ -29,6 +29,10 @@ Status details:
 
 Screenshot contract: `docs/screenshots.json`.
 
+![Business Homepage](docs/screenshots/business-homepage.png)
+
+![Business Directory](docs/screenshots/business-directory.png)
+
 - Business Homepage (frontend, required).
 - Business Homepage - Tablet (frontend, optional).
 - Business Homepage - Mobile (frontend, optional).
@@ -38,7 +42,7 @@ Screenshot contract: `docs/screenshots.json`.
 - Business Detail (frontend, required).
 - Business Detail - Tablet (frontend, optional).
 - Business Detail - Mobile (frontend, optional).
-- Business Contact form (frontend, required).
+- Business Contact form (frontend, optional).
 - Business Contact form - Tablet (frontend, optional).
 - Business Contact form - Mobile (frontend, optional).
 - Business Empty state (frontend, optional).

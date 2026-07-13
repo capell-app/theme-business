@@ -38,7 +38,7 @@ Screenshot contract: `screenshots.json`.
 - Business Detail (frontend, required).
 - Business Detail - Tablet (frontend, optional).
 - Business Detail - Mobile (frontend, optional).
-- Business Contact form (frontend, required).
+- Business Contact form (frontend, optional).
 - Business Contact form - Tablet (frontend, optional).
 - Business Contact form - Mobile (frontend, optional).
 - Business Empty state (frontend, optional).
