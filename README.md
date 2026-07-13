@@ -29,10 +29,6 @@ Status details:
 
 Screenshot contract: `docs/screenshots.json`.
 
-![Business Homepage](docs/screenshots/business-homepage.png)
-
-![Business Directory](docs/screenshots/business-directory.png)
-
 - Business Homepage (frontend, required).
 - Business Homepage - Tablet (frontend, optional).
 - Business Homepage - Mobile (frontend, optional).
@@ -61,6 +57,7 @@ Screenshot contract: `docs/screenshots.json`.
 - Actions: `InstallBusinessThemeDemoAction`.
 - Command signatures: `capell:theme-business-demo`.
 - Console command classes: `BusinessDemoCommand`.
+- Manifest contributions: `admin-page: Capell\ThemeBusiness\Manifest\ThemeManagementPageContribution`.
 - Health checks: `Capell\ThemeBusiness\Health\ThemeBusinessHealthCheck`.
 - Blade views: `packages/theme-business/resources/views/components/blog-tips-rail.blade.php`, `packages/theme-business/resources/views/components/quote-request-path.blade.php`, `packages/theme-business/resources/views/widget/accreditation-insurance-strips.blade.php`, `packages/theme-business/resources/views/widget/before-after-comparison.blade.php`, `packages/theme-business/resources/views/widget/emergency-availability-banner.blade.php`, `packages/theme-business/resources/views/widget/pricing-guide-table.blade.php`, `packages/theme-business/resources/views/widget/quote-path-stepper.blade.php`, `packages/theme-business/resources/views/widget/review-proof-wall.blade.php`, `packages/theme-business/resources/views/widget/service-area-map-grid.blade.php`, `packages/theme-business/resources/views/widget/team-on-the-road-cards.blade.php`.
 - Cache tags: `theme-business`.
@@ -71,7 +68,7 @@ This theme has no schema impact. It relies on core Capell site, page, locale, an
 
 ## Install Impact
 
-- Admin navigation: no admin surface declared.
+- Admin navigation: contributes admin extension points through `capell.json`.
 - Permissions: none declared in `capell.json`.
 - Public routes: none detected in package route files.
 - Database changes: no package migrations declared.

@@ -2,82 +2,109 @@
 
 <!-- prettier-ignore-start -->
 
-A conversion-led theme for quote-driven trades and local-service businesses — plumbers, electricians, and anyone whose customer is deciding who to ring right now. Bold sans-serif headings, a cool slate-and-white palette, and a page order that runs urgency, proof, then quote.
+## What This Plugin Adds
 
-![The Business homepage: a slim white header with the Capell logo, Home and Blog links, and dark-mode and search icons at the right. Below it, a very large bold sans-serif headline — "Rapid Response Plumbing & Electrical — Fast, licensed plumbing and electrical businesses" — over a smaller bold subheading and a two-line intro paragraph, all left-aligned on a pale blue-grey page. A light grey footer carries the wordmark, a contact email, a Blog link, and a Sitemap link.](screenshots/business-homepage.png)
+Business is an **Available**, **No schema impact** Capell theme in the **Capell Themes** product group. It ships as `capell-app/theme-business` and extends these surfaces: frontend.
 
-## Put it on your site
+Business is a conversion-led theme for quote-driven trades and local-service businesses: state-driven emergency-availability urgency, before/after proof, and a clear path to a quote.
 
-```bash
-composer require capell-app/theme-business
-```
+After install, admins can select the theme through the core theme management surface. Editors keep using normal Capell content workflows while the package controls public presentation.
 
-Then, in the admin:
+Status details:
 
-1. Open **System → Themes**. Business appears as an installed package definition.
-2. Choose **Create theme** to turn that definition into a theme record you can edit.
-3. Choose **Preview**, pick the site, page, and preset, and open it in a new tab. The live site is untouched at this point.
-4. When it looks right, choose **Apply theme**. Set **Activation scope** to **Global** to change the default theme for every site that has no override of its own, or to **Selected sites** to change only the sites you name.
+- Status: Available
+- Tier: premium
+- Bundle: themes
+- Composer package: `capell-app/theme-business`
+- Namespace: `Capell\ThemeBusiness`
+- Theme key: `business`
 
-Applying a theme refreshes the frontend cache keys for the sites it affects, so the change is visible straight away.
+## Why It Matters
 
-### Start from the demo content
+**For developers:** The package gives developers package-owned service providers, Actions, and Blade views instead of pushing this behaviour into core or application code.
 
-The demo seeds the Rapid Response Plumbing & Electrical site you see in the screenshots, rather than leaving you with empty pages:
+**For teams:** Conversion-first theme for plumbers, electricians, and local-service trades.
 
-```bash
-php artisan capell:theme-business-demo
-```
+## Screens And Workflow
 
-It accepts `--url`, `--languages`, and `--sites`, so you can seed a single site or a multilingual set.
+Screenshot contract: `screenshots.json`.
 
-## The pages you get
+- Business Homepage (frontend, required).
+- Business Homepage - Tablet (frontend, optional).
+- Business Homepage - Mobile (frontend, optional).
+- Business Directory (frontend, required).
+- Business Directory - Tablet (frontend, optional).
+- Business Directory - Mobile (frontend, optional).
+- Business Detail (frontend, required).
+- Business Detail - Tablet (frontend, optional).
+- Business Detail - Mobile (frontend, optional).
+- Business Contact form (frontend, required).
+- Business Contact form - Tablet (frontend, optional).
+- Business Contact form - Mobile (frontend, optional).
+- Business Empty state (frontend, optional).
+- Business Empty state - Tablet (frontend, optional).
+- Business Empty state - Mobile (frontend, optional).
+- Business 404 (frontend, optional).
+- Business 404 - Tablet (frontend, optional).
+- Business 404 - Mobile (frontend, optional).
+- Business Get started (frontend, required).
+- Business Get started - Tablet (frontend, optional).
+- Business Get started - Mobile (frontend, optional).
 
-### The homepage pitch
+## Technical Shape
 
-The headline does the selling. It is set several steps larger than anything else on the page, wraps to two lines rather than shrinking, and is followed immediately by a trust line ("Plumbing and electrical businesses you can trust") and a short paragraph naming the response time. No hero image competes with the words.
+- Service providers: `Capell\ThemeBusiness\BusinessThemeServiceProvider`.
+- Actions: `InstallBusinessThemeDemoAction`.
+- Command signatures: `capell:theme-business-demo`.
+- Console command classes: `BusinessDemoCommand`.
+- Manifest contributions: `admin-page: Capell\ThemeBusiness\Manifest\ThemeManagementPageContribution`.
+- Health checks: `Capell\ThemeBusiness\Health\ThemeBusinessHealthCheck`.
+- Blade views: `packages/theme-business/resources/views/components/blog-tips-rail.blade.php`, `packages/theme-business/resources/views/components/quote-request-path.blade.php`, `packages/theme-business/resources/views/widget/accreditation-insurance-strips.blade.php`, `packages/theme-business/resources/views/widget/before-after-comparison.blade.php`, `packages/theme-business/resources/views/widget/emergency-availability-banner.blade.php`, `packages/theme-business/resources/views/widget/pricing-guide-table.blade.php`, `packages/theme-business/resources/views/widget/quote-path-stepper.blade.php`, `packages/theme-business/resources/views/widget/review-proof-wall.blade.php`, `packages/theme-business/resources/views/widget/service-area-map-grid.blade.php`, `packages/theme-business/resources/views/widget/team-on-the-road-cards.blade.php`.
+- Cache tags: `theme-business`.
 
-### Service areas
+## Data Model
 
-The listing page is a coverage map in words: "Where we cover, and what it typically costs". It pairs the areas you serve with guide prices for common jobs — the two questions a caller asks before anything else.
+This theme has no schema impact. It relies on core Capell site, page, locale, and theme records instead of declaring package-owned tables.
 
-![The Business service areas page: the headline "Service areas and guide prices — Rapid Response Plumbing & Electrical" runs across the full width in bold dark type, with the subheading "Where we cover, and what it typically costs" and a two-line explanatory paragraph beneath, on the same pale blue-grey background as the homepage.](screenshots/business-directory.png)
+## Install Impact
 
-### A job, written up
+- Admin navigation: contributes admin extension points through `capell.json`.
+- Permissions: none declared in `capell.json`.
+- Public routes: none detected in package route files.
+- Database changes: no package migrations declared.
+- Settings: no package settings declared.
+- Queues or schedules: none detected in standard package paths.
+- Cache tags: `theme-business`.
+- Commands: `capell:theme-business-demo`.
 
-Individual pages are cast as job stories rather than services. The demo entry — "Emergency burst pipe, fixed same day" — narrates the call at 8am, the technician on site at 8:40am, and the job dried out by noon. The times are the proof.
+## Common Pitfalls
 
-![The Business detail page: a two-line bold headline reading "Emergency burst pipe, fixed same day — Rapid Response Plumbing & Electrical", a bold subheading "A burst pipe under the kitchen sink, fixed before lunch", and a short two-line narrative paragraph, left-aligned with generous space beneath.](screenshots/business-detail.png)
+- Keep public Blade and cached HTML free of authoring markers, model IDs, permissions, signed editor URLs, and lazy database queries.
+- Keep `composer.json`, `composer.local.json`, `capell.json`, docs, screenshots, and tests aligned when the package surface changes.
 
-### Contact
+## Troubleshooting
 
-The busiest page in the theme, and the only one that departs from the plain type-led layout. It splits two ways: a large "Start the right conversation" headline over a routing table on the left, and a boxed white enquiry card on the right with name, work email, company, a topic dropdown, and a message field, closed by a solid teal **Send enquiry** button. Small teal category labels — Project scoping, Support, Migration planning, Partnerships — run down the left column, each with a one-line description of where that enquiry lands. A footer strip states the response time, location, and handover.
+| Symptom | Likely cause | Check | Fix |
+| --- | --- | --- | --- |
+| Package surface is missing after install | Provider or manifest is not loaded | Confirm `capell.json`, package `composer.json`, and provider registration | Reinstall the package, refresh Composer autoload, and clear host caches |
+| Background work does not run | Queue worker or scheduled command is not active | Check package jobs, commands, and host scheduler configuration | Start the queue or scheduler, then run the focused command or package test |
+| Public output leaks unexpected state | Render data, cache variation, or authoring boundary has regressed | Check public Blade, cache tags, and public-output safety tests | Move data loading out of Blade and rerun the package public-output tests |
 
-![The Business contact page: on the left a huge bold headline "Start the right conversation" above a divided table of teal category labels — Project scoping, Support, Migration planning, Partnerships — each with a bold title and two lines of description. On the right, a white rounded card headed "Send an enquiry" containing Name, Work email and Company text inputs, a Topic dropdown set to "Project scoping", a Message textarea, and a full-width teal Send enquiry button. A thin footer row reads Response: within 4 business hours, Location: London UK and remote-first, Handover: directly routed to the right team.](screenshots/business-contact.png)
+## Quick Start
 
-## On a phone
+1. Install the package: `composer require capell-app/theme-business`.
+2. Run the required setup: `php artisan capell:theme-business-demo`.
+3. Verify the package provider is registered and the related frontend, command, or extension point is active.
 
-The header collapses to the wordmark and a hamburger button. The headline keeps its weight and simply wraps to five lines rather than dropping a type step — the emergency-response claim still lands above the fold, with the intro paragraph directly under it.
+## Next Steps
 
-![The Business homepage on a phone: a white header with the Capell wordmark and a hamburger menu button, then the same bold headline wrapped across five lines, the trust subheading, and the intro paragraph in one narrow column. The footer stacks the Blog link, wordmark, email, and Sitemap link centred.](screenshots/business-homepage-mobile.png)
-
-## Before you install
-
-Business extends the **Foundation** theme (`default`) rather than replacing it, and needs these packages present:
-
-- `capell-app/core`
-- `capell-app/theme-foundation`
-- `capell-app/frontend`
-- `capell-app/layout-builder`
-
-Composer pulls them in for you. Business declares no conflicts.
-
-It also supports `capell-app/blog` and `capell-app/form-builder` if you have them — the demo header links to a Blog section, and the contact page's enquiry form is where Form Builder earns its keep. Neither is required.
-
-Colours, fonts, and spacing are Theme Studio tokens, so the slate-and-teal palette above is a starting point you can change under **Customize** without touching a Blade file.
-
----
-
-For the package boundary, runtime surfaces, and troubleshooting, see the [package README](../README.md).
+- [Package docs index](README.md)
+- [Screenshot contract](screenshots.json)
+- [Marketplace assets](assets/marketplace/)
+- [Capell content language plan](../../../docs/CONTENT_LANGUAGE_PLAN.md)
+- [Capell documentation design system](../../../docs/DESIGN_SYSTEM.md)
+- [Capell and package ERD notes](../../../docs/erd/capell-and-package-erds.md)
+- Related packages: [Theme Foundation](../../theme-foundation/README.md), [Layout Builder](../../layout-builder/README.md), [Blog](../../blog/README.md), [Bookings](../../bookings/README.md), [Form Builder](../../form-builder/README.md).
+- Focused tests: `vendor/bin/pest packages/theme-business/tests --configuration=phpunit.xml`.
 
 <!-- prettier-ignore-end -->
