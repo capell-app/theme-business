@@ -1,0 +1,39 @@
+{
+    "whatThisPluginAdds": {
+        "text": "Theme Business provides a Blade presentation for quote-led local services with emergency availability, before-and-after proof, pricing guidance, reviews, service areas, and quote steps.",
+        "evidence": [
+            "src/BusinessThemeServiceProvider.php",
+            "src/Enums/WidgetComponentEnum.php",
+            "tests/Feature/BusinessBespokeWidgetsTest.php",
+            "capell.json"
+        ]
+    },
+    "surfaceOutcome": {
+        "text": "Admins select Business through theme management and choose its light Business or dark After Hours preset. Public layouts use eight package-owned service-business widgets.",
+        "evidence": [
+            "src/Manifest/ThemeManagementPageContribution.php",
+            "src/BusinessThemeServiceProvider.php",
+            "tests/Unit/DefinitionTest.php",
+            "tests/Feature/BusinessBespokeWidgetsTest.php"
+        ]
+    },
+    "whyItMatters": {
+        "developers": {
+            "text": "The provider extends the Foundation default theme, registers layout-native widget renderables, and checks optional Blog, Bookings, and Form Builder integrations behind support classes.",
+            "evidence": [
+                "src/BusinessThemeServiceProvider.php",
+                "src/Support/BlogAvailability.php",
+                "src/Support/BookingsAvailability.php",
+                "tests/Unit/OptionalIntegrationAvailabilityTest.php"
+            ]
+        },
+        "teams": {
+            "text": "Trades and local-service teams get a clear public path from service proof and availability to a quote request, while editors keep normal Capell content workflows.",
+            "evidence": [
+                "src/View/Components/QuoteRequestPath.php",
+                "src/Support/Demo/BusinessDemoContent.php",
+                "tests/Unit/PublicOutputSafetyTest.php"
+            ]
+        }
+    }
+}

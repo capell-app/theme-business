@@ -6,9 +6,11 @@
 
 Business is an **Available**, **No schema impact** Capell theme in the **Capell Themes** product group. It ships as `capell-app/theme-business` and extends these surfaces: frontend.
 
-Business is a conversion-led theme for quote-driven trades and local-service businesses: state-driven emergency-availability urgency, before/after proof, and a clear path to a quote.
+Theme Business provides a Blade presentation for quote-led local services with emergency availability, before-and-after proof, pricing guidance, reviews, service areas, and quote steps.
 
-After install, admins can select the theme through the core theme management surface. Editors keep using normal Capell content workflows while the package controls public presentation.
+Admins select Business through theme management and choose its light Business or dark After Hours preset. Public layouts use eight package-owned service-business widgets.
+
+Evidence: [`src/BusinessThemeServiceProvider.php`](src/BusinessThemeServiceProvider.php), [`src/Enums/WidgetComponentEnum.php`](src/Enums/WidgetComponentEnum.php), [`tests/Feature/BusinessBespokeWidgetsTest.php`](tests/Feature/BusinessBespokeWidgetsTest.php), [`capell.json`](capell.json), [`src/Manifest/ThemeManagementPageContribution.php`](src/Manifest/ThemeManagementPageContribution.php), [`tests/Unit/DefinitionTest.php`](tests/Unit/DefinitionTest.php).
 
 Status details:
 
@@ -21,9 +23,11 @@ Status details:
 
 ## Why It Matters
 
-**For developers:** The package gives developers package-owned service providers, Actions, and Blade views instead of pushing this behaviour into core or application code.
+**For developers:** The provider extends the Foundation default theme, registers layout-native widget renderables, and checks optional Blog, Bookings, and Form Builder integrations behind support classes.
 
-**For teams:** Conversion-first theme for plumbers, electricians, and local-service trades.
+**For teams:** Trades and local-service teams get a clear public path from service proof and availability to a quote request, while editors keep normal Capell content workflows.
+
+Evidence: [`src/BusinessThemeServiceProvider.php`](src/BusinessThemeServiceProvider.php), [`src/Support/BlogAvailability.php`](src/Support/BlogAvailability.php), [`src/Support/BookingsAvailability.php`](src/Support/BookingsAvailability.php), [`tests/Unit/OptionalIntegrationAvailabilityTest.php`](tests/Unit/OptionalIntegrationAvailabilityTest.php), [`src/View/Components/QuoteRequestPath.php`](src/View/Components/QuoteRequestPath.php), [`src/Support/Demo/BusinessDemoContent.php`](src/Support/Demo/BusinessDemoContent.php), [`tests/Unit/PublicOutputSafetyTest.php`](tests/Unit/PublicOutputSafetyTest.php).
 
 ## Screens And Workflow
 
@@ -33,27 +37,15 @@ Screenshot contract: `docs/screenshots.json`.
 
 ![Business Directory](docs/screenshots/business-directory.png)
 
+Desktop, tablet, and mobile variants remain defined in the screenshot contract; this list groups them by workflow.
+
 - Business Homepage (frontend, required).
-- Business Homepage - Tablet (frontend, optional).
-- Business Homepage - Mobile (frontend, optional).
 - Business Directory (frontend, required).
-- Business Directory - Tablet (frontend, optional).
-- Business Directory - Mobile (frontend, optional).
 - Business Detail (frontend, required).
-- Business Detail - Tablet (frontend, optional).
-- Business Detail - Mobile (frontend, optional).
 - Business Contact form (frontend, optional).
-- Business Contact form - Tablet (frontend, optional).
-- Business Contact form - Mobile (frontend, optional).
 - Business Empty state (frontend, optional).
-- Business Empty state - Tablet (frontend, optional).
-- Business Empty state - Mobile (frontend, optional).
 - Business 404 (frontend, optional).
-- Business 404 - Tablet (frontend, optional).
-- Business 404 - Mobile (frontend, optional).
 - Business Get started (frontend, required).
-- Business Get started - Tablet (frontend, optional).
-- Business Get started - Mobile (frontend, optional).
 
 ## Technical Shape
 
@@ -72,38 +64,42 @@ This theme has no schema impact. It relies on core Capell site, page, locale, an
 
 ## Install Impact
 
-- Admin navigation: contributes admin extension points through `capell.json`.
+- Required packages: `capell-app/core`, `capell-app/theme-foundation`, `capell-app/frontend`, `capell-app/layout-builder`.
+- Admin navigation: declares `admin-page: ThemeManagementPageContribution`; each Filament page or resource controls its own navigation visibility.
+- Admin/editor extensions: none declared.
 - Permissions: none declared in `capell.json`.
-- Public routes: none detected in package route files.
+- Public routes: none declared.
 - Database changes: no package migrations declared.
+- Config: no package config files.
 - Settings: no package settings declared.
-- Queues or schedules: none detected in standard package paths.
+- Queues or schedules: none declared.
 - Cache tags: `theme-business`.
 - Commands: `capell:theme-business-demo`.
 
 ## Common Pitfalls
 
+- Keep required Capell packages on compatible v4 releases: `capell-app/core`, `capell-app/theme-foundation`, `capell-app/frontend`, `capell-app/layout-builder`.
 - Keep public Blade and cached HTML free of authoring markers, model IDs, permissions, signed editor URLs, and lazy database queries.
-- Keep `composer.json`, `composer.local.json`, `capell.json`, docs, screenshots, and tests aligned when the package surface changes.
+- Custom write integrations must preserve invalidation for `theme-business` cache tags.
 
 ## Troubleshooting
 
 | Symptom | Likely cause | Check | Fix |
 | --- | --- | --- | --- |
 | Package surface is missing after install | Provider or manifest is not loaded | Confirm `capell.json`, package `composer.json`, and provider registration | Reinstall the package, refresh Composer autoload, and clear host caches |
-| Background work does not run | Queue worker or scheduled command is not active | Check package jobs, commands, and host scheduler configuration | Start the queue or scheduler, then run the focused command or package test |
 | Public output leaks unexpected state | Render data, cache variation, or authoring boundary has regressed | Check public Blade, cache tags, and public-output safety tests | Move data loading out of Blade and rerun the package public-output tests |
 
 ## Quick Start
 
 1. Install the package: `composer require capell-app/theme-business`.
-2. Run the required setup: `php artisan capell:theme-business-demo`.
-3. Verify the package provider is registered and the related frontend, command, or extension point is active.
+2. No package-specific setup command or migrations are declared.
+3. Open the Business Homepage and confirm the public output renders without admin state.
 
 ## Next Steps
 
 - [Package docs](docs/README.md)
 - [Overview](docs/overview.md)
+- [Troubleshooting](#troubleshooting)
 - [Screenshot contract](docs/screenshots.json)
 - [Marketplace assets](docs/assets/marketplace/)
 - [Capell content language plan](../../docs/CONTENT_LANGUAGE_PLAN.md)
