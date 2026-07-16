@@ -16,7 +16,7 @@ final class BusinessDemoCommand extends Command
 
     public function handle(): int
     {
-        return (new InstallBusinessThemeDemoAction)->handle(new ThemeDemoInstallData(
+        return InstallBusinessThemeDemoAction::run(new ThemeDemoInstallData(
             siteNames: $this->parseCsvOption('sites'),
             languageCodes: $this->parseCsvOption('languages'),
             baseUrl: $this->resolveBaseUrl(),

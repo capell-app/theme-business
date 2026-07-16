@@ -6,6 +6,7 @@ use Capell\Core\Facades\CapellCore;
 use Capell\Core\Models\Layout;
 use Capell\Core\Models\Page;
 use Capell\Core\Models\PageUrl;
+use Capell\Core\Models\Theme;
 use Capell\Core\Support\Renderables\RenderableRegistry;
 use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
 use Capell\FoundationTheme\Data\ThemeDemoInstallData;
@@ -27,16 +28,14 @@ use function Pest\Laravel\get;
 |--------------------------------------------------------------------------
 |
 | Mirrors PlatformBespokeWidgetsTest's structure. Business renders through
-| Foundation's own shared header/footer chrome (no bespoke Theme
-| interceptor), via BusinessThemeInterceptor's header_file/footer_file
-| defaults pointing at Foundation's `capell::header.index` /
-| `capell::footer.index`. The "renders the real" test below still uses the
+| its owned header/footer chrome via BusinessThemeInterceptor's
+| header_file/footer_file defaults. The "renders the real" test below still uses the
 | shared `layoutNativeThemeCreatePage()` helper (which disables theme chrome
 | via `layoutNativeDisableThemeChrome()`, same as every other layout-native
 | theme's smoke test) for its own unrelated reasons; the dedicated
 | `'renders real header, footer, and nav chrome'` test further down does NOT
-| disable chrome, exercising Foundation's default chrome for real the same
-| way PlatformBespokeWidgetsTest exercises its own bespoke chrome.
+| disable chrome, exercising Business's owned chrome for real the same way
+| PlatformBespokeWidgetsTest exercises its own bespoke chrome.
 |
 */
 
@@ -100,8 +99,8 @@ it('renders the real, seeded homepage through the shared layout-builder pipeline
     // every layout-native theme it seeds (see that helper's own docblock).
     // <header>/<footer>/<nav> are therefore not expected here -- that's not
     // a gap, it's this test deliberately exercising the widget pipeline in
-    // isolation from chrome. Foundation's default chrome rendering for real
-    // is covered by the dedicated 'renders real header, footer, and nav
+    // isolation from chrome. Business's owned chrome rendering for real is
+    // covered by the dedicated 'renders real header, footer, and nav
     // chrome' test below, which does not disable it.
     expect($html)
         ->toContain('Rapid Response Plumbing')
@@ -112,7 +111,7 @@ it('renders the real, seeded homepage through the shared layout-builder pipeline
     resolve(ThemeRegistry::class)->reset();
 });
 
-it('renders real header, footer, and nav chrome on the seeded homepage through Foundation\'s default chrome seam', function (): void {
+it('renders owned header, footer, and nav chrome on the seeded homepage through the theme chrome seam', function (): void {
     bootBusinessThemeForBespokeWidgetTests();
 
     ThemeDemoPageInstaller::run(
@@ -133,6 +132,11 @@ it('renders real header, footer, and nav chrome on the seeded homepage through F
 
     $homepage->loadMissing(['pageUrl.siteDomain', 'translations']);
 
+    $theme = Theme::query()->where('key', BusinessThemeServiceProvider::THEME_KEY)->firstOrFail();
+
+    expect($theme->meta['header_file'] ?? null)->toBe('capell-theme-business::business-header')
+        ->and($theme->meta['footer_file'] ?? null)->toBe('capell-theme-business::business-footer');
+
     $pageUrl = $homepage->pageUrl;
 
     throw_unless($pageUrl instanceof PageUrl, RuntimeException::class, 'Expected the seeded homepage to have a PageUrl.');
@@ -146,9 +150,17 @@ it('renders real header, footer, and nav chrome on the seeded homepage through F
     expect($html)->toBeString();
 
     expect($html)
+        ->toContain('class="rco-shell rco-header"')
         ->toContain('<header')
+        ->toContain('<nav')
         ->toContain('<footer')
-        ->toContain('Business Chrome Render Test')
+        ->toContain('Rapid Response Plumbing &amp; Electrical')
+        ->toContain('Service Areas')
+        ->toContain('Get a quote')
+        ->toContain('Services')
+        ->toContain('Trust')
+        ->toContain('Company')
+        ->toContain('id="main-content"')
         ->not->toContain('capell-app/theme-business')
         ->not->toContain('authoring');
 
@@ -280,16 +292,19 @@ it('seeds real Layout containers and a page-content Widget through ThemeDemoPage
 
     $widgetKeys = collect($mainContainerWidgets)->pluck('widget_key')->all();
 
-    expect($widgetKeys)->toBe([
-        'page-content',
-        'business-emergency-availability-banner-homepage-1',
-        'business-service-area-map-grid-homepage-1',
-        'business-before-after-comparison-homepage-1',
-        'business-quote-path-stepper-homepage-1',
-        'business-accreditation-insurance-strips-homepage-1',
-        'business-review-proof-wall-homepage-1',
-        'business-team-on-the-road-cards-homepage-1',
-    ]);
+    expect(data_get($layout->containers, 'main.meta.html_class'))->toBe('rco-shell')
+        ->and(data_get($layout->containers, 'header.meta.navigation.brand'))->toBe('Rapid Response Plumbing & Electrical')
+        ->and(data_get($layout->containers, 'footer.meta.footer.brand'))->toBe('Rapid Response Plumbing & Electrical')
+        ->and($widgetKeys)->toBe([
+            'page-content',
+            'business-emergency-availability-banner-homepage-1',
+            'business-service-area-map-grid-homepage-1',
+            'business-before-after-comparison-homepage-1',
+            'business-quote-path-stepper-homepage-1',
+            'business-accreditation-insurance-strips-homepage-1',
+            'business-review-proof-wall-homepage-1',
+            'business-team-on-the-road-cards-homepage-1',
+        ]);
 
     $availabilityWidget = Widget::query()->where('key', 'business-emergency-availability-banner-homepage-1')->firstOrFail();
 

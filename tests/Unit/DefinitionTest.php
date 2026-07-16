@@ -15,6 +15,7 @@ it('defines the business theme contract', function (): void {
         ->and($definition->name)->toBe('Business')
         ->and($definition->extends)->toBe('default')
         ->and($definition->runtime->value)->toBe('blade')
+        ->and($definition->assets)->toBe([])
         ->and($definition->presets)->toHaveCount(2);
 });
 

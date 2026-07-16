@@ -14,6 +14,8 @@ final class ThemeBusinessHealthCheck implements ChecksExtensionHealth
 {
     /** @var list<string> */
     private const array REQUIRED_VIEW_FILES = [
+        'resources/views/components/business-footer.blade.php',
+        'resources/views/components/business-header.blade.php',
         'resources/views/widget/accreditation-insurance-strips.blade.php',
         'resources/views/widget/before-after-comparison.blade.php',
         'resources/views/widget/emergency-availability-banner.blade.php',

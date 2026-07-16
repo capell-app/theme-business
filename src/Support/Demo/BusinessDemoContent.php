@@ -92,7 +92,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
                 $this->serviceAreaSection(),
                 $this->beforeAfterSection(
                     heading: 'See the difference we make',
-                    summary: 'Drag the slider to compare real jobs before and after our technicians finished.',
+                    summary: 'Drag the slider to inspect the equipment and hands-on work behind two common callouts.',
                     media: $media,
                 ),
                 $this->quotePathSection(
@@ -102,7 +102,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
                 $this->accreditationSection(),
                 $this->reviewSection(
                     heading: 'What local customers say',
-                    summary: 'Real reviews from jobs completed across our service area.',
+                    summary: 'Feedback shared after completed jobs across our service area.',
                     variant: 'featured',
                 ),
                 $this->teamSection(
@@ -172,7 +172,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
                 ),
                 $this->reviewSection(
                     heading: 'Trusted by homeowners across the region',
-                    summary: 'Over four hundred five-star reviews and counting.',
+                    summary: 'Comments covering response times, workmanship, and clear pricing.',
                     variant: 'featured',
                 ),
             ],
@@ -188,10 +188,10 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
         return new ThemeDemoPageDefinition(
             surface: 'homepage',
             name: self::BRAND . ' Home',
-            title: self::BRAND . ' — Fast, licensed plumbing and electrical businesses',
+            title: self::BRAND . ' - Fast, licensed plumbing and electrical services',
             slug: 'theme-' . $themeKey,
             content: $this->prose(
-                'Plumbing and electrical businesses you can trust',
+                'Plumbing and electrical services you can trust',
                 'Rapid Response Plumbing & Electrical sends licensed, insured technicians to homes and businesses across the region, same day, most days within the hour.',
             ),
             renderData: [
@@ -266,7 +266,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
             title: 'Request a quote — ' . self::BRAND,
             slug: 'theme-' . $themeKey . '-contact',
             content: $this->prose(
-                'Request a quote',
+                'Tell us what needs fixing',
                 'Tell us about the job and a Rapid Response technician will call back with a price, usually within the hour.',
             ),
             renderData: [
@@ -291,7 +291,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
             title: 'No technicians free in that area today — ' . self::BRAND,
             slug: 'theme-' . $themeKey . '-empty',
             content: $this->prose(
-                'No technicians free in that area right now',
+                'We will help you find the next available slot',
                 'A graceful empty state for a service-area search with no free technicians today.',
             ),
             renderData: [
@@ -315,7 +315,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
             title: 'Page not found — ' . self::BRAND,
             slug: 'theme-' . $themeKey . '-404',
             content: $this->prose(
-                'Page not found',
+                'Call us and get back on track',
                 'A not-found page that routes visitors back to Rapid Response Plumbing & Electrical\'s business line.',
             ),
             renderData: [
@@ -341,7 +341,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
             title: 'Get a same-day quote — ' . self::BRAND,
             slug: 'theme-' . $themeKey . '-cta',
             content: $this->prose(
-                'Get a same-day quote',
+                'A firm price in under five minutes',
                 'A focused conversion page inviting homeowners to get a firm price from Rapid Response Plumbing & Electrical on the phone.',
             ),
             renderData: [
@@ -371,8 +371,17 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
         }
 
         return [
+            'header' => [
+                'meta' => ['navigation' => $this->navigation()],
+                'widgets' => [],
+            ],
             'main' => [
+                'meta' => ['html_class' => 'rco-shell'],
                 'widgets' => $widgets,
+            ],
+            'footer' => [
+                'meta' => ['footer' => $this->footer()],
+                'widgets' => [],
             ],
         ];
     }
@@ -471,7 +480,12 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
      */
     private function beforeAfterSection(string $heading, string $summary, array $media, string $variant = 'default'): array
     {
-        $images = array_values(array_unique(array_merge($media['detail'], $media['proof'])));
+        $images = array_values(array_filter([
+            $media['detail'][0] ?? null,
+            $media['proof'][0] ?? null,
+            $media['detail'][1] ?? null,
+            $media['proof'][1] ?? null,
+        ], static fn (mixed $image): bool => is_string($image) && $image !== ''));
 
         return [
             'type' => 'before-after-comparison',
@@ -481,13 +495,13 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
             'jobs' => [
                 [
                     'title' => 'Under-sink pipe repair',
-                    'summary' => 'Corroded copper pipe replaced and the cabinet dried out and resealed.',
+                    'summary' => 'Pipework inspection and repair beneath a kitchen basin.',
                     'beforeImage' => $images[0] ?? null,
                     'afterImage' => $images[1] ?? ($images[0] ?? null),
                 ],
                 [
                     'title' => 'Consumer unit upgrade',
-                    'summary' => 'Old fuse box replaced with a modern RCD consumer unit, fully certified.',
+                    'summary' => 'Electrical testing and a certified replacement consumer unit.',
                     'beforeImage' => $images[2] ?? ($images[0] ?? null),
                     'afterImage' => $images[3] ?? ($images[1] ?? null),
                 ],
@@ -599,6 +613,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
         return [
             'brand' => self::BRAND,
             'brandName' => self::BRAND,
+            'homeUrl' => '/theme-business',
             'items' => [
                 ['label' => 'Service Areas', 'url' => '/theme-business-directory'],
                 ['label' => 'Reviews', 'url' => '/#review-proof-wall'],

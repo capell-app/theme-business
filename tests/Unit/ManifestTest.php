@@ -53,3 +53,18 @@ it('requires theme-foundation and layout-builder', function (): void {
         ->toContain('capell-app/theme-foundation')
         ->toContain('capell-app/layout-builder');
 });
+
+it('captures every commercial surface from real routes in light and dark modes', function (): void {
+    $path = __DIR__ . '/../../docs/screenshots.json';
+    $manifest = json_decode((string) file_get_contents($path), true, flags: JSON_THROW_ON_ERROR);
+    $entries = is_array($manifest) ? ($manifest['entries'] ?? []) : [];
+
+    expect($entries)->toHaveCount(21);
+
+    foreach ($entries as $entry) {
+        expect($entry)->toBeArray()
+            ->and($entry['url'] ?? null)->toBe($entry['target'] ?? null)
+            ->and($entry['url'] ?? null)->not->toStartWith('/screenshot-fixtures/')
+            ->and($entry['colorSchemes'] ?? null)->toBe(['light', 'dark']);
+    }
+});

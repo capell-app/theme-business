@@ -81,3 +81,15 @@ it('declares the three emergency-availability-banner states with distinct copy',
         ->and(data_get($contactState, 'state'))->toBe('after-hours')
         ->and(data_get($notFoundState, 'state'))->toBe('open');
 });
+
+it('pairs lane-relevant plumbing and electrical media for service proof', function (): void {
+    $content = new BusinessDemoContent;
+    $proof = collect($content->sectionCopy('homepage'))->firstWhere('type', 'before-after-comparison');
+
+    expect(data_get($proof, 'summary'))
+        ->not->toContain('real jobs')
+        ->and(data_get($proof, 'jobs.0.beforeImage'))->toContain('photo-1676210134188-4c05dd172f89')
+        ->and(data_get($proof, 'jobs.0.afterImage'))->toContain('photo-1676210133055-eab6ef033ce3')
+        ->and(data_get($proof, 'jobs.1.beforeImage'))->toContain('photo-1758101755915-462eddc23f57')
+        ->and(data_get($proof, 'jobs.1.afterImage'))->toContain('photo-1566417110090-6b15a06ec800');
+});

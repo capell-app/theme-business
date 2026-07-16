@@ -112,7 +112,7 @@ final class BusinessThemeServiceProvider extends ServiceProvider
                     ],
                 ),
             ],
-            assets: ['css' => 'vendor/capell/themes/business.css'],
+            assets: [],
             runtime: FrontendRuntime::Blade,
             extends: 'default',
             frontend: [
@@ -178,15 +178,9 @@ final class BusinessThemeServiceProvider extends ServiceProvider
     /**
      * Registers this theme's own layout-builder areas: `header` and
      * `footer`, via `RegistersLayoutNativeThemeDefaults::registerStandardLayoutAreas()`.
-     * Business renders through Foundation's own shared header/footer chrome
-     * — no bespoke chrome views of its own, unlike Platform; its
-     * differentiation lives in the eight bespoke widgets and the
-     * state-driven urgency mechanic instead. `registerModelInterceptors()`
-     * still points `header_file`/`footer_file` at Foundation's default
-     * components explicitly, since `x-capell::layout.index`'s fallback to
-     * those defaults only fires when a freshly-seeded layout-native Theme's
-     * `header`/`footer` layout meta is null, which is not guaranteed
-     * without this seam (see `BusinessThemeInterceptor`).
+     * Business renders its owned local-service header and footer through the
+     * standard per-theme chrome seam. Editors can still replace either area
+     * with normal Layout Builder widgets.
      */
     private function registerLayoutAreas(): void
     {
@@ -195,7 +189,7 @@ final class BusinessThemeServiceProvider extends ServiceProvider
 
     /**
      * Sets `header_file`/`footer_file` on this theme's `Theme` row so public
-     * pages render Foundation's default header/footer chrome, mirroring
+     * pages render Business-owned header/footer chrome, mirroring
      * `PlatformThemeServiceProvider::registerModelInterceptors()`.
      */
     private function registerModelInterceptors(): void

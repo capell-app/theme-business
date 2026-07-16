@@ -3,6 +3,15 @@
 declare(strict_types=1);
 
 return [
+    'navigation' => [
+        'aria_label' => 'Primary navigation',
+        'brand' => 'Rapid Response Plumbing & Electrical',
+        'cta' => 'Get a quote',
+    ],
+    'footer' => [
+        'aria_label' => 'Footer',
+        'summary' => 'Licensed and insured plumbing and electrical services across the region.',
+    ],
     'availability' => [
         'state_open_label' => 'We are open now',
         'state_open_response_default' => 'Call now and we will dispatch a technician within the hour.',
