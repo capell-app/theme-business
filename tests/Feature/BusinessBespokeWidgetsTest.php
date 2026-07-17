@@ -12,11 +12,15 @@ use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
 use Capell\FoundationTheme\Data\ThemeDemoInstallData;
 use Capell\FoundationTheme\Providers\FoundationThemeServiceProvider;
 use Capell\FoundationTheme\Support\Demo\ThemeDemoPageInstaller;
+use Capell\Frontend\Contracts\FrontendContextReader;
+use Capell\Frontend\Facades\Frontend;
+use Capell\Frontend\Support\CapellFrontendContext;
 use Capell\LayoutBuilder\Models\Widget;
 use Capell\LayoutBuilder\Support\Creator\WidgetCreator;
 use Capell\ThemeBusiness\BusinessThemeServiceProvider;
 use Capell\ThemeBusiness\Enums\WidgetComponentEnum;
 use Capell\ThemeBusiness\Support\Demo\BusinessDemoContent;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\View;
 
@@ -166,6 +170,51 @@ it('renders owned header, footer, and nav chrome on the seeded homepage through 
 
     CapellCore::clearPackages();
     resolve(ThemeRegistry::class)->reset();
+});
+
+it('rejects unsafe layout navigation urls while preserving safe public links', function (): void {
+    bootBusinessThemeForBespokeWidgetTests();
+
+    $layout = (new Layout)->forceFill([
+        'containers' => [
+            'header' => [
+                'meta' => [
+                    'navigation' => [
+                        'brand' => 'Safe Business',
+                        'homeUrl' => 'javascript:alert(1)',
+                        'ctaLabel' => 'Contact us',
+                        'ctaUrl' => 'data:text/html,<script>alert(1)</script>',
+                        'items' => [
+                            ['label' => 'Services', 'url' => '/services'],
+                            ['label' => 'External', 'url' => 'https://example.test/work'],
+                            ['label' => 'Email', 'url' => 'mailto:team@example.test'],
+                            ['label' => 'Unsafe script', 'url' => 'javascript:alert(2)'],
+                            ['label' => 'Unsafe data', 'url' => 'data:text/html,unsafe'],
+                        ],
+                    ],
+                ],
+                'widgets' => [],
+            ],
+        ],
+    ]);
+
+    $contextReader = Mockery::mock(FrontendContextReader::class);
+    $contextReader->shouldReceive('layout')->andReturn($layout);
+    Frontend::swap(new CapellFrontendContext($contextReader));
+
+    $html = Blade::render('<x-capell-theme-business::business-header />');
+
+    expect($html)
+        ->toContain('href="/"')
+        ->toContain('href="/services"')
+        ->toContain('href="https://example.test/work"')
+        ->toContain('href="mailto:team@example.test"')
+        ->not->toContain('javascript:')
+        ->not->toContain('data:text/html')
+        ->not->toContain('Unsafe script')
+        ->not->toContain('Unsafe data');
+
+    CapellCore::clearPackages();
 });
 
 it('renders each bespoke widget view with real seeded copy and expected content fragments', function (): void {

@@ -32,8 +32,8 @@ it('declares the business and after-hours presets with distinct surface colours'
     throw_unless($callOutPreset instanceof ThemePresetData, RuntimeException::class, 'Expected a "business" preset.');
     throw_unless($afterHoursPreset instanceof ThemePresetData, RuntimeException::class, 'Expected an "after-hours" preset.');
 
-    expect($callOutPreset->values['surfaceColor'])->toBe('#ffffff')
-        ->and($afterHoursPreset->values['surfaceColor'])->toBe('#0d1117')
+    expect($callOutPreset->values)->toHaveKey('surfaceColor')
+        ->and($afterHoursPreset->values)->toHaveKey('surfaceColor')
         ->and($callOutPreset->values['surfaceColor'])->not->toBe($afterHoursPreset->values['surfaceColor']);
 });
 

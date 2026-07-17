@@ -17,7 +17,7 @@ final class BusinessFooter extends Component
 
     public readonly string $summary;
 
-    /** @var list<array<string, mixed>> */
+    /** @var list<array<array-key, mixed>> */
     public readonly array $columns;
 
     public readonly bool $hasFooterWidgets;
@@ -30,17 +30,50 @@ final class BusinessFooter extends Component
         $footer = is_array($footer) ? $footer : [];
         $columns = data_get($footer, 'columns', data_get($footer, 'items', []));
 
-        $this->brand = (string) data_get($footer, 'brand', __('capell-theme-business::sections.navigation.brand'));
-        $this->summary = (string) data_get($footer, 'summary', __('capell-theme-business::sections.footer.summary'));
-        $this->columns = collect(is_array($columns) ? $columns : [])
-            ->filter(static fn (mixed $column): bool => is_array($column))
-            ->values()
-            ->all();
+        $this->brand = self::stringValue(
+            data_get($footer, 'brand', __('capell-theme-business::sections.navigation.brand')),
+        );
+        $this->summary = self::stringValue(
+            data_get($footer, 'summary', __('capell-theme-business::sections.footer.summary')),
+        );
+        $this->columns = self::columns(is_array($columns) ? $columns : []);
         $this->hasFooterWidgets = is_array($footerWidgets) && $footerWidgets !== [];
     }
 
     public function render(): View
     {
         return view('capell-theme-business::components.business-footer');
+    }
+
+    private static function stringValue(mixed $value): string
+    {
+        if (is_string($value)) {
+            return $value;
+        }
+
+        if (is_int($value) || is_float($value) || is_bool($value)) {
+            return (string) $value;
+        }
+
+        return '';
+    }
+
+    /**
+     * @param  array<array-key, mixed>  $columns
+     * @return list<array<array-key, mixed>>
+     */
+    private static function columns(array $columns): array
+    {
+        $normalized = [];
+
+        foreach ($columns as $column) {
+            if (! is_array($column)) {
+                continue;
+            }
+
+            $normalized[] = $column;
+        }
+
+        return $normalized;
     }
 }

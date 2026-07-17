@@ -700,26 +700,16 @@
     }
 }
 
-@media (prefers-color-scheme: dark) {
-    .rco-shell {
-        --rco-ink: oklch(96% 0.01 80);
-        --rco-muted: oklch(78% 0.018 75);
-        --rco-line: oklch(37% 0.02 75);
-        --rco-accent: oklch(78% 0.16 70);
-        --rco-accent-soft: color-mix(
-            in oklch,
-            var(--rco-accent) 18%,
-            transparent
-        );
-        --rco-accent-line: color-mix(
-            in oklch,
-            var(--rco-accent) 55%,
-            transparent
-        );
-        --rco-surface: oklch(16% 0.018 255);
-        --rco-panel: oklch(21% 0.02 255);
-        color-scheme: dark;
-    }
+.dark .rco-shell {
+    --rco-ink: oklch(96% 0.01 80);
+    --rco-muted: oklch(78% 0.018 75);
+    --rco-line: oklch(37% 0.02 75);
+    --rco-accent: oklch(78% 0.16 70);
+    --rco-accent-soft: color-mix(in oklch, var(--rco-accent) 18%, transparent);
+    --rco-accent-line: color-mix(in oklch, var(--rco-accent) 55%, transparent);
+    --rco-surface: oklch(16% 0.018 255);
+    --rco-panel: oklch(21% 0.02 255);
+    color-scheme: dark;
 }
 
 @media (forced-colors: active) {

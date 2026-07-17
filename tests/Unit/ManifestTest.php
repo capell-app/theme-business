@@ -59,9 +59,13 @@ it('captures every commercial surface from real routes in light and dark modes',
     $manifest = json_decode((string) file_get_contents($path), true, flags: JSON_THROW_ON_ERROR);
     $entries = is_array($manifest) ? ($manifest['entries'] ?? []) : [];
 
+    throw_unless(is_array($entries), RuntimeException::class, 'Expected screenshot entries to be an array.');
+
     expect($entries)->toHaveCount(21);
 
     foreach ($entries as $entry) {
+        throw_unless(is_array($entry), RuntimeException::class, 'Expected each screenshot entry to be an array.');
+
         expect($entry)->toBeArray()
             ->and($entry['url'] ?? null)->toBe($entry['target'] ?? null)
             ->and($entry['url'] ?? null)->not->toStartWith('/screenshot-fixtures/')
