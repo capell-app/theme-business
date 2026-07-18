@@ -13,8 +13,6 @@ use Capell\FoundationTheme\Data\ThemeDemoInstallData;
 use Capell\FoundationTheme\Providers\FoundationThemeServiceProvider;
 use Capell\FoundationTheme\Support\Demo\ThemeDemoPageInstaller;
 use Capell\Frontend\Contracts\FrontendContextReader;
-use Capell\Frontend\Facades\Frontend;
-use Capell\Frontend\Support\CapellFrontendContext;
 use Capell\LayoutBuilder\Models\Widget;
 use Capell\LayoutBuilder\Support\Creator\WidgetCreator;
 use Capell\ThemeBusiness\BusinessThemeServiceProvider;
@@ -200,7 +198,7 @@ it('rejects unsafe layout navigation urls while preserving safe public links', f
 
     $contextReader = Mockery::mock(FrontendContextReader::class);
     $contextReader->shouldReceive('layout')->andReturn($layout);
-    Frontend::swap(new CapellFrontendContext($contextReader));
+    app()->instance(FrontendContextReader::class, $contextReader);
 
     $html = Blade::render('<x-capell-theme-business::business-header />');
 
