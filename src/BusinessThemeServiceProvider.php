@@ -12,6 +12,7 @@ use Capell\Core\Facades\CapellCore;
 use Capell\Core\Models\Theme;
 use Capell\Core\Support\Renderables\RenderableRegistry;
 use Capell\Core\ThemeStudio\Data\ThemeDefinitionData;
+use Capell\Core\ThemeStudio\Data\ThemeFrontendBuildAssetsData;
 use Capell\Core\ThemeStudio\Data\ThemePresetData;
 use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
 use Capell\FoundationTheme\Support\Editor\StandardThemeEditorSchema;
@@ -47,6 +48,12 @@ final class BusinessThemeServiceProvider extends ServiceProvider
     use RegistersLayoutNativeThemeDefaults;
 
     public const string THEME_KEY = 'business';
+
+    public const string CSS_SOURCE = 'resources/css/theme-business.css';
+
+    public const string CSS_BUILD_INPUT = 'resources/css/capell/themes/business.css';
+
+    public const string CSS_CONDITION = 'theme-css:business';
 
     public static string $packageName = 'capell-app/theme-business';
 
@@ -117,6 +124,11 @@ final class BusinessThemeServiceProvider extends ServiceProvider
             extends: 'default',
             frontend: [
                 'editor' => StandardThemeEditorSchema::definition(),
+                'assets' => new ThemeFrontendBuildAssetsData(
+                    cssSource: self::CSS_SOURCE,
+                    cssBuildInput: self::CSS_BUILD_INPUT,
+                    condition: self::CSS_CONDITION,
+                ),
             ],
         );
     }
@@ -168,9 +180,9 @@ final class BusinessThemeServiceProvider extends ServiceProvider
     {
         CapellCore::registerVendorAsset(new VendorAssetData(
             type: VendorAssetEnum::TailwindImport,
-            value: 'resources/css/theme-business.css',
+            value: self::CSS_SOURCE,
             packageName: self::$packageName,
-            condition: 'theme-css:business',
+            condition: self::CSS_CONDITION,
         ));
         CapellCore::registerVendorAsset(VendorAssetData::tailwindSource('resources/views/**/*.blade.php', self::$packageName));
     }

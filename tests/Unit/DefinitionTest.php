@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Capell\Core\Facades\CapellCore;
+use Capell\Core\ThemeStudio\Data\ThemeFrontendBuildAssetsData;
 use Capell\Core\ThemeStudio\Data\ThemePresetData;
 use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
 use Capell\ThemeBusiness\BusinessThemeServiceProvider;
@@ -16,6 +17,10 @@ it('defines the business theme contract', function (): void {
         ->and($definition->extends)->toBe('default')
         ->and($definition->runtime->value)->toBe('blade')
         ->and($definition->assets)->toBe([])
+        ->and($definition->frontendBuildAssets())->toBeInstanceOf(ThemeFrontendBuildAssetsData::class)
+        ->and($definition->frontendBuildAssets()?->cssSource)->toBe('resources/css/theme-business.css')
+        ->and($definition->frontendBuildAssets()?->cssBuildInput)->toBe('resources/css/capell/themes/business.css')
+        ->and($definition->frontendBuildAssets()?->condition)->toBe('theme-css:business')
         ->and($definition->presets)->toHaveCount(2);
 });
 

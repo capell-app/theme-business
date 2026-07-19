@@ -15,77 +15,65 @@ use Capell\ThemeBusiness\View\Components\QuoteRequestPath;
  * (never `CapellCore::isPackageInstalled()` inside a public `@php` Blade
  * block; see `AssertsPublicThemeOutputSafety`'s `@php` policy).
  */
-it('reports form-builder unavailable when the package is not installed', function (): void {
-    CapellCore::clearPackages();
-
-    expect(FormBuilderAvailability::check())->toBeFalse();
-
+beforeEach(function (): void {
     CapellCore::clearPackages();
 });
 
-it('reports form-builder available once the package is installed', function (): void {
+afterEach(function (): void {
     CapellCore::clearPackages();
-    CapellCore::forcePackageInstalled('capell-app/form-builder');
+});
+
+function registerThemeBusinessOptionalPackage(string $packageName, string $packageDirectory): void
+{
+    CapellCore::registerPackage(
+        $packageName,
+        path: realpath(__DIR__ . '/../../../' . $packageDirectory) ?: null,
+    );
+}
+
+it('reports form-builder unavailable when the package is not discoverable', function (): void {
+    expect(FormBuilderAvailability::check())->toBeFalse();
+});
+
+it('reports form-builder available once the package is discoverable', function (): void {
+    registerThemeBusinessOptionalPackage('capell-app/form-builder', 'form-builder');
 
     expect(FormBuilderAvailability::check())->toBeTrue();
-
-    CapellCore::clearPackages();
 });
 
-it('reports bookings unavailable when the package is not installed', function (): void {
-    CapellCore::clearPackages();
-
+it('reports bookings unavailable when the package is not discoverable', function (): void {
     expect(BookingsAvailability::check())->toBeFalse();
-
-    CapellCore::clearPackages();
 });
 
-it('reports bookings available once the package is installed', function (): void {
-    CapellCore::clearPackages();
-    CapellCore::forcePackageInstalled('capell-app/bookings');
+it('reports bookings available once the package is discoverable', function (): void {
+    registerThemeBusinessOptionalPackage('capell-app/bookings', 'bookings');
 
     expect(BookingsAvailability::check())->toBeTrue();
-
-    CapellCore::clearPackages();
 });
 
-it('reports blog unavailable when the package is not installed', function (): void {
-    CapellCore::clearPackages();
-
+it('reports blog unavailable when the package is not discoverable', function (): void {
     expect(BlogAvailability::check())->toBeFalse();
-
-    CapellCore::clearPackages();
 });
 
-it('resolves the quote-request path to mailto when neither optional package is installed', function (): void {
-    CapellCore::clearPackages();
-
+it('resolves the quote-request path to mailto when neither optional package is discoverable', function (): void {
     $component = new QuoteRequestPath(phoneNumber: '0800 555 0192', emailAddress: 'quotes@example.test');
 
     expect($component->path)->toBe('mailto');
-
-    CapellCore::clearPackages();
 });
 
-it('resolves the quote-request path to bookings when only bookings is installed', function (): void {
-    CapellCore::clearPackages();
-    CapellCore::forcePackageInstalled('capell-app/bookings');
+it('resolves the quote-request path to bookings when only bookings is discoverable', function (): void {
+    registerThemeBusinessOptionalPackage('capell-app/bookings', 'bookings');
 
     $component = new QuoteRequestPath(phoneNumber: '0800 555 0192', emailAddress: 'quotes@example.test');
 
     expect($component->path)->toBe('bookings');
-
-    CapellCore::clearPackages();
 });
 
-it('resolves the quote-request path to form when form-builder is installed, even alongside bookings', function (): void {
-    CapellCore::clearPackages();
-    CapellCore::forcePackageInstalled('capell-app/bookings');
-    CapellCore::forcePackageInstalled('capell-app/form-builder');
+it('resolves the quote-request path to form when form-builder is discoverable, even alongside bookings', function (): void {
+    registerThemeBusinessOptionalPackage('capell-app/bookings', 'bookings');
+    registerThemeBusinessOptionalPackage('capell-app/form-builder', 'form-builder');
 
     $component = new QuoteRequestPath(phoneNumber: '0800 555 0192', emailAddress: 'quotes@example.test');
 
     expect($component->path)->toBe('form');
-
-    CapellCore::clearPackages();
 });
