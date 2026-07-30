@@ -10,9 +10,7 @@
     data-quote-path="{{ $path }}"
 >
     @if ($path === 'form')
-        <p class="rco-quote-path-note">
-            {{ __('capell-theme-business::sections.quote_path.form_available') }}
-        </p>
+        <p class="rco-quote-path-note">{{ __('capell-theme-business::sections.quote_path.form_available') }}</p>
         <a
             href="{{ $quoteUrl }}"
             class="rco-btn rco-btn-primary"
@@ -20,9 +18,7 @@
             {{ __('capell-theme-business::sections.quote_path.form_cta') }}
         </a>
     @elseif ($path === 'bookings')
-        <p class="rco-quote-path-note">
-            {{ __('capell-theme-business::sections.quote_path.bookings_available') }}
-        </p>
+        <p class="rco-quote-path-note">{{ __('capell-theme-business::sections.quote_path.bookings_available') }}</p>
         <a
             href="{{ $quoteUrl }}"
             class="rco-btn rco-btn-primary"
@@ -30,9 +26,7 @@
             {{ __('capell-theme-business::sections.quote_path.bookings_cta') }}
         </a>
     @else
-        <p class="rco-quote-path-note">
-            {{ __('capell-theme-business::sections.quote_path.mailto_available') }}
-        </p>
+        <p class="rco-quote-path-note">{{ __('capell-theme-business::sections.quote_path.mailto_available') }}</p>
         <a
             href="tel:{{ $phoneNumber }}"
             class="rco-btn rco-btn-primary"

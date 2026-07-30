@@ -17,11 +17,9 @@
         ? [__('capell-theme-business::sections.pricing.column_job'), __('capell-theme-business::sections.pricing.column_price')]
         : [__('capell-theme-business::sections.pricing.column_job'), __('capell-theme-business::sections.pricing.column_price'), __('capell-theme-business::sections.pricing.column_notes')];
 
-    $tableRows = $rows->map(function (array $row) use ($variant): array {
-        return $variant === 'business-only'
+    $tableRows = $rows->map(fn (array $row): array => $variant === 'business-only'
             ? [data_get($row, 'job', ''), data_get($row, 'price', '')]
-            : [data_get($row, 'job', ''), data_get($row, 'price', ''), data_get($row, 'notes', '')];
-    })->all();
+            : [data_get($row, 'job', ''), data_get($row, 'price', ''), data_get($row, 'notes', '')])->all();
 @endphp
 
 <section

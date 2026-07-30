@@ -44,11 +44,13 @@
                     {{ $ctaLabel }}
                 </a>
 
-                {!! view('capell-theme-foundation::theme.partials.mobile-navigation', [
-                    'links' => $items,
-                    'ctaLabel' => $ctaLabel,
-                    'ctaUrl' => $ctaUrl,
-                ])->render() !!}
+                {!!
+                    view('capell-theme-foundation::theme.partials.mobile-navigation', [
+                        'links' => $items,
+                        'ctaLabel' => $ctaLabel,
+                        'ctaUrl' => $ctaUrl,
+                    ])->render()
+                !!}
             </nav>
         @endif
     </div>

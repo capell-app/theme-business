@@ -50,9 +50,7 @@
                         {{ str_repeat('★', (int) data_get($review, 'rating', 5)) }}
                     </p>
                     <p class="rco-review-quote">&ldquo;{{ data_get($review, 'quote', '') }}&rdquo;</p>
-                    <p class="rco-review-author">
-                        {{ data_get($review, 'author', '') }}
-                    </p>
+                    <p class="rco-review-author">{{ data_get($review, 'author', '') }}</p>
                 </li>
             @endforeach
         </ul>
