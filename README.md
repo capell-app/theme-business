@@ -39,13 +39,13 @@ Screenshot contract: `docs/screenshots.json`.
 
 Desktop, tablet, and mobile variants remain defined in the screenshot contract; this list groups them by workflow.
 
-- Business Homepage (frontend, required).
-- Business Directory (frontend, required).
-- Business Detail (frontend, required).
-- Business Contact form (frontend, optional).
-- Business Empty state (frontend, optional).
-- Business 404 (frontend, optional).
-- Business Get started (frontend, required).
+- Business Homepage (frontend, required evidence).
+- Business Directory (frontend, required evidence).
+- Business Detail (frontend, required evidence).
+- Business Contact form (frontend, supplementary evidence).
+- Business Empty state (frontend, supplementary evidence).
+- Business 404 (frontend, supplementary evidence).
+- Business Get started (frontend, required evidence).
 
 ## Technical Shape
 
@@ -93,7 +93,7 @@ This theme has no schema impact. It relies on core Capell site, page, locale, an
 
 1. Install the package: `composer require capell-app/theme-business`.
 2. No package-specific setup command or migrations are declared.
-3. Open the Business Homepage and confirm the public output renders without admin state.
+3. Open `/theme-business` and confirm the public output renders without admin state.
 
 ## Next Steps
 
