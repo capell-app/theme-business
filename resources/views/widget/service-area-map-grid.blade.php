@@ -14,6 +14,7 @@
     $summary = $widget->getMeta('summary', __('capell-theme-business::sections.service_areas.summary'));
     $variant = $widget->getMeta('variant', 'default');
     $areas = collect($widget->getMeta('areas', []))->take(50);
+    $businessName = (string) $widget->getMeta('businessName', '');
 @endphp
 
 <section
@@ -22,6 +23,16 @@
     data-widget="service-area-map-grid"
     data-variant="{{ $variant }}"
 >
+    @if ($businessName !== '' && $areas->isNotEmpty())
+        <x-capell-theme-foundation::structured-data
+            :schema="[
+            '@context' => 'https://schema.org',
+            '@type' => 'LocalBusiness',
+            'name' => $businessName,
+            'areaServed' => $areas->pluck('name')->filter()->values()->all(),
+        ]"
+        />
+    @endif
     <div class="rco-section-inner">
         <h2>{{ $heading }}</h2>
         <p class="rco-section-summary">{{ $summary }}</p>

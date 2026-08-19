@@ -463,6 +463,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
             'heading' => $heading,
             'summary' => $summary,
             'variant' => $variant,
+            'businessName' => self::BRAND,
             'areas' => [
                 ['name' => 'Riverside', 'postcode' => 'RS1'],
                 ['name' => 'Maple Heights', 'postcode' => 'MH4'],
@@ -558,6 +559,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
             'heading' => $heading,
             'summary' => $summary,
             'variant' => $variant,
+            'businessName' => self::BRAND,
             'reviews' => [
                 ['author' => 'Priya N.', 'rating' => 5, 'quote' => 'Called at 7am about a burst pipe and someone was at my door before 8. Fixed, cleaned up, and gone within the hour.'],
                 ['author' => 'Tom W.', 'rating' => 5, 'quote' => 'Rewired our consumer unit the same day we called. Tidy work and the price matched the quote exactly.'],
@@ -577,6 +579,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
             'heading' => $heading,
             'summary' => $summary,
             'variant' => $variant,
+            'businessName' => self::BRAND,
             'rows' => [
                 ['job' => 'Emergency business (assessment)', 'price' => 'from £65', 'notes' => 'Waived if you go ahead with the job'],
                 ['job' => 'Burst pipe repair', 'price' => 'from £120', 'notes' => 'Parts and drying quoted separately'],

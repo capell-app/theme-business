@@ -30,6 +30,8 @@
                         <img
                             src="{{ data_get($badge, 'logo') }}"
                             alt="{{ data_get($badge, 'name', '') }}"
+                            width="160"
+                            height="40"
                             loading="lazy"
                             decoding="async"
                             class="rco-accreditation-logo"

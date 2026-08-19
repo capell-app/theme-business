@@ -245,11 +245,13 @@ it('renders each bespoke widget view with real seeded copy and expected content 
 
     expect(view('capell-theme-business::widget.service-area-map-grid', ['widget' => $serviceAreaWidget])->render())
         ->toContain('Riverside')
+        ->toContain('"@type":"LocalBusiness"')
         ->not->toContain('capell-app/theme-business');
 
     expect(view('capell-theme-business::widget.before-after-comparison', ['widget' => $beforeAfterWidget])->render())
         ->toContain('Under-sink pipe repair')
         ->toContain('data-compare-slider')
+        ->toContain('aria-label="Under-sink pipe repair before and after"')
         ->not->toContain('capell-app/theme-business');
 
     expect(view('capell-theme-business::widget.quote-path-stepper', ['widget' => $quotePathWidget])->render())
@@ -262,6 +264,8 @@ it('renders each bespoke widget view with real seeded copy and expected content 
 
     expect(view('capell-theme-business::widget.review-proof-wall', ['widget' => $reviewWidget])->render())
         ->toContain('Priya N.')
+        ->not->toContain('"@type":"AggregateRating"')
+        ->toContain('aria-label="5 out of 5"')
         ->not->toContain('capell-app/theme-business');
 
     expect(view('capell-theme-business::widget.team-on-the-road-cards', ['widget' => $teamWidget])->render())
@@ -269,6 +273,61 @@ it('renders each bespoke widget view with real seeded copy and expected content 
         ->not->toContain('capell-app/theme-business');
 
     CapellCore::clearPackages();
+});
+
+it('reserves a stable slot for accreditation logos without distorting arbitrary source ratios', function (): void {
+    bootBusinessThemeForBespokeWidgetTests();
+
+    $section = callOutSectionOfType((new BusinessDemoContent)->sectionCopy('homepage'), 'accreditation-insurance-strips');
+    $section['badges'] = [[
+        'name' => 'Independent accreditation',
+        'logo' => 'https://accreditation.example.test/logo.svg',
+    ]];
+
+    $widget = resolve(WidgetCreator::class)->bespokeContentWidget(
+        key: 'business-accreditation-logo-layout-test-1',
+        name: 'Accreditation logo layout test',
+        component: WidgetComponentEnum::AccreditationInsuranceStrips->value,
+        meta: $section,
+    );
+
+    $html = view('capell-theme-business::widget.accreditation-insurance-strips', ['widget' => $widget])->render();
+    $stylesheet = file_get_contents(dirname(__DIR__, 2) . '/resources/css/theme-business.css');
+
+    expect($html)
+        ->toContain('width="160"')
+        ->toContain('height="40"')
+        ->toContain('https://accreditation.example.test/logo.svg');
+
+    expect($stylesheet)
+        ->toBeString()
+        ->toMatch('/\\.rco-accreditation-logo\\s*\\{[^}]*block-size:\\s*2\\.5rem;[^}]*inline-size:\\s*10rem;[^}]*object-fit:\\s*contain;[^}]*\\}/s');
+
+    CapellCore::clearPackages();
+});
+
+it('uses translated accessible names with language-controlled placeholder order', function (): void {
+    bootBusinessThemeForBespokeWidgetTests();
+
+    $locale = app()->getLocale();
+    Lang::addLines([
+        'sections.reviews.rating_aria_label' => 'Sur 5 :rating',
+        'sections.before_after.slider_aria_label' => 'Avant et après — :title',
+    ], 'fr', 'capell-theme-business');
+    app()->setLocale('fr');
+
+    try {
+        $review = (new Widget)->forceFill(['meta' => ['reviews' => [['rating' => 4, 'quote' => 'Reliable', 'author' => 'Priya N.']]]]);
+        $comparison = (new Widget)->forceFill(['meta' => ['jobs' => [['title' => 'Under-sink pipe repair', 'beforeImage' => '/before.jpg', 'afterImage' => '/after.jpg']]]]);
+
+        expect(view('capell-theme-business::widget.review-proof-wall', ['widget' => $review])->render())
+            ->toContain('aria-label="Sur 5 4"')
+            ->and(view('capell-theme-business::widget.before-after-comparison', ['widget' => $comparison])->render())
+            ->toContain('aria-label="Avant et après — Under-sink pipe repair"');
+    } finally {
+        app()->setLocale($locale);
+        CapellCore::clearPackages();
+    }
 });
 
 it('renders the pricing-guide-table widget through the shared responsive-table-to-cards primitive', function (): void {
@@ -289,7 +348,33 @@ it('renders the pricing-guide-table widget through the shared responsive-table-t
     expect($html)
         ->toContain('Burst pipe repair')
         ->toContain('Guide price')
+        ->toContain('"@type":"Service"')
         ->not->toContain('capell-app/theme-business');
+
+    CapellCore::clearPackages();
+});
+
+it('emits aggregate ratings only when independently supplied rating evidence is present', function (): void {
+    bootBusinessThemeForBespokeWidgetTests();
+
+    $widget = resolve(WidgetCreator::class)->bespokeContentWidget(
+        key: 'business-rating-evidence-test-1',
+        name: 'Rating evidence test',
+        component: WidgetComponentEnum::ReviewProofWall->value,
+        meta: [
+            'businessName' => 'Rapid Response Plumbing & Electrical',
+            'aggregateRating' => ['ratingValue' => 4.8, 'reviewCount' => 127],
+            'ratingSourceUrl' => 'https://reviews.example.test/rapid-response',
+        ],
+    );
+
+    $html = view('capell-theme-business::widget.review-proof-wall', ['widget' => $widget])->render();
+
+    expect($html)
+        ->toContain('"@type":"AggregateRating"')
+        ->toContain('"ratingValue":4.8')
+        ->toContain('"reviewCount":127')
+        ->toContain('https://reviews.example.test/rapid-response');
 
     CapellCore::clearPackages();
 });

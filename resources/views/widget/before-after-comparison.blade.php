@@ -55,7 +55,7 @@
                             role="slider"
                             tabindex="0"
                             aria-orientation="horizontal"
-                            aria-label="{{ data_get($job, 'title', '') }} before and after"
+                            aria-label="{{ __('capell-theme-business::sections.before_after.slider_aria_label', ['title' => data_get($job, 'title', '')]) }}"
                             aria-valuemin="0"
                             aria-valuemax="100"
                             aria-valuenow="50"

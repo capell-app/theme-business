@@ -11,6 +11,11 @@
     $summary = $widget->getMeta('summary', __('capell-theme-business::sections.reviews.summary'));
     $variant = $widget->getMeta('variant', 'default');
     $reviews = collect($widget->getMeta('reviews', []))->take(50);
+    $businessName = (string) $widget->getMeta('businessName', '');
+    $aggregateRating = $widget->getMeta('aggregateRating', []);
+    $ratingValue = data_get($aggregateRating, 'ratingValue');
+    $reviewCount = data_get($aggregateRating, 'reviewCount');
+    $ratingSourceUrl = $widget->getMeta('ratingSourceUrl');
     $featuredReview = $variant === 'featured' ? $reviews->first() : null;
     $remainingReviews = $variant === 'featured' ? $reviews->skip(1) : $reviews;
 @endphp
@@ -21,6 +26,21 @@
     data-widget="review-proof-wall"
     data-variant="{{ $variant }}"
 >
+    @if ($businessName !== '' && is_numeric($ratingValue) && is_numeric($reviewCount) && filled($ratingSourceUrl))
+        <x-capell-theme-foundation::structured-data
+            :schema="[
+            '@context' => 'https://schema.org',
+            '@type' => 'LocalBusiness',
+            'name' => $businessName,
+            'aggregateRating' => [
+                '@type' => 'AggregateRating',
+                'ratingValue' => (float) $ratingValue,
+                'reviewCount' => (int) $reviewCount,
+            ],
+            'sameAs' => (string) $ratingSourceUrl,
+        ]"
+        />
+    @endif
     <div class="rco-section-inner">
         <h2>{{ $heading }}</h2>
         <p class="rco-section-summary">{{ $summary }}</p>
@@ -32,7 +52,7 @@
                     {{ data_get($featuredReview, 'author', '') }}
                     <span
                         class="rco-review-rating"
-                        aria-label="{{ data_get($featuredReview, 'rating', 5) }} out of 5"
+                        aria-label="{{ __('capell-theme-business::sections.reviews.rating_aria_label', ['rating' => data_get($featuredReview, 'rating', 5)]) }}"
                     >
                         {{ str_repeat('★', (int) data_get($featuredReview, 'rating', 5)) }}
                     </span>
@@ -45,7 +65,7 @@
                 <li class="rco-review-card">
                     <p
                         class="rco-review-rating"
-                        aria-label="{{ data_get($review, 'rating', 5) }} out of 5"
+                        aria-label="{{ __('capell-theme-business::sections.reviews.rating_aria_label', ['rating' => data_get($review, 'rating', 5)]) }}"
                     >
                         {{ str_repeat('★', (int) data_get($review, 'rating', 5)) }}
                     </p>

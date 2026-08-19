@@ -30,6 +30,7 @@ return [
         'summary' => 'Drag the slider to compare the job before and after our team finished.',
         'before_label' => 'before',
         'after_label' => 'after',
+        'slider_aria_label' => ':title before and after',
     ],
     'quote_path' => [
         'heading' => 'How a quote works',
@@ -48,6 +49,7 @@ return [
     'reviews' => [
         'heading' => 'What local customers say',
         'summary' => 'Real reviews from jobs completed across our service area.',
+        'rating_aria_label' => ':rating out of 5',
     ],
     'pricing' => [
         'heading' => 'Guide prices',
