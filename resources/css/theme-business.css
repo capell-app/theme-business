@@ -728,3 +728,60 @@
         forced-color-adjust: none;
     }
 }
+
+/* --theme-availability-emphasis (Theme Studio identity control, this theme
+   only). Business is a local-trade conversion theme, and its signature
+   surface is the availability banner: open/after-hours/closed state, pulsing
+   dot, response-time promise and call CTA. How insistent that banner is, is
+   the decision every operator makes differently — a 24/7 emergency plumber
+   wants it pinned and loud, a studio-hours firm wants it barely there.
+   Options are discreet | standard | urgent; `standard` is the unconditioned
+   default so an unset value renders exactly as before. */
+@container rco-tokens style(--theme-availability-emphasis: discreet) {
+    .rco-shell .rco-availability-banner {
+        padding-block: 0.5rem;
+    }
+
+    .rco-shell .rco-availability-label {
+        font-size: 0.95rem;
+        font-weight: 600;
+    }
+
+    .rco-shell .rco-availability-response {
+        display: none;
+    }
+
+    .rco-shell .rco-availability-dot {
+        animation: none;
+        block-size: 0.55rem;
+        inline-size: 0.55rem;
+    }
+}
+
+@container rco-tokens style(--theme-availability-emphasis: urgent) {
+    .rco-shell .rco-availability-banner {
+        background: var(--rco-panel);
+        border-block-end-color: var(--rco-accent-line);
+        border-block-end-width: 3px;
+        padding-block: 1.5rem;
+        position: sticky;
+        top: 0;
+        z-index: 30;
+    }
+
+    .rco-shell .rco-availability-label {
+        font-size: 1.45rem;
+        letter-spacing: -0.01em;
+    }
+
+    .rco-shell .rco-availability-dot {
+        block-size: 1.1rem;
+        inline-size: 1.1rem;
+    }
+
+    .rco-shell .rco-availability-cta .rco-btn {
+        font-size: 1.05rem;
+        padding-block: 0.9rem;
+        padding-inline: 1.6rem;
+    }
+}

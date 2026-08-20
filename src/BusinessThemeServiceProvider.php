@@ -91,6 +91,7 @@ final class BusinessThemeServiceProvider extends ServiceProvider
                         'radius' => 'md',
                         'headingScale' => 'expressive',
                         'cardDensity' => 'comfortable',
+                        'availabilityEmphasis' => 'standard',
                     ],
                 ),
                 new ThemePresetData(
@@ -116,6 +117,7 @@ final class BusinessThemeServiceProvider extends ServiceProvider
                         'radius' => 'md',
                         'headingScale' => 'expressive',
                         'cardDensity' => 'comfortable',
+                        'availabilityEmphasis' => 'standard',
                     ],
                 ),
             ],
@@ -123,7 +125,10 @@ final class BusinessThemeServiceProvider extends ServiceProvider
             runtime: FrontendRuntime::Blade,
             extends: 'default',
             frontend: [
-                'editor' => StandardThemeEditorSchema::definition(),
+                'editor' => StandardThemeEditorSchema::withExtraTokens(
+                    groups: ['identity' => ['availabilityEmphasis']],
+                    tokens: ['availabilityEmphasis' => ['options' => ['discreet', 'standard', 'urgent']]],
+                ),
                 'assets' => new ThemeFrontendBuildAssetsData(
                     cssSource: self::CSS_SOURCE,
                     cssBuildInput: self::CSS_BUILD_INPUT,

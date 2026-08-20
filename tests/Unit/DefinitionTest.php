@@ -54,3 +54,29 @@ it('registers business as definition-only with no legacy renderer', function ():
 
     CapellCore::clearPackages();
 });
+
+it('exposes the business identity control and consumes it in CSS', function (): void {
+    $definition = BusinessThemeServiceProvider::definition();
+    $schema = $definition->frontend['editor'];
+
+    expect($schema['groups']['identity'])->toBe(['availabilityEmphasis'])
+        ->and($schema['tokens']['availabilityEmphasis']['options'])->toBe(['discreet', 'standard', 'urgent']);
+
+    foreach ($definition->presets as $preset) {
+        expect($preset->values['availabilityEmphasis'] ?? null)->toBe('standard');
+    }
+
+    $css = (string) file_get_contents(dirname(__DIR__, 2) . '/resources/css/theme-business.css');
+
+    foreach (['discreet', 'standard', 'urgent'] as $option) {
+        $block = 'style(--theme-availability-emphasis: ' . $option . ')';
+
+        if ($option === 'standard') {
+            expect($css)->not->toContain($block);
+
+            continue;
+        }
+
+        expect($css)->toContain($block);
+    }
+});
