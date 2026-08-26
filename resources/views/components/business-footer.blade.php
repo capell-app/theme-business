@@ -1,3 +1,7 @@
+@php
+    use Capell\Core\Support\Security\PublicUrlSanitizer;
+@endphp
+
 <footer
     id="footer"
     class="rco-shell rco-footer"
@@ -26,10 +30,14 @@
                         </h3>
                         <ul>
                             @foreach (data_get($column, 'links', []) as $link)
+                                @php
+                                    $safeFooterLinkUrl = PublicUrlSanitizer::sanitize(
+                                        data_get($link, 'url', data_get($link, 'href', '/')),
+                                    ) ?? '/';
+                                @endphp
+
                                 <li>
-                                    <a
-                                        href="{{ data_get($link, 'url', data_get($link, 'href', '/')) }}"
-                                    >
+                                    <a href="{{ $safeFooterLinkUrl }}">
                                         {{ data_get($link, 'label', data_get($link, 'title', '')) }}
                                     </a>
                                 </li>

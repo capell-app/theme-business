@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Capell\ThemeBusiness\View\Components;
 
+use Capell\Core\Support\Security\PublicUrlSanitizer;
 use Capell\ThemeBusiness\Support\BookingsAvailability;
 use Capell\ThemeBusiness\Support\FormBuilderAvailability;
 use Illuminate\Contracts\View\View;
@@ -28,11 +29,14 @@ final class QuoteRequestPath extends Component
 {
     public string $path;
 
+    public readonly string $quoteUrl;
+
     public function __construct(
         public readonly string $phoneNumber,
         public readonly string $emailAddress,
-        public readonly string $quoteUrl = '#',
+        string $quoteUrl = '#',
     ) {
+        $this->quoteUrl = PublicUrlSanitizer::sanitize($quoteUrl) ?? '#';
         $this->path = match (true) {
             FormBuilderAvailability::check() => 'form',
             BookingsAvailability::check() => 'bookings',

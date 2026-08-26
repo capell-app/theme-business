@@ -1,4 +1,6 @@
 @php
+    use Capell\Core\Support\Security\PublicUrlSanitizer;
+
     /**
      * team-on-the-road-cards — team member cards.
      *
@@ -26,10 +28,14 @@
 
         <ul class="rco-team-grid">
             @foreach ($members as $member)
+                @php
+                    $safeMemberPhoto = PublicUrlSanitizer::sanitize(data_get($member, 'photo'));
+                @endphp
+
                 <li class="rco-team-card">
-                    @if (filled(data_get($member, 'photo')))
+                    @if (filled($safeMemberPhoto))
                         <img
-                            src="{{ data_get($member, 'photo') }}"
+                            src="{{ $safeMemberPhoto }}"
                             alt="{{ data_get($member, 'name', '') }}"
                             loading="lazy"
                             decoding="async"

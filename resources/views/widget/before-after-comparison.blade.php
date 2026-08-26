@@ -1,4 +1,6 @@
 @php
+    use Capell\Core\Support\Security\PublicUrlSanitizer;
+
     /**
      * before-after-comparison — reuses the shared Wave 2.6 `compare-slider.js`
      * module (`role="slider"` + arrow keys) instead of new comparison JS;
@@ -29,6 +31,11 @@
             class="rco-before-after-grid rco-before-after-grid--{{ $variant }}"
         >
             @foreach ($jobs as $job)
+                @php
+                    $safeBeforeImage = PublicUrlSanitizer::sanitize(data_get($job, 'beforeImage', '')) ?? '';
+                    $safeAfterImage = PublicUrlSanitizer::sanitize(data_get($job, 'afterImage', '')) ?? '';
+                @endphp
+
                 <figure class="rco-before-after-card">
                     <div
                         class="rco-before-after-compare"
@@ -37,14 +44,14 @@
                     >
                         <img
                             class="rco-before-after-layer"
-                            src="{{ data_get($job, 'beforeImage', '') }}"
+                            src="{{ $safeBeforeImage }}"
                             alt="{{ data_get($job, 'title', '') }} — {{ __('capell-theme-business::sections.before_after.before_label') }}"
                             loading="lazy"
                             decoding="async"
                         />
                         <img
                             class="rco-before-after-layer rco-before-after-layer-after"
-                            src="{{ data_get($job, 'afterImage', '') }}"
+                            src="{{ $safeAfterImage }}"
                             alt="{{ data_get($job, 'title', '') }} — {{ __('capell-theme-business::sections.before_after.after_label') }}"
                             loading="lazy"
                             decoding="async"

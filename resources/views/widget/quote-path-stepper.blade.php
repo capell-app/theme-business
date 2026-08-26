@@ -1,4 +1,6 @@
 @php
+    use Capell\Core\Support\Security\PublicUrlSanitizer;
+
     /**
      * quote-path-stepper — a numbered "how to get a quote" flow. The final
      * step's CTA is the provider-resolved
@@ -18,7 +20,7 @@
     $steps = collect($widget->getMeta('steps', []))->take(10);
     $phoneNumber = $widget->getMeta('phoneNumber', '');
     $emailAddress = $widget->getMeta('emailAddress', '');
-    $quoteUrl = $widget->getMeta('quoteUrl', '#');
+    $quoteUrl = PublicUrlSanitizer::sanitize($widget->getMeta('quoteUrl', '#')) ?? '#';
 @endphp
 
 <section

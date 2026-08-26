@@ -1,4 +1,6 @@
 @php
+    use Capell\Core\Support\Security\PublicUrlSanitizer;
+
     /**
      * accreditation-insurance-strips — trust badges/certifications strip.
      *
@@ -25,10 +27,14 @@
             class="rco-accreditation-strip rco-accreditation-strip--{{ $variant }}"
         >
             @foreach ($badges as $badge)
+                @php
+                    $safeBadgeLogo = PublicUrlSanitizer::sanitize(data_get($badge, 'logo'));
+                @endphp
+
                 <li class="rco-accreditation-badge">
-                    @if (filled(data_get($badge, 'logo')))
+                    @if (filled($safeBadgeLogo))
                         <img
-                            src="{{ data_get($badge, 'logo') }}"
+                            src="{{ $safeBadgeLogo }}"
                             alt="{{ data_get($badge, 'name', '') }}"
                             width="160"
                             height="40"
