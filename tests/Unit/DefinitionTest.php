@@ -57,10 +57,11 @@ it('registers business as definition-only with no legacy renderer', function ():
 
 it('exposes the business identity control and consumes it in CSS', function (): void {
     $definition = BusinessThemeServiceProvider::definition();
-    $schema = $definition->frontend['editor'];
+    $groups = $definition->frontendEditorGroups();
+    $tokens = $definition->frontendEditorTokens();
 
-    expect($schema['groups']['identity'])->toBe(['availabilityEmphasis'])
-        ->and($schema['tokens']['availabilityEmphasis']['options'])->toBe(['discreet', 'standard', 'urgent']);
+    expect($groups['identity'])->toBe(['availabilityEmphasis'])
+        ->and($tokens['availabilityEmphasis']['options'])->toBe(['discreet', 'standard', 'urgent']);
 
     foreach ($definition->presets as $preset) {
         expect($preset->values['availabilityEmphasis'] ?? null)->toBe('standard');
