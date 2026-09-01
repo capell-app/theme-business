@@ -404,6 +404,7 @@ it('seeds real Layout containers and a page-content Widget through ThemeDemoPage
             siteNames: ['Business Definition Test'],
             languageCodes: ['en'],
             baseUrl: 'https://business.definition-test.test',
+            profile: 'after-hours',
         ),
         themeKey: BusinessThemeServiceProvider::THEME_KEY,
         themeName: 'Business',
@@ -423,8 +424,10 @@ it('seeds real Layout containers and a page-content Widget through ThemeDemoPage
     throw_unless(is_array($mainContainerWidgets), RuntimeException::class, 'Expected the main container widgets to be an array.');
 
     $widgetKeys = collect($mainContainerWidgets)->pluck('widget_key')->all();
+    $theme = Theme::query()->where('key', BusinessThemeServiceProvider::THEME_KEY)->firstOrFail();
 
     expect(data_get($layout->containers, 'main.meta.html_class'))->toBe('rco-shell')
+        ->and(data_get($theme->meta, 'editor.preset.active'))->toBe('after-hours')
         ->and(data_get($layout->containers, 'header.meta.navigation.brand'))->toBe('Rapid Response Plumbing & Electrical')
         ->and(data_get($layout->containers, 'footer.meta.footer.brand'))->toBe('Rapid Response Plumbing & Electrical')
         ->and($widgetKeys)->toBe([

@@ -5,7 +5,7 @@
      * before-after-comparison — reuses the shared Wave 2.6 `compare-slider.js`
      * module (`role="slider"` + arrow keys) instead of new comparison JS;
      * nothing runs unless `[data-compare-slider]` is present. Mirrors
-     * `theme-photography`'s `product-credits.blade.php` usage.
+     * the former image-led theme's product-credits usage.
      *
      * Two variants (theme-bar criterion 3), branched on payload `variant`:
      * "default" (single large before/after pair) and "gallery" (a grid of
