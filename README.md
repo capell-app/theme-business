@@ -10,8 +10,6 @@ Theme Business provides a Blade presentation for quote-led local services with e
 
 Admins select Business through theme management and choose its light Business or dark After Hours preset. Public layouts use eight package-owned service-business widgets.
 
-Evidence: [`src/BusinessThemeServiceProvider.php`](src/BusinessThemeServiceProvider.php), [`src/Enums/WidgetComponentEnum.php`](src/Enums/WidgetComponentEnum.php), [`tests/Feature/BusinessBespokeWidgetsTest.php`](tests/Feature/BusinessBespokeWidgetsTest.php), [`capell.json`](capell.json), [`src/Manifest/ThemeManagementPageContribution.php`](src/Manifest/ThemeManagementPageContribution.php), [`tests/Unit/DefinitionTest.php`](tests/Unit/DefinitionTest.php).
-
 Status details:
 
 - Status: Available
@@ -26,8 +24,6 @@ Status details:
 **For developers:** The provider extends the Foundation default theme, registers layout-native widget renderables, and checks optional Blog, Bookings, and Form Builder integrations behind support classes.
 
 **For teams:** Trades and local-service teams get a clear public path from service proof and availability to a quote request, while editors keep normal Capell content workflows.
-
-Evidence: [`src/BusinessThemeServiceProvider.php`](src/BusinessThemeServiceProvider.php), [`src/Support/BlogAvailability.php`](src/Support/BlogAvailability.php), [`src/Support/BookingsAvailability.php`](src/Support/BookingsAvailability.php), [`tests/Unit/OptionalIntegrationAvailabilityTest.php`](tests/Unit/OptionalIntegrationAvailabilityTest.php), [`src/View/Components/QuoteRequestPath.php`](src/View/Components/QuoteRequestPath.php), [`src/Support/Demo/BusinessDemoContent.php`](src/Support/Demo/BusinessDemoContent.php), [`tests/Unit/PublicOutputSafetyTest.php`](tests/Unit/PublicOutputSafetyTest.php).
 
 ## Screens And Workflow
 
@@ -141,6 +137,5 @@ This theme has no schema impact. It relies on core Capell site, page, locale, an
 - [Capell documentation design system](../../docs/DESIGN_SYSTEM.md)
 - [Capell and package ERD notes](../../docs/erd/capell-and-package-erds.md)
 - Related packages: [Theme Foundation](../theme-foundation/README.md), [Layout Builder](../layout-builder/README.md), [Blog](../blog/README.md), [Bookings](../bookings/README.md), [Form Builder](../form-builder/README.md).
-- Focused tests: `vendor/bin/pest packages/theme-business/tests --configuration=phpunit.xml`.
 
 <!-- prettier-ignore-end -->
