@@ -29,8 +29,8 @@
         "conflicts": []
     },
     "providers": {
-        "metadata": [],
-        "install": [],
+        "metadata": ["Capell\\ThemeBusiness\\BusinessThemeServiceProvider"],
+        "install": ["Capell\\ThemeBusiness\\Providers\\ConsoleServiceProvider"],
         "runtime": ["Capell\\ThemeBusiness\\BusinessThemeServiceProvider"],
         "admin": [],
         "frontend": []

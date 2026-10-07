@@ -16,12 +16,12 @@ use Capell\Core\ThemeStudio\Data\ThemeFrontendBuildAssetsData;
 use Capell\Core\ThemeStudio\Data\ThemePresetData;
 use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
 use Capell\FoundationTheme\Support\Editor\StandardThemeEditorSchema;
+use Capell\FoundationTheme\Support\Providers\AbstractThemeServiceProvider;
 use Capell\FoundationTheme\Support\Providers\RegistersLayoutNativeThemeDefaults;
-use Capell\ThemeBusiness\Console\Commands\BusinessDemoCommand;
 use Capell\ThemeBusiness\Enums\WidgetComponentEnum;
+use Capell\ThemeBusiness\Providers\ConsoleServiceProvider;
 use Capell\ThemeBusiness\Support\Interceptors\Themes\BusinessThemeInterceptor;
 use Illuminate\Support\Facades\Blade;
-use Illuminate\Support\ServiceProvider;
 use Override;
 
 /**
@@ -43,7 +43,7 @@ use Override;
  * specific variant pair, mirroring `LiquidGlassThemeServiceProvider`'s
  * documented approach for the same constraint.
  */
-final class BusinessThemeServiceProvider extends ServiceProvider
+final class BusinessThemeServiceProvider extends AbstractThemeServiceProvider
 {
     use RegistersLayoutNativeThemeDefaults;
 
@@ -123,7 +123,6 @@ final class BusinessThemeServiceProvider extends ServiceProvider
             ],
             assets: [],
             runtime: FrontendRuntime::Blade,
-            extends: 'default',
             frontend: [
                 'editor' => StandardThemeEditorSchema::withExtraTokens(
                     groups: ['identity' => ['availabilityEmphasis']],
@@ -135,22 +134,21 @@ final class BusinessThemeServiceProvider extends ServiceProvider
                     condition: self::CSS_CONDITION,
                 ),
             ],
+            extends: 'default',
         );
     }
 
     #[Override]
-    public function register(): void {}
-
-    public function boot(ThemeRegistry $registry): void
+    public function register(): void
     {
-        if ($this->app->runningInConsole()) {
-            $this->commands([BusinessDemoCommand::class]);
-        }
+        parent::register();
 
-        if (! CapellCore::isPackageInstalled(self::$packageName)) {
-            return;
-        }
+        $this->app->register(ConsoleServiceProvider::class);
+    }
 
+    #[Override]
+    protected function bootTheme(ThemeRegistry $registry): void
+    {
         $this->loadTranslationsFrom(__DIR__ . '/../resources/lang', 'capell-theme-business');
 
         // See RegistersLayoutNativeThemeDefaults::registerThemeViewNamespace()'s
