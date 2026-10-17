@@ -27,7 +27,7 @@
     --rco-state-open: oklch(64.8% 0.15 149);
     --rco-state-after-hours: oklch(76.9% 0.165 70);
     --rco-state-closed: oklch(58.5% 0.22 25);
-    --rco-on-accent: oklch(18% 0.025 65);
+    --rco-on-accent: var(--theme-accent-contrast, oklch(18% 0.025 65));
     --rco-radius: 0.65rem;
     --rco-ease: cubic-bezier(0.2, 0.9, 0.25, 1);
     background: var(--rco-surface);
@@ -706,6 +706,7 @@
     --rco-muted: oklch(78% 0.018 75);
     --rco-line: oklch(37% 0.02 75);
     --rco-accent: oklch(78% 0.16 70);
+    --rco-on-accent: oklch(18% 0.025 65);
     --rco-accent-soft: color-mix(in oklch, var(--rco-accent) 18%, transparent);
     --rco-accent-line: color-mix(in oklch, var(--rco-accent) 55%, transparent);
     --rco-surface: oklch(16% 0.018 255);

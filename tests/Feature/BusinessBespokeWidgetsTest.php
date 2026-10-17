@@ -15,6 +15,7 @@ use Capell\FoundationTheme\Support\Demo\ThemeDemoPageInstaller;
 use Capell\Frontend\Contracts\FrontendContextReader;
 use Capell\LayoutBuilder\Models\Widget;
 use Capell\LayoutBuilder\Support\Creator\WidgetCreator;
+use Capell\Tests\Support\RenderedHtml;
 use Capell\ThemeBusiness\BusinessThemeServiceProvider;
 use Capell\ThemeBusiness\Enums\WidgetComponentEnum;
 use Capell\ThemeBusiness\Support\Demo\BusinessDemoContent;
@@ -45,6 +46,7 @@ require_once dirname(__DIR__, 4) . '/tests/Packages/Support/ThemeLayoutNativeSup
 
 function bootBusinessThemeForBespokeWidgetTests(): void
 {
+    CapellCore::forcePackageInstalled('capell-app/theme-foundation');
     CapellCore::forcePackageInstalled(BusinessThemeServiceProvider::$packageName);
 
     // Business declares `capell-app/theme-foundation` as a real dependency
@@ -86,6 +88,7 @@ function callOutSectionOfType(array $sections, string $type): array
 }
 
 it('renders the real, seeded homepage through the shared layout-builder pipeline', function (): void {
+    CapellCore::forcePackageInstalled('capell-app/theme-foundation');
     [$pageUrl, $siteName] = layoutNativeThemeCreatePage('business');
 
     $response = get($pageUrl->full_url);
@@ -294,10 +297,23 @@ it('reserves a stable slot for accreditation logos without distorting arbitrary 
     $html = view('capell-theme-business::widget.accreditation-insurance-strips', ['widget' => $widget])->render();
     $stylesheet = file_get_contents(dirname(__DIR__, 2) . '/resources/css/theme-business.css');
 
-    expect($html)
-        ->toContain('width="160"')
-        ->toContain('height="40"')
-        ->toContain('https://accreditation.example.test/logo.svg');
+    $document = new RenderedHtml($html);
+    $logo = $document->element('//img[@src="https://accreditation.example.test/logo.svg"]');
+    expect($logo->getAttribute('width'))->toBe('160')
+        ->and($logo->getAttribute('height'))->toBe('40')
+        ->and($logo->getAttribute('alt'))->toBe('Independent accreditation')
+        ->and($logo->getAttribute('loading'))->toBe('lazy')
+        ->and($logo->getAttribute('decoding'))->toBe('async');
+
+    $widget->forceFill(['meta' => ['badges' => [
+        ['name' => 'Text-only accreditation'],
+        ['name' => 'Unsafe logo accreditation', 'logo' => 'javascript:alert(1)'],
+    ]]]);
+    $fallback = new RenderedHtml(view('capell-theme-business::widget.accreditation-insurance-strips', ['widget' => $widget])->render());
+
+    expect($fallback->count('//img'))->toBe(0)
+        ->and($fallback->count('//li[normalize-space(.)="Text-only accreditation"]'))->toBe(1)
+        ->and($fallback->count('//li[normalize-space(.)="Unsafe logo accreditation"]'))->toBe(1);
 
     expect($stylesheet)
         ->toBeString()

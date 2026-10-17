@@ -3,7 +3,11 @@
 declare(strict_types=1);
 
 use Capell\Core\Facades\CapellCore;
+use Capell\Core\ThemeStudio\Actions\ResolveBrandProfileAction;
+use Capell\Core\ThemeStudio\Assets\ThemeTokenRenderer;
+use Capell\Core\ThemeStudio\Data\BrandProfileData;
 use Capell\Core\ThemeStudio\Data\ThemeFrontendBuildAssetsData;
+use Capell\Core\ThemeStudio\Data\ThemeOverrideData;
 use Capell\Core\ThemeStudio\Data\ThemePresetData;
 use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
 use Capell\ThemeBusiness\BusinessThemeServiceProvider;
@@ -44,10 +48,12 @@ it('declares the business and after-hours presets with distinct surface colours'
 
 it('registers business as definition-only with no legacy renderer', function (): void {
     CapellCore::clearPackages();
+    CapellCore::forcePackageInstalled('capell-app/theme-foundation');
     CapellCore::forcePackageInstalled(BusinessThemeServiceProvider::$packageName);
 
-    $registry = new ThemeRegistry;
+    $registry = resolve(ThemeRegistry::class);
     $provider = new BusinessThemeServiceProvider(app());
+    $provider->register();
     $provider->boot($registry);
 
     expect($registry->has(BusinessThemeServiceProvider::THEME_KEY))->toBeTrue();
@@ -55,7 +61,7 @@ it('registers business as definition-only with no legacy renderer', function ():
     CapellCore::clearPackages();
 });
 
-it('exposes the business identity control and consumes it in CSS', function (): void {
+it('renders each business identity choice and rejects unsupported choices', function (): void {
     $definition = BusinessThemeServiceProvider::definition();
     $groups = $definition->frontendEditorGroups();
     $tokens = $definition->frontendEditorTokens();
@@ -67,6 +73,28 @@ it('exposes the business identity control and consumes it in CSS', function (): 
         expect($preset->values['availabilityEmphasis'] ?? null)->toBe('standard');
     }
 
+    foreach ($tokens['availabilityEmphasis']['options'] as $option) {
+        $profile = ResolveBrandProfileAction::run(
+            new BrandProfileData,
+            $definition,
+            new ThemeOverrideData(themeKey: $definition->key, values: ['availabilityEmphasis' => $option]),
+        );
+        $rendered = (new ThemeTokenRenderer)->css($profile);
+        preg_match('/--theme-availability-emphasis\s*:\s*([^;]+);/', $rendered, $declaration);
+
+        expect($declaration[1] ?? null)->toBe($option);
+    }
+
+    $invalid = ResolveBrandProfileAction::run(
+        new BrandProfileData,
+        $definition,
+        new ThemeOverrideData(themeKey: $definition->key, values: ['availabilityEmphasis' => 'unsupported-choice']),
+    );
+
+    expect((new ThemeTokenRenderer)->css($invalid))->not->toContain('--theme-availability-emphasis');
+});
+
+it('consumes the business identity options in the theme stylesheet', function (): void {
     $css = (string) file_get_contents(dirname(__DIR__, 2) . '/resources/css/theme-business.css');
 
     foreach (['discreet', 'standard', 'urgent'] as $option) {

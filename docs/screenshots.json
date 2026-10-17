@@ -250,7 +250,8 @@
             "waitFor": "#main",
             "colorSchemes": ["light", "dark"],
             "viewport": "desktop",
-            "fullPage": true
+            "fullPage": true,
+            "expectedState": "empty"
         },
         {
             "id": "business-empty-tablet",
@@ -269,7 +270,8 @@
             "waitFor": "#main",
             "colorSchemes": ["light", "dark"],
             "viewport": "tablet",
-            "fullPage": true
+            "fullPage": true,
+            "expectedState": "empty"
         },
         {
             "id": "business-empty-mobile",
@@ -288,7 +290,8 @@
             "waitFor": "#main",
             "colorSchemes": ["light", "dark"],
             "viewport": "mobile",
-            "fullPage": true
+            "fullPage": true,
+            "expectedState": "empty"
         },
         {
             "id": "business-not-found",
@@ -307,7 +310,8 @@
             "waitFor": "#main",
             "colorSchemes": ["light", "dark"],
             "viewport": "desktop",
-            "fullPage": true
+            "fullPage": true,
+            "expectedState": "not-found"
         },
         {
             "id": "business-not-found-tablet",
@@ -326,7 +330,8 @@
             "waitFor": "#main",
             "colorSchemes": ["light", "dark"],
             "viewport": "tablet",
-            "fullPage": true
+            "fullPage": true,
+            "expectedState": "not-found"
         },
         {
             "id": "business-not-found-mobile",
@@ -345,7 +350,8 @@
             "waitFor": "#main",
             "colorSchemes": ["light", "dark"],
             "viewport": "mobile",
-            "fullPage": true
+            "fullPage": true,
+            "expectedState": "not-found"
         },
         {
             "id": "business-cta",
