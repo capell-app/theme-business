@@ -6,7 +6,7 @@
     "kind": "theme",
     "capellApiVersion": "^1.0",
     "version": "1.0.0",
-    "description": "Business is a conversion-led theme for quote-driven trades and local-service businesses: state-driven emergency-availability urgency, before/after proof, and a clear path to a quote.",
+    "description": "Present quote-led local services with emergency availability, before-and-after proof, pricing guidance, reviews, service areas and clear quote steps. Choose light Business or dark After Hours styling.",
     "product": {
         "group": "Capell Themes",
         "tier": "premium",

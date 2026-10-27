@@ -18,6 +18,10 @@ use Capell\Core\Models\Theme;
  */
 final class BusinessThemeInterceptor implements ThemeInterceptorInterface
 {
+    public const string HEADER = 'capell-theme-business::business-header';
+
+    public const string FOOTER = 'capell-theme-business::business-footer';
+
     public function beforeCreate(array $data): array
     {
         if (! isset($data['meta']) || ! is_array($data['meta'])) {
@@ -25,8 +29,8 @@ final class BusinessThemeInterceptor implements ThemeInterceptorInterface
         }
 
         $data['meta'] = array_merge([
-            'header_file' => 'capell-theme-business::business-header',
-            'footer_file' => 'capell-theme-business::business-footer',
+            'header_file' => self::HEADER,
+            'footer_file' => self::FOOTER,
         ], $data['meta']);
 
         return $data;

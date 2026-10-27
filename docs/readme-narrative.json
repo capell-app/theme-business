@@ -9,12 +9,13 @@
         ]
     },
     "surfaceOutcome": {
-        "text": "Admins select Business through theme management and choose its light Business or dark After Hours preset. Public layouts use eight package-owned service-business widgets.",
+        "text": "Use Preview Business on existing content before Apply Business, which changes the selected site's public design; reapply its previous theme to restore that selection. Shared Theme Studio settings saves can affect public pages. For fictional demo content, name a disposable target with --sites and review --url and --languages; unscoped setup refuses existing sites, scoped repeats preserve site configuration unless --force deliberately replaces its theme, enabled state, requested site translations and domains, while demo pages, widgets and demo layouts are rewritten on scoped repeats.",
         "evidence": [
             "src/Manifest/ThemeManagementPageContribution.php",
             "src/BusinessThemeServiceProvider.php",
             "tests/Unit/DefinitionTest.php",
-            "tests/Feature/BusinessBespokeWidgetsTest.php"
+            "tests/Feature/BusinessBespokeWidgetsTest.php",
+            "docs/overview.admin.md"
         ]
     },
     "whyItMatters": {

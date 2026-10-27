@@ -4,10 +4,14 @@ Business is a conversion-led theme for trades and local-service businesses. It p
 
 ## How to use it
 
-1. Open the theme-management extension entry for **Business** and activate it for the intended site.
-2. In Theme Studio, choose **Business** for a light, high-visibility design or **After Hours** for the dark emergency-service preset, then adjust the standard theme controls.
-3. Build the page with Business sections in Layout Builder and supply the real service, availability, contact, pricing, and proof content visitors need.
-4. Preview the site at desktop and mobile sizes before making the changes live.
+1. Open the theme-management entry for **Business**, note the site's current theme, and select only the site you intend to review.
+2. Choose **Preview Business** to view this theme privately on that site's existing content without changing its selected theme. Check available page areas, sections and the mobile layout; create a page first if there is nothing to preview.
+3. When ready, choose **Apply Business** for that site. This changes its public design immediately, including already-published pages.
+4. In Theme Studio, choose **Business** for a light, high-visibility design or **After Hours** for the dark emergency-service preset, then adjust the standard theme controls.
+5. Build the page with Business sections in Layout Builder and supply the real service, availability, contact, pricing, and proof content visitors need.
+6. Preview the site at desktop and mobile sizes after saving changes.
+
+To recover the previous design, reopen the previous theme's management entry, select the same site and choose its **Apply** button. This restores the theme selection; it does not undo content or shared Theme Studio settings. Saving those settings can affect public pages using that theme, so do not treat settings edits as private preview changes.
 
 ## What it adds
 
@@ -21,4 +25,10 @@ Business is a conversion-led theme for trades and local-service businesses. It p
 - The quote path prefers Form Builder when it is available, otherwise uses Bookings when available, and falls back to the configured email contact when neither integration is installed. Those packages own form processing and appointment data; this theme only presents the route into them.
 - Blog content is optional. When Blog is unavailable, its tips rail is omitted rather than showing a broken control.
 - The theme adds no package-specific settings, permissions, public routes, or database tables. Site access and publishing still follow the normal Capell workflow.
-- `capell:theme-business-demo` can install sample pages for selected sites and languages. Existing populated layouts are preserved unless you deliberately pass `--force`; review demo copy and contact details before publishing it.
+- `capell:theme-business-demo` can install sample pages for selected sites and languages. Scoped setup rewrites demo page content and layouts; `--force` also replaces site configuration; review demo copy and contact details before publishing it.
+
+## Try fictional demo content safely
+
+Use private theme Preview for existing content. Ask a developer to follow [safe demo setup](../../theme-foundation/docs/demo-setup.md) in a disposable local site when you want fictional sample pages instead.
+
+A scoped demo run writes sample pages, widgets and demo layouts, including on repeats, and can adopt the site recovery page. An unscoped run refuses existing sites; a scoped run preserves site configuration unless the developer deliberately chooses the documented overwrite option. Review the target, languages and domains together before setup.

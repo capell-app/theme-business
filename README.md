@@ -8,7 +8,7 @@ Business is an **Available**, **No schema impact** Capell theme in the **Capell 
 
 Theme Business provides a Blade presentation for quote-led local services with emergency availability, before-and-after proof, pricing guidance, reviews, service areas, and quote steps.
 
-Admins select Business through theme management and choose its light Business or dark After Hours preset. Public layouts use eight package-owned service-business widgets.
+Use Preview Business on existing content before Apply Business, which changes the selected site's public design; reapply its previous theme to restore that selection. Shared Theme Studio settings saves can affect public pages. For fictional demo content, name a disposable target with --sites and review --url and --languages; unscoped setup refuses existing sites, scoped repeats preserve site configuration unless --force deliberately replaces its theme, enabled state, requested site translations and domains, while demo pages, widgets and demo layouts are rewritten on scoped repeats.
 
 Status details:
 
@@ -124,8 +124,12 @@ This theme has no schema impact. It relies on core Capell site, page, locale, an
 ## Quick Start
 
 1. Install the package: `composer require capell-app/theme-business`.
-2. See it working: run `php artisan capell:theme-business-demo`.
-3. Open `/theme-business` and confirm the public output renders without admin state.
+2. See it working on a disposable site: run `php artisan capell:theme-business-demo --sites="Theme demo"`. Choose a new site name for your demo; keep customer sites for the Preview → Apply workflow above.
+3. Run `php artisan list` and verify the package command signatures are registered.
+
+## Upgrading
+
+No manual steps between minor versions.
 
 ## Next Steps
 

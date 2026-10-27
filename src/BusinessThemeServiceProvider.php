@@ -210,6 +210,7 @@ final class BusinessThemeServiceProvider extends AbstractThemeServiceProvider
     private function registerModelInterceptors(): void
     {
         CapellCore::registerModelInterceptor(Theme::class, interceptorClass: BusinessThemeInterceptor::class, key: self::THEME_KEY);
+        $this->registerThemeChrome(self::THEME_KEY, BusinessThemeInterceptor::HEADER, BusinessThemeInterceptor::FOOTER);
     }
 
     /**

@@ -49,10 +49,11 @@ final class ThemeBusinessHealthCheck implements ChecksExtensionHealth
         $registered = app()->bound(ThemeRegistry::class) && resolve(ThemeRegistry::class)->has(BusinessThemeServiceProvider::THEME_KEY);
 
         return new DoctorCheckResultData(
-            label: 'Theme Business Studio definition',
+            label: 'Theme Business: theme registered',
             passed: $registered,
             message: $registered ? 'The theme definition is registered and available for rendering.' : 'The theme definition is not registered.',
             remediation: $registered ? null : 'Ensure BusinessThemeServiceProvider boots and registers the theme with ThemeRegistry.',
+            id: 'legacy.theme.business.studio.definition',
         );
     }
 
@@ -61,10 +62,11 @@ final class ThemeBusinessHealthCheck implements ChecksExtensionHealth
         $missingViewFiles = $this->missingRequiredViewFiles();
 
         return new DoctorCheckResultData(
-            label: 'Theme Business Blade views',
+            label: 'Theme Business: page templates available',
             passed: $missingViewFiles === [],
             message: $missingViewFiles === [] ? 'All required theme Blade views are present.' : 'Missing theme Blade views: ' . implode(', ', $missingViewFiles) . '.',
             remediation: $missingViewFiles === [] ? null : 'Restore the missing package Blade files before enabling the theme.',
+            id: 'legacy.theme.business.blade.views',
         );
     }
 
@@ -73,10 +75,11 @@ final class ThemeBusinessHealthCheck implements ChecksExtensionHealth
         $missingScreenshotFiles = $this->missingScreenshotFiles();
 
         return new DoctorCheckResultData(
-            label: 'Theme Business screenshots',
+            label: 'Theme Business: screenshots present',
             passed: $missingScreenshotFiles === [],
             message: $missingScreenshotFiles === [] ? 'Every required screenshot path points at a committed package file.' : 'Missing required screenshots: ' . implode(', ', $missingScreenshotFiles) . '.',
             remediation: $missingScreenshotFiles === [] ? null : 'Update docs/screenshots.json to reference committed screenshots or add the missing media files.',
+            id: 'legacy.theme.business.screenshots',
         );
     }
 
