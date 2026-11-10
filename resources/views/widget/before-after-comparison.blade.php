@@ -42,16 +42,16 @@
                         data-compare-slider
                         data-compare-slider-initial="50"
                     >
-                        <img
+                        <x-capell::image-source
                             class="rco-before-after-layer"
-                            src="{{ $safeBeforeImage }}"
+                            :image="$safeBeforeImage"
                             alt="{{ data_get($job, 'title', '') }} — {{ __('capell-theme-business::sections.before_after.before_label') }}"
                             loading="lazy"
                             decoding="async"
                         />
-                        <img
+                        <x-capell::image-source
                             class="rco-before-after-layer rco-before-after-layer-after"
-                            src="{{ $safeAfterImage }}"
+                            :image="$safeAfterImage"
                             alt="{{ data_get($job, 'title', '') }} — {{ __('capell-theme-business::sections.before_after.after_label') }}"
                             loading="lazy"
                             decoding="async"

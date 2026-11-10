@@ -34,8 +34,8 @@
 
                 <li class="rco-team-card">
                     @if (filled($safeMemberPhoto))
-                        <img
-                            src="{{ $safeMemberPhoto }}"
+                        <x-capell::image-source
+                            :image="$safeMemberPhoto"
                             alt="{{ data_get($member, 'name', '') }}"
                             loading="lazy"
                             decoding="async"

@@ -33,8 +33,8 @@
 
                 <li class="rco-accreditation-badge">
                     @if (filled($safeBadgeLogo))
-                        <img
-                            src="{{ $safeBadgeLogo }}"
+                        <x-capell::image-source
+                            :image="$safeBadgeLogo"
                             alt="{{ data_get($badge, 'name', '') }}"
                             width="160"
                             height="40"

@@ -128,6 +128,6 @@ final class ThemeBusinessHealthCheck implements ChecksExtensionHealth
 
     private function repositoryPath(string $relativePath): string
     {
-        return dirname(__DIR__, 4) . '/' . ltrim($relativePath, '/');
+        return (str_contains(__DIR__, '/vendor/capell-app/') ? dirname(__DIR__, 5) : dirname(__DIR__, 4)) . '/' . ltrim($relativePath, '/');
     }
 }

@@ -137,6 +137,22 @@
     "marketplace": {
         "summary": "Conversion-first theme for plumbers, electricians, and local-service trades.",
         "description": "Business gives quote-led trades and local-service businesses a bold, high-visibility site: state-driven emergency-availability banner, before/after proof, a numbered quote path, accreditation strips, and a review wall.",
+        "problem": "Local tradespeople find it difficult to show prospective customers what they do and how to request a quote.",
+        "outcome": "A local service site gives customers evidence of past work and a route to a quote.",
+        "faq": [
+            {
+                "question": "What can Business show prospective customers?",
+                "answer": "It presents service areas and pricing guidance alongside reviews and quote steps."
+            },
+            {
+                "question": "Can Business be previewed before applying it?",
+                "answer": "Yes. Preview the theme on existing content before applying it to the selected site."
+            },
+            {
+                "question": "Will Business let me restore the previous theme?",
+                "answer": "Reapply the site’s previous theme to restore its selection. Shared Theme Studio settings saves can affect public pages."
+            }
+        ],
         "screenshots": [
             {
                 "path": "docs/screenshots/business-homepage.webp",

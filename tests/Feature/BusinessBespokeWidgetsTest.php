@@ -284,7 +284,7 @@ it('reserves a stable slot for accreditation logos without distorting arbitrary 
     $section = callOutSectionOfType((new BusinessDemoContent)->sectionCopy('homepage'), 'accreditation-insurance-strips');
     $section['badges'] = [[
         'name' => 'Independent accreditation',
-        'logo' => 'https://accreditation.example.test/logo.svg',
+        'logo' => 'https://images.unsplash.com/accreditation-logo.svg',
     ]];
 
     $widget = resolve(WidgetCreator::class)->bespokeContentWidget(
@@ -298,7 +298,7 @@ it('reserves a stable slot for accreditation logos without distorting arbitrary 
     $stylesheet = file_get_contents(dirname(__DIR__, 2) . '/resources/css/theme-business.css');
 
     $document = new RenderedHtml($html);
-    $logo = $document->element('//img[@src="https://accreditation.example.test/logo.svg"]');
+    $logo = $document->element('//img[@src="https://images.unsplash.com/accreditation-logo.svg"]');
     expect($logo->getAttribute('width'))->toBe('160')
         ->and($logo->getAttribute('height'))->toBe('40')
         ->and($logo->getAttribute('alt'))->toBe('Independent accreditation')
