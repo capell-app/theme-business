@@ -88,8 +88,8 @@ it('pairs lane-relevant plumbing and electrical media for service proof', functi
 
     expect(data_get($proof, 'summary'))
         ->not->toContain('real jobs')
-        ->and(data_get($proof, 'jobs.0.beforeImage'))->toContain('photo-1676210134188-4c05dd172f89')
-        ->and(data_get($proof, 'jobs.0.afterImage'))->toContain('photo-1676210133055-eab6ef033ce3')
-        ->and(data_get($proof, 'jobs.1.beforeImage'))->toContain('photo-1758101755915-462eddc23f57')
-        ->and(data_get($proof, 'jobs.1.afterImage'))->toContain('photo-1566417110090-6b15a06ec800');
+        ->and(data_get($proof, 'jobs.0.beforeImage'))->toBe('/vendor/capell-theme-foundation/demo-media/local-services/detail-1.webp')
+        ->and(data_get($proof, 'jobs.0.afterImage'))->toBe('/vendor/capell-theme-foundation/demo-media/local-services/proof-1.webp')
+        ->and(data_get($proof, 'jobs.1.beforeImage'))->toBe('/vendor/capell-theme-foundation/demo-media/local-services/detail-2.webp')
+        ->and(data_get($proof, 'jobs.1.afterImage'))->toBe('/vendor/capell-theme-foundation/demo-media/local-services/proof-2.webp');
 });

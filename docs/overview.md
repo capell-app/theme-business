@@ -1,6 +1,14 @@
-# Business
+# Trades and Local Services
 
 <!-- prettier-ignore-start -->
+
+Customers who find you on a phone see your number near the top of the homepage. A banner there says you're open now, on call after hours or closed, with a Call now button once you've added your number. It's a ready-made website look for a plumber, electrician or any trade that lives by the phone.
+
+The banner is a block of its own, and the sample homepage puts it just below your heading. You pick which message it shows, and it stays until you change it. Further down there's room to list the areas you cover by name, up to 50 of them, with no map. Before-and-after photo pairs have a divider visitors can drag across to compare the job. Reviews are ones you copy in yourself, as it can't pull them from a review site.
+
+If you have Form Builder or Bookings, the quote section shows a button to the form or booking page you choose, where customers ask for a quote or book. Otherwise it shows your phone number and email.
+
+Both looks use the same style of lettering. One is light with amber touches, and the other is the near-black After Hours look for emergency and out-of-hours work. In either, a customer with a burst pipe sees your number and taps Call now.
 
 ## What this theme gives you
 
@@ -8,11 +16,11 @@ Business is a conversion-led theme for trades and local-service businesses. It p
 
 ## How to use it
 
-1. Open the theme-management entry for **Business**, note the site's current theme, and select only the site you intend to review.
-2. Choose **Preview Business** to view this theme privately on that site's existing content without changing its selected theme. Check available page areas, sections and the mobile layout; create a page first if there is nothing to preview.
-3. When ready, choose **Apply Business** for that site. This changes its public design immediately, including already-published pages.
-4. In Theme Studio, choose **Business** for a light, high-visibility design or **After Hours** for the dark emergency-service preset, then adjust the standard theme controls.
-5. Build the page with Business sections in Layout Builder and supply the real service, availability, contact, pricing, and proof content visitors need.
+1. Open the theme-management entry for **Trades and Local Services**, note the site's current theme, and select only the site you intend to review.
+2. Choose **Preview Trades and Local Services** to view this theme privately on that site's existing content without changing its selected theme. Check available page areas, sections and the mobile layout; create a page first if there is nothing to preview.
+3. When ready, choose **Apply Trades and Local Services** for that site. This changes its public design immediately, including already-published pages.
+4. In Theme Studio, choose **Daytime** for a light, high-visibility design or **After Hours** for the dark emergency-service preset, then adjust the standard theme controls.
+5. Build the page with Trades and Local Services sections in Layout Builder and supply the real service, availability, contact, pricing, and proof content visitors need.
 6. Preview the site at desktop and mobile sizes after saving changes.
 
 To recover the previous design, reopen the previous theme's management entry, select the same site and choose its **Apply** button. This restores the theme selection; it does not undo content or shared Theme Studio settings. Saving those settings can affect public pages using that theme, so do not treat settings edits as private preview changes.
@@ -20,7 +28,7 @@ To recover the previous design, reopen the previous theme's management entry, se
 ## What it adds
 
 - Sections for emergency availability, before-and-after comparisons, pricing guides, reviews, accreditations, service areas, field teams, and quote steps.
-- Business-owned navigation and footer presentation, with Foundation Theme providing the shared runtime.
+- Trades and Local Services-owned navigation and footer presentation, with Foundation Theme providing the shared runtime.
 - Optional paths into Form Builder, Bookings, and Blog when those packages are installed.
 
 ## Good to know

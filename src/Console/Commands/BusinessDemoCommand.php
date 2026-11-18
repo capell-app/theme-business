@@ -15,7 +15,7 @@ final class BusinessDemoCommand extends Command
 
     protected $signature = 'capell:theme-business-demo {--url=} {--languages=} {--sites=} {--force} {--profile=}';
 
-    protected $description = 'Install Business theme demo content.';
+    protected $description = 'Install Trades and Local Services theme demo content.';
 
     public function handle(): int
     {

@@ -49,7 +49,7 @@ final class ThemeBusinessHealthCheck implements ChecksExtensionHealth
         $registered = app()->bound(ThemeRegistry::class) && resolve(ThemeRegistry::class)->has(BusinessThemeServiceProvider::THEME_KEY);
 
         return new DoctorCheckResultData(
-            label: 'Theme Business: theme registered',
+            label: 'Trades and Local Services: theme registered',
             passed: $registered,
             message: $registered ? 'The theme definition is registered and available for rendering.' : 'The theme definition is not registered.',
             remediation: $registered ? null : 'Ensure BusinessThemeServiceProvider boots and registers the theme with ThemeRegistry.',
@@ -62,7 +62,7 @@ final class ThemeBusinessHealthCheck implements ChecksExtensionHealth
         $missingViewFiles = $this->missingRequiredViewFiles();
 
         return new DoctorCheckResultData(
-            label: 'Theme Business: page templates available',
+            label: 'Trades and Local Services: page templates available',
             passed: $missingViewFiles === [],
             message: $missingViewFiles === [] ? 'All required theme Blade views are present.' : 'Missing theme Blade views: ' . implode(', ', $missingViewFiles) . '.',
             remediation: $missingViewFiles === [] ? null : 'Restore the missing package Blade files before enabling the theme.',
@@ -75,7 +75,7 @@ final class ThemeBusinessHealthCheck implements ChecksExtensionHealth
         $missingScreenshotFiles = $this->missingScreenshotFiles();
 
         return new DoctorCheckResultData(
-            label: 'Theme Business: screenshots present',
+            label: 'Trades and Local Services: screenshots present',
             passed: $missingScreenshotFiles === [],
             message: $missingScreenshotFiles === [] ? 'Every required screenshot path points at a committed package file.' : 'Missing required screenshots: ' . implode(', ', $missingScreenshotFiles) . '.',
             remediation: $missingScreenshotFiles === [] ? null : 'Update docs/screenshots.json to reference committed screenshots or add the missing media files.',
@@ -102,7 +102,7 @@ final class ThemeBusinessHealthCheck implements ChecksExtensionHealth
         }
 
         return array_values(collect($paths)
-            ->reject(fn (string $relativePath): bool => is_file($this->repositoryPath($relativePath)))
+            ->reject(fn (string $relativePath): bool => (($path = $this->shippedScreenshotPath($relativePath)) !== null && is_file($path)))
             ->values()
             ->all());
     }
@@ -126,8 +126,18 @@ final class ThemeBusinessHealthCheck implements ChecksExtensionHealth
         return dirname(__DIR__, 2) . '/' . ltrim($relativePath, '/');
     }
 
-    private function repositoryPath(string $relativePath): string
+    /**
+     * Screenshot contracts name outputs from the monorepo root
+     * (packages/<package>/docs/...). Resolve them against this package's own
+     * directory so the check reads the shipped files in the monorepo, the
+     * capture mirror and an installed application alike.
+     */
+    private function shippedScreenshotPath(string $contractPath): ?string
     {
-        return (str_contains(__DIR__, '/vendor/capell-app/') ? dirname(__DIR__, 5) : dirname(__DIR__, 4)) . '/' . ltrim($relativePath, '/');
+        $prefix = 'packages/' . basename(dirname(__DIR__, 2)) . '/';
+
+        return str_starts_with($contractPath, $prefix)
+            ? $this->packagePath(substr($contractPath, strlen($prefix)))
+            : null;
     }
 }

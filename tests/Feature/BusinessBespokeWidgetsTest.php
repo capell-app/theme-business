@@ -126,7 +126,7 @@ it('renders owned header, footer, and nav chrome on the seeded homepage through 
             baseUrl: 'https://business.chrome-render-test.test',
         ),
         themeKey: BusinessThemeServiceProvider::THEME_KEY,
-        themeName: 'Business',
+        themeName: 'Trades and Local Services',
         contentProvider: new BusinessDemoContent,
     );
 
@@ -423,7 +423,7 @@ it('seeds real Layout containers and a page-content Widget through ThemeDemoPage
             profile: 'after-hours',
         ),
         themeKey: BusinessThemeServiceProvider::THEME_KEY,
-        themeName: 'Business',
+        themeName: 'Trades and Local Services',
         contentProvider: new BusinessDemoContent,
     );
 

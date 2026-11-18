@@ -17,7 +17,7 @@ it('defines the business theme contract', function (): void {
 
     expect($definition->package)->toBe('capell-app/theme-business')
         ->and($definition->key)->toBe(BusinessThemeServiceProvider::THEME_KEY)
-        ->and($definition->name)->toBe('Business')
+        ->and($definition->name)->toBe('Trades and Local Services')
         ->and($definition->extends)->toBe('default')
         ->and($definition->runtime->value)->toBe('blade')
         ->and($definition->assets)->toBe([])

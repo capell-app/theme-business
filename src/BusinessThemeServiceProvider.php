@@ -61,7 +61,7 @@ final class BusinessThemeServiceProvider extends AbstractThemeServiceProvider
     {
         return new ThemeDefinitionData(
             key: self::THEME_KEY,
-            name: 'Business',
+            name: 'Trades and Local Services',
             description: 'Bold, high-visibility conversion pages for quote-led trades and local-service businesses — plumbers, electricians, clinics, and salons. State-driven emergency-availability urgency, before/after proof, and a clear numbered path to a quote.',
             package: self::$packageName,
             previewImage: '/vendor/capell/themes/business.webp',
@@ -70,8 +70,8 @@ final class BusinessThemeServiceProvider extends AbstractThemeServiceProvider
             presets: [
                 new ThemePresetData(
                     key: self::THEME_KEY,
-                    name: 'Business',
-                    description: 'Business visual preset: a high-visibility amber accent on a clean white surface, bold headings, and bordered cards — built for quote-led trades and local-service conversion.',
+                    name: 'Daytime',
+                    description: 'Daytime visual preset: a high-visibility amber accent on a clean white surface, bold headings, and bordered cards — built for quote-led trades and local-service conversion.',
                     previewImage: '/vendor/capell/themes/business.webp',
                     values: [
                         'primaryColor' => '#1c2530',
@@ -96,6 +96,7 @@ final class BusinessThemeServiceProvider extends AbstractThemeServiceProvider
                 ),
                 new ThemePresetData(
                     key: 'after-hours',
+                    typePairing: 'archivo+ibm-plex-sans',
                     name: 'After Hours',
                     description: 'A dark "dispatch console" counterpart for emergency/after-hours business branding — near-black surface, the same amber accent turned into a glowing beacon, bordered cards.',
                     previewImage: '/vendor/capell/themes/business.webp',
@@ -105,8 +106,6 @@ final class BusinessThemeServiceProvider extends AbstractThemeServiceProvider
                         'neutralColor' => '#11151b',
                         'surfaceColor' => '#0d1117',
                         'foregroundColor' => '#f4f1ea',
-                        'headingFont' => 'sora',
-                        'bodyFont' => 'inter',
                         'spacing' => 'balanced',
                         'alignment' => 'left',
                         'cardStyle' => 'bordered',

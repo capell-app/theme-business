@@ -1,6 +1,6 @@
 {
     "name": "capell-app/theme-business",
-    "description": "Business is a conversion-led Capell theme for quote-driven trades and local-service businesses.",
+    "description": "Capell theme for trades and local services, with an open or closed banner, a Call now button, areas covered and before-and-after photos.",
     "type": "library",
     "license": "proprietary",
     "require": {

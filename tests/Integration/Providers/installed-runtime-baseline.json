@@ -4,10 +4,10 @@
     "scenarios": {
         "default": {
             "source": {
-                "ref": "HEAD",
-                "commit": "adac26b4ce1e9e1de545f68a1ff272ff73111696",
+                "ref": "5e96d97fd7",
+                "commit": "5e96d97fd71723c621cc0fd4bd07217b2d799087",
                 "providers": {
-                    "BusinessThemeServiceProvider.php": "97d9dc4772f42f7135c33395844566f5b5892089408e6a8d940ddc8f9b72c382",
+                    "BusinessThemeServiceProvider.php": "b6c7f14ca428709eb8104bc17d406014b5958e4421712098578ea4573495ebae",
                     "Providers/ConsoleServiceProvider.php": "7419d139ffad70aea1b8e52d5a547dc618baf4c9d16250014e7f637c7f16839c"
                 },
                 "configure": null
@@ -424,16 +424,19 @@
                                     },
                                     "includedSections": [],
                                     "key": "business",
-                                    "name": "Business",
+                                    "name": "Trades and Local Services",
                                     "package": "capell-app/theme-business",
                                     "presets": [
                                         [
                                             "Capell\\Core\\ThemeStudio\\Data\\ThemePresetData",
                                             {
-                                                "description": "Business visual preset: a high-visibility amber accent on a clean white surface, bold headings, and bordered cards \u2014 built for quote-led trades and local-service conversion.",
+                                                "description": "Daytime visual preset: a high-visibility amber accent on a clean white surface, bold headings, and bordered cards \u2014 built for quote-led trades and local-service conversion.",
                                                 "key": "business",
-                                                "name": "Business",
+                                                "layout": null,
+                                                "name": "Daytime",
                                                 "previewImage": "/vendor/capell/themes/business.webp",
+                                                "sectionVariants": [],
+                                                "typePairing": null,
                                                 "values": {
                                                     "accentColor": "#d97706",
                                                     "alignment": "left",
@@ -453,7 +456,8 @@
                                                     "radius": "md",
                                                     "spacing": "balanced",
                                                     "surfaceColor": "#ffffff"
-                                                }
+                                                },
+                                                "version": 1
                                             }
                                         ],
                                         [
@@ -461,17 +465,18 @@
                                             {
                                                 "description": "A dark \"dispatch console\" counterpart for emergency/after-hours business branding \u2014 near-black surface, the same amber accent turned into a glowing beacon, bordered cards.",
                                                 "key": "after-hours",
+                                                "layout": null,
                                                 "name": "After Hours",
                                                 "previewImage": "/vendor/capell/themes/business.webp",
+                                                "sectionVariants": [],
+                                                "typePairing": "archivo+ibm-plex-sans",
                                                 "values": {
                                                     "accentColor": "#f59e0b",
                                                     "alignment": "left",
                                                     "availabilityEmphasis": "standard",
-                                                    "bodyFont": "inter",
                                                     "cardDensity": "comfortable",
                                                     "cardStyle": "bordered",
                                                     "foregroundColor": "#f4f1ea",
-                                                    "headingFont": "sora",
                                                     "headingScale": "expressive",
                                                     "layoutPresentation": "structured",
                                                     "mediaTreatment": "natural",
@@ -482,7 +487,8 @@
                                                     "radius": "md",
                                                     "spacing": "balanced",
                                                     "surfaceColor": "#0d1117"
-                                                }
+                                                },
+                                                "version": 1
                                             }
                                         ]
                                     ],
@@ -629,9 +635,7 @@
                     ]
                 ],
                 "views": {
-                    "capell-theme-business": [
-                        "<package>/src/../resources/views"
-                    ]
+                    "capell-theme-business": ["<package>/resources/views"]
                 }
             },
             "uninstalledSurfaces": {

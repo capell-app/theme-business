@@ -1,4 +1,4 @@
-# Business reference
+# Trades and Local Services reference
 
 <!-- prettier-ignore-start -->
 
@@ -6,10 +6,10 @@ Developer reference for `capell-app/theme-business`. Start with the [README](../
 
 ## Package Details
 
-Business is an **Available**, **No schema impact** Capell theme in the **Capell Themes** product group. It ships as `capell-app/theme-business` and extends these surfaces: frontend.
+Trades and Local Services is an **Available** Capell theme in the **Capell Themes** product group. It ships as `capell-app/theme-business` and extends these surfaces: frontend.
 
 - Status: Available
-- Tier: premium
+- Tier: paid
 - Bundle: themes
 - Composer package: `capell-app/theme-business`
 - Namespace: `Capell\ThemeBusiness`

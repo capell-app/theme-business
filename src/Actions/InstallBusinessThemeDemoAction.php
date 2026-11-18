@@ -18,6 +18,6 @@ final class InstallBusinessThemeDemoAction implements InstallsThemeDemo
 
     public function handle(ThemeDemoInstallData $data): int
     {
-        return ThemeDemoPageInstaller::run($data, 'business', 'Business', new BusinessDemoContent);
+        return ThemeDemoPageInstaller::run($data, 'business', 'Trades and Local Services', new BusinessDemoContent);
     }
 }

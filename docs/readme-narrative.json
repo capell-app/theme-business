@@ -1,23 +1,4 @@
 {
-    "whatThisPluginAdds": {
-        "text": "Theme Business provides a Blade presentation for quote-led local services with emergency availability, before-and-after proof, pricing guidance, reviews, service areas, and quote steps.",
-        "evidence": [
-            "src/BusinessThemeServiceProvider.php",
-            "src/Enums/WidgetComponentEnum.php",
-            "tests/Feature/BusinessBespokeWidgetsTest.php",
-            "capell.json"
-        ]
-    },
-    "surfaceOutcome": {
-        "text": "Use Preview Business on existing content before Apply Business, which changes the selected site's public design; reapply its previous theme to restore that selection. Shared Theme Studio settings saves can affect public pages. For fictional demo content, name a disposable target with --sites and review --url and --languages; unscoped setup refuses existing sites, scoped repeats preserve site configuration unless --force deliberately replaces its theme, enabled state, requested site translations and domains, while demo pages, widgets and demo layouts are rewritten on scoped repeats.",
-        "evidence": [
-            "src/Manifest/ThemeManagementPageContribution.php",
-            "src/BusinessThemeServiceProvider.php",
-            "tests/Unit/DefinitionTest.php",
-            "tests/Feature/BusinessBespokeWidgetsTest.php",
-            "docs/overview.admin.md"
-        ]
-    },
     "whyItMatters": {
         "developers": {
             "text": "The provider extends the Foundation default theme, registers layout-native widget renderables, and checks optional Blog, Bookings, and Form Builder integrations behind support classes.",
@@ -26,14 +7,6 @@
                 "src/Support/BlogAvailability.php",
                 "src/Support/BookingsAvailability.php",
                 "tests/Unit/OptionalIntegrationAvailabilityTest.php"
-            ]
-        },
-        "teams": {
-            "text": "Trades and local-service teams get a clear public path from service proof and availability to a quote request, while editors keep normal Capell content workflows.",
-            "evidence": [
-                "src/View/Components/QuoteRequestPath.php",
-                "src/Support/Demo/BusinessDemoContent.php",
-                "tests/Unit/PublicOutputSafetyTest.php"
             ]
         }
     }

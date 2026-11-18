@@ -2,11 +2,11 @@
     "manifest-version": 3,
     "name": "capell-app/theme-business",
     "slug": "theme-business",
-    "displayName": "Business",
+    "displayName": "Trades and Local Services",
     "kind": "theme",
     "capellApiVersion": "^1.0",
     "version": "1.0.0",
-    "description": "Present quote-led local services with emergency availability, before-and-after proof, pricing guidance, reviews, service areas and clear quote steps. Choose light Business or dark After Hours styling.",
+    "description": "A website look for trades and local services, with an open or closed banner, a Call now button, areas covered and before-and-after photos.",
     "product": {
         "group": "Capell Themes",
         "tier": "premium",
@@ -60,7 +60,7 @@
     },
     "settings": [],
     "permissions": [],
-    "capabilities": ["theme-business", "theme-business-frontend"],
+    "capabilities": ["frontend-surface", "frontend-assets"],
     "security": {
         "riskTier": "low",
         "publicSurface": {
@@ -122,7 +122,7 @@
     "healthChecks": [
         {
             "key": "theme-business.package-health",
-            "label": "Business package surfaces, providers, and install health are discoverable by Diagnostics.",
+            "label": "Trades and Local Services package surfaces, providers, and install health are discoverable by Diagnostics.",
             "class": "Capell\\ThemeBusiness\\Health\\ThemeBusinessHealthCheck",
             "severity": "critical",
             "surface": "frontend"
@@ -135,48 +135,101 @@
         "privateDocsRequested": true
     },
     "marketplace": {
-        "summary": "Conversion-first theme for plumbers, electricians, and local-service trades.",
-        "description": "Business gives quote-led trades and local-service businesses a bold, high-visibility site: state-driven emergency-availability banner, before/after proof, a numbered quote path, accreditation strips, and a review wall.",
-        "problem": "Local tradespeople find it difficult to show prospective customers what they do and how to request a quote.",
-        "outcome": "A local service site gives customers evidence of past work and a route to a quote.",
+        "summary": "A site for plumbers, electricians and other trades, with your number near the top of the homepage and room for the areas you cover.",
+        "description": "Customers on a phone see a banner near the top of your homepage saying you're open now, on call after hours or closed, with a Call now button once you've added your number. You choose which message shows. Further down you can list the areas you cover by name, show before-and-after photo pairs with a divider visitors drag across, and add reviews you type in yourself. The quote section links to the form or booking page you choose if you have Form Builder or Bookings, and otherwise shows your phone number and email. Choose a light look with amber touches or the near-black After Hours look.",
+        "problem": "Customers on a phone can't see our number, our opening status or the areas we cover without hunting for them.",
+        "outcome": "Customers see if you're open, check the areas you cover and tap Call now.",
         "faq": [
             {
-                "question": "What can Business show prospective customers?",
-                "answer": "It presents service areas and pricing guidance alongside reviews and quote steps."
+                "question": "Can customers book or request a quote through the theme?",
+                "answer": "Not by itself, because the theme only styles the page. With Form Builder or Bookings installed, the quote section links to whichever form or booking page you pick. Without them it shows your phone number and email."
             },
             {
-                "question": "Can Business be previewed before applying it?",
-                "answer": "Yes. Preview the theme on existing content before applying it to the selected site."
+                "question": "Does the open now banner follow my opening hours?",
+                "answer": "No. You choose one message, either open now, on call out of hours or closed, and it stays until you change it. The Call now button needs your phone number to be filled in."
             },
             {
-                "question": "Will Business let me restore the previous theme?",
-                "answer": "Reapply the site’s previous theme to restore its selection. Shared Theme Studio settings saves can affect public pages."
+                "question": "Can it pull in my reviews from Google or another review site?",
+                "answer": "No. You copy the reviews in yourself, and the theme cannot fetch them from a review site."
+            },
+            {
+                "question": "Does the service area list show a map?",
+                "answer": "No. It lists the areas you cover by name as small cards, up to 50 of them, and there is no map."
             }
         ],
         "screenshots": [
             {
                 "path": "docs/screenshots/business-homepage.webp",
-                "alt": "Business homepage for a local-service company",
-                "caption": "Quote-led homepage with availability and proof"
+                "alt": "A tradesperson's home page with an open now banner, area cards, before-and-after photo sliders, quote steps and reviews",
+                "caption": "The phone number sits near the top, with proof of the work and customer reviews further down."
             },
             {
                 "path": "docs/screenshots/business-directory.webp",
-                "alt": "Business services directory",
-                "caption": "Browsable service and coverage directory"
+                "alt": "A service areas page with area cards above a table of guide prices for common jobs and a row of accreditations",
+                "caption": "Customers can see where you work and roughly what common jobs cost."
             },
             {
                 "path": "docs/screenshots/business-detail.webp",
-                "alt": "Business service detail page",
-                "caption": "Service detail with process and trust signals"
+                "alt": "A job write-up page with two before-and-after photo sliders, a technician team list and four customer comments",
+                "caption": "A single job can show the work done, who did it and what the customer said."
             },
             {
                 "path": "docs/screenshots/business-cta.webp",
-                "alt": "Business call-to-action page",
-                "caption": "Emergency and planned-work conversion paths"
+                "alt": "A quote page with three numbered steps, a Request a quote button and a row of customer reviews",
+                "caption": "A short page that takes a customer from the first call to a firm price."
             }
         ],
         "categories": ["frontend", "themes"]
     },
     "extends": "default",
-    "themeKey": "business"
+    "themeKey": "business",
+    "contributionTraceability": {
+        "contributions": [
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.business.accreditation-insurance-strips",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.business.before-after-comparison",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.business.emergency-availability-banner",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.business.pricing-guide-table",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.business.quote-path-stepper",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.business.review-proof-wall",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.business.service-area-map-grid",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.business.team-on-the-road-cards",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "model",
+                "key": "model-interceptor:Capell\\Core\\Models\\Theme:Capell\\ThemeBusiness\\Support\\Interceptors\\Themes\\BusinessThemeInterceptor:business",
+                "providerBucket": "runtime"
+            }
+        ]
+    }
 }

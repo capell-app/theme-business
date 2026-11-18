@@ -1,0 +1,20 @@
+{
+    "assets": [
+        {
+            "id": "first-screen/business",
+            "file": "publishes/demo-media/first-screen.webp",
+            "role": "first-screen",
+            "width": 1600,
+            "height": 900,
+            "sha256": "89ee3bfa258d3d3c34b230c6076956f0b6d26aa5aa31748317ca093ab0eaeae3",
+            "licence": "Capell-owned original artwork",
+            "rights": "Generated for Capell demo content. Capell holds all rights; no third-party licence applies.",
+            "provenance": {
+                "provider": "codex",
+                "model": "codex image_generation",
+                "prompt": "a tidy shopfront workshop interior ready for customers; wide hero image. Original editorial photograph-style image. Natural light, considered composition, a quiet area for overlaid copy. No text, lettering, logos, watermarks, signage, readable screens, brand marks or recognisable real people.",
+                "generatedAt": "2026-11-15"
+            }
+        }
+    ]
+}

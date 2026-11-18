@@ -1,6 +1,6 @@
-# Business theme documentation
+# Trades and Local Services theme documentation
 
 - [Overview](overview.md)
-- [Screenshot contract](screenshots.json)
+- [Screenshots](screenshots.json)
 - [Marketplace assets](assets/marketplace/)
 - [Package README](../README.md)

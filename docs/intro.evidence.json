@@ -1,0 +1,56 @@
+[
+    {
+        "claim": "A banner says open now, on call after hours or closed, with a Call now button once a number is set",
+        "evidence": [
+            "resources/views/widget/emergency-availability-banner.blade.php",
+            "resources/lang/en/sections.php",
+            "tests/Feature/BusinessBespokeWidgetsTest.php"
+        ]
+    },
+    {
+        "claim": "The banner is a widget the sample homepage places just below the page heading, near the top of the first phone screen",
+        "evidence": [
+            "src/Support/Demo/BusinessDemoContent.php",
+            "docs/screenshots/business-homepage-mobile.webp"
+        ]
+    },
+    {
+        "claim": "The banner shows the message you pick and does not follow the clock",
+        "evidence": [
+            "resources/views/widget/emergency-availability-banner.blade.php"
+        ]
+    },
+    {
+        "claim": "Areas covered are listed by name, up to 50, with no map",
+        "evidence": ["resources/views/widget/service-area-map-grid.blade.php"]
+    },
+    {
+        "claim": "Before-and-after photo pairs have a divider visitors drag across",
+        "evidence": [
+            "resources/views/widget/before-after-comparison.blade.php",
+            "resources/lang/en/sections.php"
+        ]
+    },
+    {
+        "claim": "Reviews are typed in by the owner and not pulled from a review site",
+        "evidence": [
+            "resources/views/widget/review-proof-wall.blade.php",
+            "src/Support/Demo/BusinessDemoContent.php"
+        ]
+    },
+    {
+        "claim": "With Form Builder or Bookings present the quote section shows a button to the form or booking page you choose, where customers ask for a quote or book, otherwise phone and email",
+        "evidence": [
+            "src/View/Components/QuoteRequestPath.php",
+            "resources/views/components/quote-request-path.blade.php",
+            "tests/Unit/OptionalIntegrationAvailabilityTest.php"
+        ]
+    },
+    {
+        "claim": "Two looks with the same lettering, one light with amber touches and the near-black After Hours look",
+        "evidence": [
+            "src/BusinessThemeServiceProvider.php",
+            "tests/Unit/DefinitionTest.php"
+        ]
+    }
+]
