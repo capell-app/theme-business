@@ -288,12 +288,10 @@
     max-width: 48ch;
 }
 
-.rco-eyebrow {
+.rco-strip-caption {
     color: var(--rco-muted);
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.95rem;
+    font-weight: 600;
 }
 
 /* Buttons */

@@ -31,7 +31,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
 {
     private const string BRAND = 'Rapid Response Plumbing & Electrical';
 
-    private const string PHONE_NUMBER = '0800 555 0192';
+    private const string PHONE_NUMBER = '0808 157 0192';
 
     private const string EMAIL_ADDRESS = 'quotes@rapidresponse-plumbing.example';
 
@@ -538,13 +538,13 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
     {
         return [
             'type' => 'accreditation-insurance-strips',
-            'heading' => 'Licensed, insured, and accredited',
+            'heading' => 'Example accreditations and insurance',
             'variant' => $variant,
             'badges' => [
-                ['name' => 'Gas Safe Registered', 'summary' => 'Every gas job carried out by a Gas Safe registered engineer.'],
-                ['name' => 'NICEIC Approved', 'summary' => 'Electrical work certified to NICEIC standards.'],
-                ['name' => '£5m Public Liability', 'summary' => 'Fully insured on every job, every time.'],
-                ['name' => 'Which? Trusted Trader', 'summary' => 'Vetted and endorsed by Which? Trusted Traders.'],
+                ['name' => 'Example Gas Safety Register', 'summary' => 'An example of a gas safety credential.'],
+                ['name' => 'Example Electrical Work Register', 'summary' => 'An example of an electrical work credential.'],
+                ['name' => 'Example public liability cover', 'summary' => 'An example of how to show insurance cover.'],
+                ['name' => 'Example Local Trader Scheme', 'summary' => 'An example of a local trade membership.'],
             ],
         ];
     }
@@ -601,9 +601,9 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
             'summary' => $summary,
             'variant' => $variant,
             'members' => [
-                ['name' => 'Daniel Okafor', 'role' => 'Lead Plumbing Technician', 'bio' => '14 years on the tools, Gas Safe registered since 2014.', 'credentials' => ['Gas Safe Registered', 'City & Guilds Level 3']],
-                ['name' => 'Sam Whitfield', 'role' => 'Senior Electrician', 'bio' => 'NICEIC-approved and specialises in consumer unit upgrades.', 'credentials' => ['NICEIC Approved Contractor', '18th Edition Wiring Regulations']],
-                ['name' => 'Aisha Bello', 'role' => 'Emergency Response Technician', 'bio' => 'Runs the after-hours business rota across the whole region.', 'credentials' => ['Gas Safe Registered', 'First Aid at Work']],
+                ['name' => 'Daniel Okafor', 'role' => 'Lead Plumbing Technician', 'bio' => '14 years on the tools, specialising in boiler repairs.', 'credentials' => ['Example Gas Safety Register', 'Boiler repairs']],
+                ['name' => 'Sam Whitfield', 'role' => 'Senior Electrician', 'bio' => 'Specialises in consumer unit upgrades.', 'credentials' => ['Example Electrical Work Register', 'Consumer unit upgrades']],
+                ['name' => 'Aisha Bello', 'role' => 'Emergency Response Technician', 'bio' => 'Runs the after-hours business rota across the whole region.', 'credentials' => ['Example Gas Safety Register', 'First aid training']],
             ],
         ];
     }

@@ -21,7 +21,7 @@
     data-variant="{{ $variant }}"
 >
     <div class="rco-section-inner">
-        <p class="rco-eyebrow">{{ $heading }}</p>
+        <p class="rco-strip-caption">{{ $heading }}</p>
 
         <ul
             class="rco-accreditation-strip rco-accreditation-strip--{{ $variant }}"

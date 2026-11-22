@@ -10,15 +10,15 @@ If you have Form Builder or Bookings, the quote section shows a button to the fo
 
 Both looks use the same style of lettering. One is light with amber touches, and the other is the near-black After Hours look for emergency and out-of-hours work. In either, a customer with a burst pipe sees your number and taps Call now.
 
-- **Price and availability:** Check current availability and price on the [Capell Marketplace listing](https://capell.app/extensions/theme-business).
-- **Licence:** Check the licence terms on the [Capell Marketplace listing](https://capell.app/extensions/theme-business).
+- **Price and availability:** Check current availability and price on the [Capell Marketplace listing](https://capell.app/marketplace/extensions/theme-business).
+- **Licence:** Check the licence terms on the [Capell Marketplace listing](https://capell.app/marketplace/extensions/theme-business).
 - **Requires:** `PHP ^8.4`, `capell-app/core ^1.0.72`, `capell-app/theme-foundation ^1.0`, `capell-app/frontend ^1.0`, `capell-app/layout-builder ^1.0`.
 - **Install:** `composer require capell-app/theme-business`.
 
 ## Quick Start
 
 1. Install the package: `composer require capell-app/theme-business`.
-2. See it working on a disposable site: run `php artisan capell:theme-business-demo --sites="Theme demo"`. Choose a new site name for your demo; keep customer sites for the Preview → Apply workflow above.
+2. See it working on a disposable site: run `php artisan capell:theme-business-demo --sites="Theme demo"`. Choose a new site name so the demo never touches a customer site.
 3. Run `php artisan list` and verify the package command signatures are registered.
 
 ## For Developers

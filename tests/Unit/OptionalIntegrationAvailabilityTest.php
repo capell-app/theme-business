@@ -56,7 +56,7 @@ it('reports blog unavailable when the package is not discoverable', function ():
 });
 
 it('resolves the quote-request path to mailto when neither optional package is discoverable', function (): void {
-    $component = new QuoteRequestPath(phoneNumber: '0800 555 0192', emailAddress: 'quotes@example.test');
+    $component = new QuoteRequestPath(phoneNumber: '0808 157 0192', emailAddress: 'quotes@example.test');
 
     expect($component->path)->toBe('mailto');
 });
@@ -64,7 +64,7 @@ it('resolves the quote-request path to mailto when neither optional package is d
 it('resolves the quote-request path to bookings when only bookings is discoverable', function (): void {
     registerThemeBusinessOptionalPackage('capell-app/bookings', 'bookings');
 
-    $component = new QuoteRequestPath(phoneNumber: '0800 555 0192', emailAddress: 'quotes@example.test');
+    $component = new QuoteRequestPath(phoneNumber: '0808 157 0192', emailAddress: 'quotes@example.test');
 
     expect($component->path)->toBe('bookings');
 });
@@ -73,7 +73,7 @@ it('resolves the quote-request path to form when form-builder is discoverable, e
     registerThemeBusinessOptionalPackage('capell-app/bookings', 'bookings');
     registerThemeBusinessOptionalPackage('capell-app/form-builder', 'form-builder');
 
-    $component = new QuoteRequestPath(phoneNumber: '0800 555 0192', emailAddress: 'quotes@example.test');
+    $component = new QuoteRequestPath(phoneNumber: '0808 157 0192', emailAddress: 'quotes@example.test');
 
     expect($component->path)->toBe('form');
 });

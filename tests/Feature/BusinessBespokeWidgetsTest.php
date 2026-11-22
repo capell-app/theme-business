@@ -262,8 +262,16 @@ it('renders each bespoke widget view with real seeded copy and expected content 
         ->not->toContain('capell-app/theme-business');
 
     expect(view('capell-theme-business::widget.accreditation-insurance-strips', ['widget' => $accreditationWidget])->render())
-        ->toContain('Gas Safe Registered')
+        ->toContain('Example accreditations and insurance', 'Example Gas Safety Register', 'Example Electrical Work Register', 'Example Local Trader Scheme')
+        ->not->toContain('Gas Safe Registered', 'NICEIC', 'Which?', '£5m Public Liability')
+        ->toContain('class="rco-strip-caption"')
         ->not->toContain('capell-app/theme-business');
+
+    // The caption is a plain sentence-case line, not a tracked uppercase label.
+    $captionRule = preg_match('/\.rco-strip-caption\s*\{([^}]*)\}/', (string) file_get_contents(dirname(__DIR__, 2) . '/resources/css/theme-business.css'), $matches) === 1 ? $matches[1] : '';
+    expect($captionRule)->not->toBe('')
+        ->and($captionRule)->not->toContain('text-transform')
+        ->and($captionRule)->not->toContain('letter-spacing');
 
     expect(view('capell-theme-business::widget.review-proof-wall', ['widget' => $reviewWidget])->render())
         ->toContain('Priya N.')
@@ -272,8 +280,15 @@ it('renders each bespoke widget view with real seeded copy and expected content 
         ->not->toContain('capell-app/theme-business');
 
     expect(view('capell-theme-business::widget.team-on-the-road-cards', ['widget' => $teamWidget])->render())
-        ->toContain('Daniel Okafor')
-        ->not->toContain('capell-app/theme-business');
+        ->toContain('Daniel Okafor', 'specialising in boiler repairs')
+        ->not->toContain('Gas Safe registered', 'NICEIC', 'capell-app/theme-business');
+
+    $teamCredentials = callOutSectionOfType($demoContent->sectionCopy('detail'), 'team-on-the-road-cards');
+    $teamCredentialsWidget = $creator->bespokeContentWidget('business-team-credentials-render-test-1', 'Team credentials render test', WidgetComponentEnum::TeamOnTheRoadCards->value, $teamCredentials);
+
+    expect(view('capell-theme-business::widget.team-on-the-road-cards', ['widget' => $teamCredentialsWidget])->render())
+        ->toContain('Example Gas Safety Register', 'Example Electrical Work Register')
+        ->not->toContain('Gas Safe Registered', 'NICEIC', 'City &amp; Guilds', '18th Edition Wiring Regulations');
 
     CapellCore::clearPackages();
 });
@@ -402,7 +417,7 @@ it('renders each emergency-availability-banner state with a distinct data-availa
         key: 'business-availability-state-test-' . $state,
         name: 'Availability state test',
         component: WidgetComponentEnum::EmergencyAvailabilityBanner->value,
-        meta: ['state' => $state, 'phoneNumber' => '0800 555 0192'],
+        meta: ['state' => $state, 'phoneNumber' => '0808 157 0192'],
     );
 
     $html = view('capell-theme-business::widget.emergency-availability-banner', ['widget' => $widget])->render();

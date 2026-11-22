@@ -15,6 +15,150 @@
                 "prompt": "a tidy shopfront workshop interior ready for customers; wide hero image. Original editorial photograph-style image. Natural light, considered composition, a quiet area for overlaid copy. No text, lettering, logos, watermarks, signage, readable screens, brand marks or recognisable real people.",
                 "generatedAt": "2026-11-15"
             }
+        },
+        {
+            "id": "pool/local-services/contact-1",
+            "file": "publishes/demo-media/local-services/contact-1.webp",
+            "role": "section",
+            "width": 1600,
+            "height": 900,
+            "sha256": "8320b89cf5a64e1bca613b280f2a9f04c48baac12621a30451c72ae521e9a68f",
+            "licence": "Capell-owned original artwork",
+            "rights": "Generated for Capell demo content. Capell holds all rights; no third-party licence applies.",
+            "provenance": {
+                "provider": "codex",
+                "model": "codex image_generation",
+                "prompt": "tradespeople's tools, vans, workshops and finished home repairs; contact image 1 of 1. Original editorial photograph-style image. Natural light, considered composition, a quiet area for overlaid copy. No text, lettering, logos, watermarks, signage, readable screens, brand marks or recognisable real people.",
+                "generatedAt": "2026-11-15"
+            }
+        },
+        {
+            "id": "pool/local-services/cta-1",
+            "file": "publishes/demo-media/local-services/cta-1.webp",
+            "role": "section",
+            "width": 1600,
+            "height": 900,
+            "sha256": "5de0f930eaa0c0b1c213c0c522bfe442af279c7c6d6b90a41ebb3e2ec7249dd9",
+            "licence": "Capell-owned original artwork",
+            "rights": "Generated for Capell demo content. Capell holds all rights; no third-party licence applies.",
+            "provenance": {
+                "provider": "codex",
+                "model": "codex image_generation",
+                "prompt": "tradespeople's tools, vans, workshops and finished home repairs; cta image 1 of 1. Original editorial photograph-style image. Natural light, considered composition, a quiet area for overlaid copy. No text, lettering, logos, watermarks, signage, readable screens, brand marks or recognisable real people.",
+                "generatedAt": "2026-11-15"
+            }
+        },
+        {
+            "id": "pool/local-services/detail-1",
+            "file": "publishes/demo-media/local-services/detail-1.webp",
+            "role": "section",
+            "width": 1600,
+            "height": 900,
+            "sha256": "f77ba54561ec4f399feb2e0cd069280f4e0a0e4c51a893edecf79b7bf7f7ff56",
+            "licence": "Capell-owned original artwork",
+            "rights": "Generated for Capell demo content. Capell holds all rights; no third-party licence applies.",
+            "provenance": {
+                "provider": "codex",
+                "model": "codex image_generation",
+                "prompt": "a dripping, corroded pipe joint beneath a kitchen sink before repair. Original editorial photograph-style image. Natural light, considered composition, a quiet area for overlaid copy. No text, lettering, logos, watermarks, signage, readable screens, brand marks or recognisable real people.",
+                "generatedAt": "2026-11-15"
+            }
+        },
+        {
+            "id": "pool/local-services/detail-2",
+            "file": "publishes/demo-media/local-services/detail-2.webp",
+            "role": "section",
+            "width": 1600,
+            "height": 900,
+            "sha256": "ea79da4331dee44ea459cc93120796777bd4e77a47c6ec84b50c5eb3b054ba6d",
+            "licence": "Capell-owned original artwork",
+            "rights": "Generated for Capell demo content. Capell holds all rights; no third-party licence applies.",
+            "provenance": {
+                "provider": "codex",
+                "model": "codex image_generation",
+                "prompt": "an old, dated household fuse box with worn fittings before replacement, no labels. Original editorial photograph-style image. Natural light, considered composition, a quiet area for overlaid copy. No text, lettering, logos, watermarks, signage, readable screens, brand marks or recognisable real people.",
+                "generatedAt": "2026-11-15"
+            }
+        },
+        {
+            "id": "pool/local-services/listing-1",
+            "file": "publishes/demo-media/local-services/listing-1.webp",
+            "role": "section",
+            "width": 1600,
+            "height": 900,
+            "sha256": "464873e51a0aa52d9ef34a9f4b6c806a012ae3fc41a81a5276d9a96379851a72",
+            "licence": "Capell-owned original artwork",
+            "rights": "Generated for Capell demo content. Capell holds all rights; no third-party licence applies.",
+            "provenance": {
+                "provider": "codex",
+                "model": "codex image_generation",
+                "prompt": "tradespeople's tools, vans, workshops and finished home repairs; listing image 1 of 3. Original editorial photograph-style image. Natural light, considered composition, a quiet area for overlaid copy. No text, lettering, logos, watermarks, signage, readable screens, brand marks or recognisable real people.",
+                "generatedAt": "2026-11-15"
+            }
+        },
+        {
+            "id": "pool/local-services/listing-2",
+            "file": "publishes/demo-media/local-services/listing-2.webp",
+            "role": "section",
+            "width": 1600,
+            "height": 900,
+            "sha256": "4fd4592586ce51bf30dcb5e7c36adb3c0520644ebf07806f56caff4651a63eec",
+            "licence": "Capell-owned original artwork",
+            "rights": "Generated for Capell demo content. Capell holds all rights; no third-party licence applies.",
+            "provenance": {
+                "provider": "codex",
+                "model": "codex image_generation",
+                "prompt": "tradespeople's tools, vans, workshops and finished home repairs; listing image 2 of 3. Original editorial photograph-style image. Natural light, considered composition, a quiet area for overlaid copy. No text, lettering, logos, watermarks, signage, readable screens, brand marks or recognisable real people.",
+                "generatedAt": "2026-11-15"
+            }
+        },
+        {
+            "id": "pool/local-services/listing-3",
+            "file": "publishes/demo-media/local-services/listing-3.webp",
+            "role": "section",
+            "width": 1600,
+            "height": 900,
+            "sha256": "b64f836496cdfa23923ca88ff844ba43c967bcf7757dfe0b7a5b0b2cebcce52d",
+            "licence": "Capell-owned original artwork",
+            "rights": "Generated for Capell demo content. Capell holds all rights; no third-party licence applies.",
+            "provenance": {
+                "provider": "codex",
+                "model": "codex image_generation",
+                "prompt": "tradespeople's tools, vans, workshops and finished home repairs; listing image 3 of 3. Original editorial photograph-style image. Natural light, considered composition, a quiet area for overlaid copy. No text, lettering, logos, watermarks, signage, readable screens, brand marks or recognisable real people.",
+                "generatedAt": "2026-11-15"
+            }
+        },
+        {
+            "id": "pool/local-services/proof-1",
+            "file": "publishes/demo-media/local-services/proof-1.webp",
+            "role": "section",
+            "width": 1600,
+            "height": 900,
+            "sha256": "bb863dcd03bebcb74aa2befb88bfc37fc25d5c36b314f354b0e48247a5ebb0cc",
+            "licence": "Capell-owned original artwork",
+            "rights": "Generated for Capell demo content. Capell holds all rights; no third-party licence applies.",
+            "provenance": {
+                "provider": "codex",
+                "model": "codex image_generation",
+                "prompt": "the same under-sink pipework after a neat repair with new copper fittings. Original editorial photograph-style image. Natural light, considered composition, a quiet area for overlaid copy. No text, lettering, logos, watermarks, signage, readable screens, brand marks or recognisable real people.",
+                "generatedAt": "2026-11-15"
+            }
+        },
+        {
+            "id": "pool/local-services/proof-2",
+            "file": "publishes/demo-media/local-services/proof-2.webp",
+            "role": "section",
+            "width": 1600,
+            "height": 900,
+            "sha256": "c531e14706d4d89fb29f80a98074383a2c18d330db156e33a9641e8a51c4322f",
+            "licence": "Capell-owned original artwork",
+            "rights": "Generated for Capell demo content. Capell holds all rights; no third-party licence applies.",
+            "provenance": {
+                "provider": "codex",
+                "model": "codex image_generation",
+                "prompt": "a new, tidy household consumer unit freshly installed, blank labels. Original editorial photograph-style image. Natural light, considered composition, a quiet area for overlaid copy. No text, lettering, logos, watermarks, signage, readable screens, brand marks or recognisable real people.",
+                "generatedAt": "2026-11-15"
+            }
         }
     ]
 }
