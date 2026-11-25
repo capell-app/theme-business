@@ -1,0 +1,77 @@
+{
+    "shell": "rco-shell",
+    "presets": {
+        "business": {
+            "primary": "#1c2530",
+            "accent": "#d97706",
+            "neutral": "#1c2530",
+            "surface": "#ffffff",
+            "foreground": "#1c2530"
+        },
+        "after-hours": {
+            "primary": "#f4f1ea",
+            "accent": "#f59e0b",
+            "neutral": "#11151b",
+            "surface": "#0d1117",
+            "foreground": "#f4f1ea"
+        }
+    },
+    "pairs": [
+        {
+            "use": "Headings and body copy",
+            "text": "--rco-ink",
+            "surface": "--rco-surface",
+            "minimum": 4.5
+        },
+        {
+            "use": "Supporting copy",
+            "text": "--rco-muted",
+            "surface": "--rco-surface",
+            "minimum": 4.5
+        },
+        {
+            "use": "Supporting copy on a panel",
+            "text": "--rco-muted",
+            "surface": "--rco-panel",
+            "minimum": 4.5
+        },
+        {
+            "use": "Button labels",
+            "text": "--rco-on-accent",
+            "surface": "--rco-accent",
+            "minimum": 4.5
+        },
+        {
+            "use": "Accent figures and links",
+            "text": "--rco-accent",
+            "surface": "--rco-surface",
+            "minimum": 3
+        },
+        {
+            "use": "Open status label",
+            "text": "--rco-state-open-text",
+            "surface": "--rco-surface",
+            "minimum": 4.5
+        },
+        {
+            "use": "After-hours status label",
+            "text": "--rco-state-after-hours-text",
+            "surface": "--rco-surface",
+            "minimum": 4.5
+        },
+        {
+            "use": "Closed status label",
+            "text": "--rco-state-closed-text",
+            "surface": "--rco-surface",
+            "minimum": 4.5
+        }
+    ],
+    "notText": {
+        "--rco-surface": "Label on an ink-filled control; covered by the ink and surface pair",
+        "--rco-accent-line": "Decorative rule",
+        "--rco-availability-state-text": "Alias of the three status label colours",
+        "--rco-state-open": "Status dot; the state is also written in words",
+        "--rco-state-after-hours": "Status dot; the state is also written in words",
+        "--rco-state-closed": "Status dot; the state is also written in words"
+    }
+}

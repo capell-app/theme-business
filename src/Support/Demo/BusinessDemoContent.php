@@ -43,6 +43,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
      * @var array<string, WidgetComponentEnum>
      */
     private const array BESPOKE_SECTION_WIDGETS = [
+        'hero' => WidgetComponentEnum::Hero,
         'emergency-availability-banner' => WidgetComponentEnum::EmergencyAvailabilityBanner,
         'service-area-map-grid' => WidgetComponentEnum::ServiceAreaMapGrid,
         'before-after-comparison' => WidgetComponentEnum::BeforeAfterComparison,
@@ -85,6 +86,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
 
         return match ($surface) {
             'homepage' => [
+                $this->heroSection(media: $media),
                 $this->availabilitySection(
                     state: 'open',
                     phoneNumber: self::PHONE_NUMBER,
@@ -190,10 +192,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
             name: self::BRAND . ' Home',
             title: self::BRAND . ' - Fast, licensed plumbing and electrical services',
             slug: 'theme-' . $themeKey,
-            content: $this->prose(
-                'Plumbing and electrical services you can trust',
-                'Rapid Response Plumbing & Electrical sends licensed, insured technicians to homes and businesses across the region, same day, most days within the hour.',
-            ),
+            content: '',
             renderData: [
                 'summary' => 'Rapid Response Plumbing & Electrical is the local business team for burst pipes, wiring faults, boiler breakdowns, and everything in between.',
                 'navigation' => $this->navigation(),
@@ -314,9 +313,9 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
             name: self::BRAND . ' 404',
             title: 'Page not found — ' . self::BRAND,
             slug: 'theme-' . $themeKey . '-404',
-            content: $this->prose(
-                'Call us and get back on track',
-                'A not-found page that routes visitors back to Rapid Response Plumbing & Electrical\'s business line.',
+            content: sprintf(
+                '<p>%s</p>',
+                e('That page has moved or never existed. Call us on ' . self::PHONE_NUMBER . ' and we will get you back on track.'),
             ),
             renderData: [
                 'summary' => 'That page has moved or never existed — call Rapid Response Plumbing & Electrical directly instead.',
@@ -359,15 +358,21 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
      */
     private function containers(string $surface): array
     {
-        $widgets = [
-            ['widget_key' => 'page-content', 'occurrence' => 1],
-        ];
+        $widgets = [];
 
-        foreach ($this->bespokeSectionsForSurface($surface) as $bespokeSection) {
-            $widgets[] = [
-                'widget_key' => $bespokeSection['key'],
-                'occurrence' => 1,
-            ];
+        $afterHero = false;
+
+        foreach ($this->bespokeSectionsInReadingOrder($surface) as $bespokeSection) {
+            if ($bespokeSection === 'page-content') {
+                $widgets[] = $afterHero
+                    ? ['widget_key' => 'page-content', 'occurrence' => 1, 'meta' => ['page_content' => ['content']]]
+                    : ['widget_key' => 'page-content', 'occurrence' => 1];
+
+                continue;
+            }
+
+            $afterHero = ($bespokeSection['meta']['type'] ?? null) === 'hero';
+            $widgets[] = ['widget_key' => $bespokeSection['key'], 'occurrence' => 1];
         }
 
         return [
@@ -391,23 +396,43 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
      */
     private function widgets(string $surface): array
     {
-        $widgets = [
-            ['method' => 'pageContentWidget'],
-        ];
+        $widgets = [];
 
-        foreach ($this->bespokeSectionsForSurface($surface) as $bespokeSection) {
-            $widgets[] = [
-                'method' => 'bespokeContentWidget',
-                'args' => [
-                    $bespokeSection['key'],
-                    $bespokeSection['name'],
-                    $bespokeSection['component'],
-                    $bespokeSection['meta'],
-                ],
-            ];
+        foreach ($this->bespokeSectionsInReadingOrder($surface) as $bespokeSection) {
+            $widgets[] = $bespokeSection === 'page-content'
+                ? ['method' => 'pageContentWidget']
+                : [
+                    'method' => 'bespokeContentWidget',
+                    'args' => [
+                        $bespokeSection['key'],
+                        $bespokeSection['name'],
+                        $bespokeSection['component'],
+                        $bespokeSection['meta'],
+                    ],
+                ];
         }
 
         return $widgets;
+    }
+
+    /**
+     * The page's widgets in reading order. The shared page-content widget
+     * comes first, except after a hero: the hero owns the page's h1, so the
+     * page-content widget that follows it prints its content without the
+     * page title (see {@see containers()}).
+     *
+     * @return list<'page-content'|array{key: string, name: string, component: string, meta: array<string, mixed>}>
+     */
+    private function bespokeSectionsInReadingOrder(string $surface): array
+    {
+        $sections = $this->bespokeSectionsForSurface($surface);
+        $leading = [];
+
+        if (($sections[0]['meta']['type'] ?? null) === 'hero') {
+            $leading[] = array_shift($sections);
+        }
+
+        return [...$leading, 'page-content', ...$sections];
     }
 
     /**
@@ -438,6 +463,24 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
         }
 
         return $bespokeSections;
+    }
+
+    /**
+     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
+     * @return array<string, mixed>
+     */
+    private function heroSection(array $media): array
+    {
+        return [
+            'type' => 'hero',
+            'heading' => 'Licensed plumbing and electrical help, usually within the hour',
+            'summary' => 'Rapid Response Plumbing & Electrical sends licensed, insured technicians to homes and businesses across the region, same day, most days within the hour.',
+            'primaryLabel' => 'Get a quote',
+            'primaryUrl' => '/theme-business-contact',
+            'phoneNumber' => self::PHONE_NUMBER,
+            'mediaUrl' => $media['listing'][2] ?? $media['listing'][0] ?? null,
+            'mediaAlt' => 'A tool bag, spirit level and hand tools on a workbench, with a white service van parked outside a house',
+        ];
     }
 
     /**

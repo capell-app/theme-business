@@ -4,10 +4,10 @@
     "scenarios": {
         "default": {
             "source": {
-                "ref": "5e96d97fd7",
-                "commit": "5e96d97fd71723c621cc0fd4bd07217b2d799087",
+                "ref": "HEAD",
+                "commit": "ac9cd8d8dd3882bd034db7b18b54741482847e94",
                 "providers": {
-                    "BusinessThemeServiceProvider.php": "b6c7f14ca428709eb8104bc17d406014b5958e4421712098578ea4573495ebae",
+                    "BusinessThemeServiceProvider.php": "2f20cdd33e231125f1d6c93ab57a5f73a8169acbda9c4d59639135d5395cf3d9",
                     "Providers/ConsoleServiceProvider.php": "7419d139ffad70aea1b8e52d5a547dc618baf4c9d16250014e7f637c7f16839c"
                 },
                 "configure": null
@@ -32,6 +32,14 @@
                     ]
                 ],
                 "receipt-emissions": [
+                    [
+                        "content-widget",
+                        "renderable:layout-widget:capell.widget.business.hero",
+                        "Capell\\Core\\Data\\RenderableDefinitionData",
+                        "Capell\\Core\\Support\\Renderables\\RenderableRegistry",
+                        "runtime",
+                        "context"
+                    ],
                     [
                         "content-widget",
                         "renderable:layout-widget:capell.widget.business.service-area-map-grid",
@@ -107,6 +115,11 @@
                 ],
                 "receipts": {
                     "content-widget": [
+                        [
+                            "content-widget",
+                            "renderable:layout-widget:capell.widget.business.hero",
+                            "Capell\\Core\\Data\\RenderableDefinitionData"
+                        ],
                         [
                             "content-widget",
                             "renderable:layout-widget:capell.widget.business.service-area-map-grid",
@@ -235,6 +248,19 @@
                                         "blade": "capell-theme-business::widget.emergency-availability-banner",
                                         "contribution": null,
                                         "key": "capell.widget.business.emergency-availability-banner",
+                                        "livewire": null,
+                                        "type": "layout-widget",
+                                        "viewDataResolver": null
+                                    }
+                                ],
+                                "capell.widget.business.hero": [
+                                    "Capell\\Core\\Data\\RenderableDefinitionData",
+                                    {
+                                        "adminPreview": null,
+                                        "assetComponent": null,
+                                        "blade": "capell-theme-business::widget.hero-opening",
+                                        "contribution": null,
+                                        "key": "capell.widget.business.hero",
                                         "livewire": null,
                                         "type": "layout-widget",
                                         "viewDataResolver": null
@@ -512,6 +538,19 @@
                         {
                             "adminPreview": null,
                             "assetComponent": null,
+                            "blade": "capell-theme-business::widget.hero-opening",
+                            "contribution": null,
+                            "key": "capell.widget.business.hero",
+                            "livewire": null,
+                            "type": "layout-widget",
+                            "viewDataResolver": null
+                        }
+                    ],
+                    [
+                        "Capell\\Core\\Data\\RenderableDefinitionData",
+                        {
+                            "adminPreview": null,
+                            "assetComponent": null,
                             "blade": "capell-theme-business::widget.service-area-map-grid",
                             "contribution": null,
                             "key": "capell.widget.business.service-area-map-grid",
@@ -650,6 +689,14 @@
             },
             "removableUninstalledSurfaces": [],
             "installationReceiptEmissions": [
+                [
+                    "content-widget",
+                    "renderable:layout-widget:capell.widget.business.hero",
+                    "Capell\\Core\\Data\\RenderableDefinitionData",
+                    "Capell\\Core\\Support\\Renderables\\RenderableRegistry",
+                    "runtime",
+                    "context"
+                ],
                 [
                     "content-widget",
                     "renderable:layout-widget:capell.widget.business.service-area-map-grid",

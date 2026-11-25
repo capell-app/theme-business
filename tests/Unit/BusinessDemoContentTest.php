@@ -16,6 +16,7 @@ it('keeps sectionCopy() ordering and types stable for the homepage surface', fun
     $content = new BusinessDemoContent;
 
     expect(array_column($content->sectionCopy('homepage'), 'type'))->toBe([
+        'hero',
         'emergency-availability-banner',
         'service-area-map-grid',
         'before-after-comparison',

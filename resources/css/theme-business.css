@@ -1,3 +1,5 @@
+@import '../../../theme-foundation/resources/css/theme/error-recovery.css';
+
 /* Business — bold, high-visibility conversion register for quote-led trades
    and local-service businesses: amber accent, bordered cards, state-driven
    urgency banner (green/amber/red), bold numbers. */
@@ -17,7 +19,7 @@
  */
 .rco-shell {
     --rco-ink: var(--theme-foreground, #1c2530);
-    --rco-muted: color-mix(in srgb, var(--rco-ink) 62%, transparent);
+    --rco-muted: color-mix(in srgb, var(--rco-ink) 70%, transparent);
     --rco-line: color-mix(in srgb, var(--rco-ink) 14%, transparent);
     --rco-accent: var(--theme-accent, #d97706);
     --rco-accent-soft: color-mix(in srgb, var(--rco-accent) 16%, transparent);
@@ -27,6 +29,23 @@
     --rco-state-open: oklch(64.8% 0.15 149);
     --rco-state-after-hours: oklch(76.9% 0.165 70);
     --rco-state-closed: oklch(58.5% 0.22 25);
+    /* The state colours fill the dot. The label mixes each towards the ink
+       so the words stay readable on light and dark surfaces alike. */
+    --rco-state-open-text: color-mix(
+        in oklch,
+        var(--rco-state-open) 45%,
+        var(--rco-ink)
+    );
+    --rco-state-after-hours-text: color-mix(
+        in oklch,
+        var(--rco-state-after-hours) 45%,
+        var(--rco-ink)
+    );
+    --rco-state-closed-text: color-mix(
+        in oklch,
+        var(--rco-state-closed) 45%,
+        var(--rco-ink)
+    );
     --rco-on-accent: var(--theme-accent-contrast, oklch(18% 0.025 65));
     --rco-radius: 0.65rem;
     --rco-ease: cubic-bezier(0.2, 0.9, 0.25, 1);
@@ -294,6 +313,68 @@
     font-weight: 600;
 }
 
+/* hero — the homepage opening: the page's one h1, the intro, a quote button
+   and a call button on the left, a photograph on the right. It stacks on
+   narrow screens with the photograph below the buttons. */
+.rco-hero {
+    padding-block: clamp(2rem, 5vw, 4.5rem);
+}
+
+.rco-hero-grid {
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+@media (min-width: 64rem) {
+    .rco-hero-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+}
+
+.rco-hero-copy {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+}
+
+.rco-hero-heading {
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    line-height: 1.05;
+    margin: 0;
+    text-wrap: balance;
+}
+
+.rco-hero-summary {
+    color: var(--rco-muted);
+    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    margin: 0;
+    max-inline-size: 38rem;
+}
+
+.rco-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.rco-hero-actions .rco-btn {
+    min-block-size: 2.75rem;
+}
+
+.rco-hero-media {
+    margin: 0;
+}
+
+.rco-hero-image {
+    aspect-ratio: 4 / 3;
+    block-size: auto;
+    border: 1px solid var(--rco-line);
+    border-radius: var(--rco-radius);
+    display: block;
+    inline-size: 100%;
+    object-fit: cover;
+}
+
 /* Buttons */
 .rco-btn {
     border-radius: var(--rco-radius);
@@ -346,14 +427,17 @@
 
 .rco-availability-banner--open {
     --rco-availability-state-color: var(--rco-state-open);
+    --rco-availability-state-text: var(--rco-state-open-text);
 }
 
 .rco-availability-banner--after-hours {
     --rco-availability-state-color: var(--rco-state-after-hours);
+    --rco-availability-state-text: var(--rco-state-after-hours-text);
 }
 
 .rco-availability-banner--closed {
     --rco-availability-state-color: var(--rco-state-closed);
+    --rco-availability-state-text: var(--rco-state-closed-text);
 }
 
 .rco-availability-banner--compact .rco-availability-response {
@@ -401,7 +485,7 @@
 }
 
 .rco-availability-label {
-    color: var(--rco-availability-state-color, var(--rco-ink));
+    color: var(--rco-availability-state-text, var(--rco-ink));
     font-size: 1.1rem;
     font-weight: 800;
     margin: 0;
@@ -783,4 +867,13 @@
         padding-block: 0.9rem;
         padding-inline: 1.6rem;
     }
+}
+
+/* Error-page recovery suggestions, in this theme's tokens. */
+.rco-shell .capell-error-recovery {
+    --capell-recovery-fg: var(--rco-ink);
+    --capell-recovery-heading: var(--rco-ink);
+    --capell-recovery-link: var(--rco-ink);
+    --capell-recovery-heading-font:
+        var(--theme-heading-font, 'Sora'), system-ui, sans-serif;
 }

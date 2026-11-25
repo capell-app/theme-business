@@ -29,7 +29,7 @@ use Override;
  * service-business (quote-led trades and local services) vertical theme,
  * modelled on `Capell\ThemePlatform\PlatformThemeServiceProvider`.
  * Registers a `ThemeDefinitionData`, the shared `header`/`footer` layout
- * areas, and eight bespoke `capell.widget.business.*` widgets (Part 2 §E).
+ * areas, and nine bespoke `capell.widget.business.*` widgets (Part 2 §E).
  * It registers no `ThemeRenderer` or section renderers, so every public
  * surface renders through the shared `x-capell::layout` + layout-builder
  * container pipeline instead of a theme-owned page shell.
@@ -213,7 +213,7 @@ final class BusinessThemeServiceProvider extends AbstractThemeServiceProvider
     }
 
     /**
-     * Registers Business's eight bespoke layout-builder widget component
+     * Registers Business's nine bespoke layout-builder widget component
      * keys (`capell.widget.business.*`) against the shared
      * `RenderableRegistry`, mirroring
      * `PlatformThemeServiceProvider::registerBespokeWidgetRenderables()`.
@@ -226,6 +226,7 @@ final class BusinessThemeServiceProvider extends AbstractThemeServiceProvider
         $registry = resolve(RenderableRegistry::class);
 
         $blade = [
+            WidgetComponentEnum::Hero->value => 'capell-theme-business::widget.hero-opening',
             WidgetComponentEnum::ServiceAreaMapGrid->value => 'capell-theme-business::widget.service-area-map-grid',
             WidgetComponentEnum::BeforeAfterComparison->value => 'capell-theme-business::widget.before-after-comparison',
             WidgetComponentEnum::EmergencyAvailabilityBanner->value => 'capell-theme-business::widget.emergency-availability-banner',

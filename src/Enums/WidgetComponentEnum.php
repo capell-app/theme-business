@@ -15,8 +15,9 @@ use Capell\ThemeBusiness\BusinessThemeServiceProvider;
  * pattern established by `Capell\ThemePlatform\Enums\WidgetComponentEnum`
  * for the reference layout-native theme conversion.
  *
- * These eight are Business's Part 2 §E signature widgets for the
- * service-business vertical (quote-led trades and local services):
+ * These nine are Business's Part 2 §E signature widgets for the
+ * service-business vertical (quote-led trades and local services): the
+ * hero (the page's one h1, a quote button, a call button and a photograph),
  * locality coverage, before/after proof, the state-driven emergency
  * availability banner (this theme's headline "urgency" mechanic), a
  * numbered quote path, accreditation strips, a review wall, a pricing
@@ -27,6 +28,7 @@ use Capell\ThemeBusiness\BusinessThemeServiceProvider;
  */
 enum WidgetComponentEnum: string
 {
+    case Hero = 'capell.widget.business.hero';
     case ServiceAreaMapGrid = 'capell.widget.business.service-area-map-grid';
     case BeforeAfterComparison = 'capell.widget.business.before-after-comparison';
     case EmergencyAvailabilityBanner = 'capell.widget.business.emergency-availability-banner';

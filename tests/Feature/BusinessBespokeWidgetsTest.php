@@ -9,6 +9,7 @@ use Capell\Core\Models\PageUrl;
 use Capell\Core\Models\Theme;
 use Capell\Core\Support\Renderables\RenderableRegistry;
 use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
+use Capell\FoundationTheme\Actions\ResolveHeroHeadingLevelAction;
 use Capell\FoundationTheme\Data\ThemeDemoInstallData;
 use Capell\FoundationTheme\Providers\FoundationThemeServiceProvider;
 use Capell\FoundationTheme\Support\Demo\ThemeDemoPageInstaller;
@@ -462,6 +463,7 @@ it('seeds real Layout containers and a page-content Widget through ThemeDemoPage
         ->and(data_get($layout->containers, 'header.meta.navigation.brand'))->toBe('Rapid Response Plumbing & Electrical')
         ->and(data_get($layout->containers, 'footer.meta.footer.brand'))->toBe('Rapid Response Plumbing & Electrical')
         ->and($widgetKeys)->toBe([
+            'business-hero-homepage-1',
             'page-content',
             'business-emergency-availability-banner-homepage-1',
             'business-service-area-map-grid-homepage-1',
@@ -491,6 +493,111 @@ it('throws a clear error naming the missing key when a widget references an unre
 
     expect(fn () => $registry->get('layout-widget', 'capell.widget.business.does-not-exist'))
         ->toThrow(InvalidArgumentException::class, 'Renderable [capell.widget.business.does-not-exist] of type [layout-widget] is not registered.');
+
+    CapellCore::clearPackages();
+});
+
+/*
+|--------------------------------------------------------------------------
+| Business hero
+|--------------------------------------------------------------------------
+|
+| The homepage used to open with the page title as the h1 and the intro
+| heading as an h2 straight under it, in one narrow column with nothing on
+| the right. The hero is now one widget: one h1, the intro, a quote button, a
+| call button and a photograph.
+|
+*/
+
+it('opens the seeded homepage with one h1 in the hero, a photograph beside it and no repeated title', function (): void {
+    CapellCore::forcePackageInstalled('capell-app/theme-foundation');
+    [$pageUrl] = layoutNativeThemeCreatePage('business');
+
+    $response = get($pageUrl->full_url);
+    $response->assertOk();
+
+    $html = (string) $response->getContent();
+    $page = new RenderedHtml($html);
+
+    expect($page->count('//h1'))->toBe(1)
+        ->and($page->count('//section[@data-widget="hero"]//h1'))->toBe(1);
+
+    $hero = '//section[@data-widget="hero"]';
+    $heading = trim($page->element($hero . '//h1')->textContent);
+
+    // The page title and the hero heading must not both open the page.
+    expect($heading)->not->toBe('')
+        ->and(substr_count($html, $heading))->toBe(1)
+        ->and($page->count('//h1/following::h2[normalize-space(.)="' . $heading . '"]'))->toBe(0);
+
+    // The photograph sits in the hero, with the size the browser needs to
+    // reserve its space, a description, and no lazy loading above the fold.
+    $image = $page->element($hero . '//img');
+
+    expect($image->getAttribute('src'))->toContain('/demo-media/local-services/')
+        ->and($image->getAttribute('width'))->toBe('1600')
+        ->and($image->getAttribute('height'))->toBe('1200')
+        ->and(trim($image->getAttribute('alt')))->not->toBe('')
+        ->and($image->getAttribute('loading'))->not->toBe('lazy');
+
+    // Both calls to action resolve to real destinations.
+    $links = $page->count($hero . '//a[@href and @href!="#" and normalize-space(.)!=""]');
+
+    expect($links)->toBe(2)
+        ->and($page->count($hero . '//a[@href="#"]'))->toBe(0)
+        ->and($html)->not->toContain('href="#"')
+        ->not->toContain('capell-app/theme-business')
+        ->not->toContain('authoring');
+
+    CapellCore::clearPackages();
+    resolve(ThemeRegistry::class)->reset();
+});
+
+it('renders only safe hero links and media from the owner content', function (): void {
+    bootBusinessThemeForBespokeWidgetTests();
+
+    $section = collect((new BusinessDemoContent)->sectionCopy('homepage'))->firstWhere('type', 'hero');
+
+    expect($section)->toBeArray();
+    assert(is_array($section));
+
+    $widget = resolve(WidgetCreator::class)->bespokeContentWidget(
+        'business-hero-unsafe-render-test-1',
+        'Hero unsafe render test',
+        WidgetComponentEnum::Hero->value,
+        [
+            ...$section,
+            'primaryUrl' => 'javascript:alert(1)',
+            'mediaUrl' => 'data:text/html,<script>alert(1)</script>',
+            'phoneNumber' => '',
+        ],
+    );
+
+    $rendered = view('capell-theme-business::widget.hero-opening', ['widget' => $widget])->render();
+    $page = new RenderedHtml($rendered);
+
+    expect($page->count('//h1'))->toBe(1)
+        ->and($page->count('//a'))->toBe(0)
+        ->and($page->count('//img'))->toBe(0)
+        ->and($rendered)->not->toContain('javascript:')
+        ->not->toContain('data:text/html');
+
+    CapellCore::clearPackages();
+});
+
+it('does not render a hero without a heading, so the page title keeps the h1', function (): void {
+    bootBusinessThemeForBespokeWidgetTests();
+
+    $widget = resolve(WidgetCreator::class)->bespokeContentWidget(
+        'business-hero-empty-render-test-1',
+        'Hero empty render test',
+        WidgetComponentEnum::Hero->value,
+        ['type' => 'hero', 'heading' => '', 'summary' => 'Orphan summary'],
+    );
+
+    expect(trim(view('capell-theme-business::widget.hero-opening', ['widget' => $widget])->render()))->toBe('')
+        // A hero that printed nothing must not have taken the page's h1.
+        ->and(ResolveHeroHeadingLevelAction::run())->toBe('h1');
 
     CapellCore::clearPackages();
 });

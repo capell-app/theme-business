@@ -19,6 +19,7 @@ final class ThemeBusinessHealthCheck implements ChecksExtensionHealth
         'resources/views/widget/accreditation-insurance-strips.blade.php',
         'resources/views/widget/before-after-comparison.blade.php',
         'resources/views/widget/emergency-availability-banner.blade.php',
+        'resources/views/widget/hero-opening.blade.php',
         'resources/views/widget/pricing-guide-table.blade.php',
         'resources/views/widget/quote-path-stepper.blade.php',
         'resources/views/widget/review-proof-wall.blade.php',
