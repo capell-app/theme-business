@@ -27,4 +27,4 @@ Test the phone link on a mobile device. Replace the demo names, reviews, photos 
 
 ## Extension points
 
-Use the theme widgets in Layout Builder. Form Builder and Bookings own submissions and appointments, while the theme links visitors to their entry points. See the [editor overview](overview.admin.md) and [Packages changelog](../../../CHANGELOG.md).
+Use the theme widgets in Layout Builder. Form Builder and Bookings own submissions and appointments, while the theme links visitors to their entry points. See the [editor overview](overview.admin.md).
