@@ -264,7 +264,7 @@ it('renders each bespoke widget view with real seeded copy and expected content 
 
     expect(view('capell-theme-business::widget.accreditation-insurance-strips', ['widget' => $accreditationWidget])->render())
         ->toContain('Example accreditations and insurance', 'Example Gas Safety Register', 'Example Electrical Work Register', 'Example Local Trader Scheme')
-        ->not->toContain('Gas Safe Registered', 'NICEIC', 'Which?', '£5m Public Liability')
+        ->not->toContain('Gas Safe Registered')->not->toContain('NICEIC')->not->toContain('Which?')->not->toContain('£5m Public Liability')
         ->toContain('class="rco-strip-caption"')
         ->not->toContain('capell-app/theme-business');
 
@@ -282,14 +282,14 @@ it('renders each bespoke widget view with real seeded copy and expected content 
 
     expect(view('capell-theme-business::widget.team-on-the-road-cards', ['widget' => $teamWidget])->render())
         ->toContain('Daniel Okafor', 'specialising in boiler repairs')
-        ->not->toContain('Gas Safe registered', 'NICEIC', 'capell-app/theme-business');
+        ->not->toContain('Gas Safe registered')->not->toContain('NICEIC')->not->toContain('capell-app/theme-business');
 
     $teamCredentials = callOutSectionOfType($demoContent->sectionCopy('detail'), 'team-on-the-road-cards');
     $teamCredentialsWidget = $creator->bespokeContentWidget('business-team-credentials-render-test-1', 'Team credentials render test', WidgetComponentEnum::TeamOnTheRoadCards->value, $teamCredentials);
 
     expect(view('capell-theme-business::widget.team-on-the-road-cards', ['widget' => $teamCredentialsWidget])->render())
         ->toContain('Example Gas Safety Register', 'Example Electrical Work Register')
-        ->not->toContain('Gas Safe Registered', 'NICEIC', 'City &amp; Guilds', '18th Edition Wiring Regulations');
+        ->not->toContain('Gas Safe Registered')->not->toContain('NICEIC')->not->toContain('City &amp; Guilds')->not->toContain('18th Edition Wiring Regulations');
 
     CapellCore::clearPackages();
 });
