@@ -9,7 +9,7 @@ Developer reference for `capell-app/theme-business`. Start with the [README](../
 Trades and Local Services is an **Available** Capell theme in the **Capell Themes** product group. It ships as `capell-app/theme-business` and extends these surfaces: frontend.
 
 - Status: Available
-- Tier: paid
+- Tier: free
 - Bundle: themes
 - Composer package: `capell-app/theme-business`
 - Namespace: `Capell\ThemeBusiness`

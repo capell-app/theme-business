@@ -40,8 +40,7 @@ use Override;
  * render entirely through Layout Builder widgets, so each signature widget declares
  * its >= 2 variants by branching on a payload `variant` key instead — see
  * each `resources/views/widget/*.blade.php` file's own docblock for its
- * specific variant pair, mirroring `LiquidGlassThemeServiceProvider`'s
- * documented approach for the same constraint.
+ * specific variant pair.
  */
 final class BusinessThemeServiceProvider extends AbstractThemeServiceProvider
 {

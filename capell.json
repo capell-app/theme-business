@@ -10,7 +10,7 @@
     "description": "A website look for trades and local services, with an open or closed banner, a Call now button, areas covered and before-and-after photos.",
     "product": {
         "group": "Capell Themes",
-        "tier": "premium",
+        "tier": "free",
         "bundle": "themes"
     },
     "namespace": "Capell\\ThemeBusiness",
@@ -134,10 +134,10 @@
         }
     ],
     "commercial": {
-        "proposedLicense": "paid",
+        "proposedLicense": "free",
         "requestedCertification": "first-party",
-        "supportPolicy": "priority",
-        "privateDocsRequested": true
+        "supportPolicy": "capell-first-party",
+        "privateDocsRequested": false
     },
     "marketplace": {
         "summary": "A site for plumbers, electricians and other trades, with your number near the top of the homepage and room for the areas you cover.",

@@ -12,8 +12,8 @@
      *
      * Two variants (theme-bar criterion 3), branched on a payload `variant`
      * key since layout-native themes have no `VariantViewSectionRenderer`
-     * sidecar-view seam (see `LiquidGlassThemeServiceProvider`'s and this
-     * theme's provider docblock for why): "default" (full banner with
+     * sidecar-view seam (see this theme's provider docblock for why):
+     * "default" (full banner with
      * response-time copy) and "compact" (single-line strip, no response-time
      * paragraph) — used when this widget repeats lower on a page (e.g. the
      * contact surface) and a full-height banner would be redundant with the

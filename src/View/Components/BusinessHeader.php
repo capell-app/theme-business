@@ -7,6 +7,7 @@ namespace Capell\ThemeBusiness\View\Components;
 use Capell\Core\Models\Layout;
 use Capell\Core\Support\Security\PublicUrlSanitizer;
 use Capell\Frontend\Facades\Frontend;
+use Capell\LayoutBuilder\Support\LayoutContainerVisibility;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
@@ -30,8 +31,10 @@ final class BusinessHeader extends Component
     public function __construct()
     {
         $this->layout = Frontend::layout();
-        $headerWidgets = data_get($this->layout?->containers, 'header.widgets', []);
-        $navigation = data_get($this->layout?->containers, 'header.meta.navigation', []);
+        // A container the editor hid renders nothing, its navigation or footer data included.
+        $containers = LayoutContainerVisibility::visible($this->layout?->containers);
+        $headerWidgets = data_get($containers, 'header.widgets', []);
+        $navigation = data_get($containers, 'header.meta.navigation', []);
         $navigation = is_array($navigation) ? $navigation : [];
         $currentPath = '/' . ltrim(request()->path(), '/');
 

@@ -6,6 +6,7 @@ namespace Capell\ThemeBusiness\View\Components;
 
 use Capell\Core\Models\Layout;
 use Capell\Frontend\Facades\Frontend;
+use Capell\LayoutBuilder\Support\LayoutContainerVisibility;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
@@ -25,8 +26,10 @@ final class BusinessFooter extends Component
     public function __construct()
     {
         $this->layout = Frontend::layout();
-        $footerWidgets = data_get($this->layout?->containers, 'footer.widgets', []);
-        $footer = data_get($this->layout?->containers, 'footer.meta.footer', []);
+        // A container the editor hid renders nothing, its navigation or footer data included.
+        $containers = LayoutContainerVisibility::visible($this->layout?->containers);
+        $footerWidgets = data_get($containers, 'footer.widgets', []);
+        $footer = data_get($containers, 'footer.meta.footer', []);
         $footer = is_array($footer) ? $footer : [];
         $columns = data_get($footer, 'columns', data_get($footer, 'items', []));
 
