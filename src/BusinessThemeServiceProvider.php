@@ -18,6 +18,7 @@ use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
 use Capell\FoundationTheme\Support\Editor\StandardThemeEditorSchema;
 use Capell\FoundationTheme\Support\Providers\AbstractThemeServiceProvider;
 use Capell\FoundationTheme\Support\Providers\RegistersLayoutNativeThemeDefaults;
+use Capell\FoundationTheme\Support\Providers\RegistersWidgetPickerCopy;
 use Capell\ThemeBusiness\Enums\WidgetComponentEnum;
 use Capell\ThemeBusiness\Providers\ConsoleServiceProvider;
 use Capell\ThemeBusiness\Support\Interceptors\Themes\BusinessThemeInterceptor;
@@ -45,6 +46,7 @@ use Override;
 final class BusinessThemeServiceProvider extends AbstractThemeServiceProvider
 {
     use RegistersLayoutNativeThemeDefaults;
+    use RegistersWidgetPickerCopy;
 
     public const string THEME_KEY = 'business';
 
@@ -95,7 +97,6 @@ final class BusinessThemeServiceProvider extends AbstractThemeServiceProvider
                 ),
                 new ThemePresetData(
                     key: 'after-hours',
-                    typePairing: 'archivo+ibm-plex-sans',
                     name: 'After Hours',
                     description: 'A dark "dispatch console" counterpart for emergency/after-hours business branding — near-black surface, the same amber accent turned into a glowing beacon, bordered cards.',
                     previewImage: '/vendor/capell/themes/business.webp',
@@ -117,6 +118,7 @@ final class BusinessThemeServiceProvider extends AbstractThemeServiceProvider
                         'cardDensity' => 'comfortable',
                         'availabilityEmphasis' => 'standard',
                     ],
+                    typePairing: 'archivo+ibm-plex-sans',
                 ),
             ],
             assets: [],
@@ -148,6 +150,8 @@ final class BusinessThemeServiceProvider extends AbstractThemeServiceProvider
     protected function bootTheme(ThemeRegistry $registry): void
     {
         $this->loadTranslationsFrom(__DIR__ . '/../resources/lang', 'capell-theme-business');
+
+        $this->registerWidgetPickerCopy('capell-theme-business', 'Business', array_column(WidgetComponentEnum::cases(), 'value', 'name'), static fn (string $key, string $field): mixed => trans('capell-theme-business::widget_picker.' . $key . '.' . $field));
 
         // See RegistersLayoutNativeThemeDefaults::registerThemeViewNamespace()'s
         // docblock for why this theme needs both a plain view namespace AND

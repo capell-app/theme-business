@@ -5,9 +5,9 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "f4496ed834caaa730118316f193a9933be650f64",
+                "commit": "d779a5d222fb34cbaed8ccb7133e0c8a9f6e1d5d",
                 "providers": {
-                    "BusinessThemeServiceProvider.php": "02127418d78d63210d8b178f5744744c87a09772dfb43dd8486730de02ddf0da",
+                    "BusinessThemeServiceProvider.php": "8eff533389c78e8af5f5d7ad1e296e6aae31eb854469713129e124e5f69f314d",
                     "Providers/ConsoleServiceProvider.php": "7419d139ffad70aea1b8e52d5a547dc618baf4c9d16250014e7f637c7f16839c"
                 },
                 "configure": null
@@ -514,6 +514,271 @@
                                     ]
                                 }
                             ]
+                        }
+                    },
+                    "Capell\\LayoutBuilder\\Support\\Widgets\\WidgetPickerCopyRegistry": {
+                        "copy": {
+                            "capell.widget.business.accreditation-insurance-strips": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "AccreditationInsuranceStrips",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Business [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "AccreditationInsuranceStrips",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.business.before-after-comparison": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "BeforeAfterComparison",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Business [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "BeforeAfterComparison",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.business.emergency-availability-banner": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "EmergencyAvailabilityBanner",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Business [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "EmergencyAvailabilityBanner",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.business.hero": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "Hero",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Business [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "Hero",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.business.pricing-guide-table": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "PricingGuideTable",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Business [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "PricingGuideTable",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.business.quote-path-stepper": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "QuotePathStepper",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Business [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "QuotePathStepper",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.business.review-proof-wall": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "ReviewProofWall",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Business [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "ReviewProofWall",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.business.service-area-map-grid": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "ServiceAreaMapGrid",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Business [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "ServiceAreaMapGrid",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.business.team-on-the-road-cards": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "TeamOnTheRoadCards",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Business [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "TeamOnTheRoadCards",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            }
                         }
                     }
                 },
