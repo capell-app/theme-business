@@ -141,17 +141,17 @@
     },
     "marketplace": {
         "summary": "A site for plumbers, electricians and other trades, with your number near the top of the homepage and room for the areas you cover.",
-        "description": "Customers on a phone see a banner near the top of your homepage saying you're open now, on call after hours or closed, with a Call now button once you've added your number. You choose which message shows. Further down you can list the areas you cover by name, show before-and-after photo pairs with a divider visitors drag across, and add reviews you type in yourself. The quote section links to the form or booking page you choose if you have Form Builder or Bookings, and otherwise shows your phone number and email. Choose a light look with amber touches or the near-black After Hours look.",
+        "description": "A strip under your homepage heading shows if you're open now, worked out from the hours you fill in, next to your promises on price and insurance. Further down you can list jobs with guide prices, name the areas you cover and show before-and-after photo pairs with a divider visitors drag across. Reviews are ones you type in yourself. The quote section links to the form or booking page you choose if you have Form Builder or Bookings, and otherwise shows your phone number and email. Choose a light look with amber touches or the near-black After Hours look.",
         "problem": "Customers on a phone can't see our number, our opening status or the areas we cover without hunting for them.",
-        "outcome": "Customers see if you're open, check the areas you cover and tap Call now.",
+        "outcome": "Customers see if you're open, what a job costs and how to call you.",
         "faq": [
             {
                 "question": "Can customers book or request a quote through the theme?",
-                "answer": "Not by itself, because the theme only styles the page. With Form Builder or Bookings installed, the quote section links to whichever form or booking page you pick. Without them it shows your phone number and email."
+                "answer": "Not by itself, because the theme only styles the page. With Form Builder installed, the quote section can show a form you made there, and with Bookings it links to your booking page. Without them it shows your phone number and email."
             },
             {
-                "question": "Does the open now banner follow my opening hours?",
-                "answer": "No. You choose one message, either open now, on call out of hours or closed, and it stays until you change it. The Call now button needs your phone number to be filled in."
+                "question": "Does \"open now\" follow my opening hours?",
+                "answer": "Yes. You fill in your days and times once, and the strip says open or closed by your site's time zone. You can add dates you are closed. Without hours or a time zone it does not say that you are open."
             },
             {
                 "question": "Can it pull in my reviews from Google or another review site?",
@@ -159,29 +159,29 @@
             },
             {
                 "question": "Does the service area list show a map?",
-                "answer": "No. It lists the areas you cover by name as small cards, up to 50 of them, and there is no map."
+                "answer": "No. It lists the areas you cover by name, up to 50 of them, and there is no map."
             }
         ],
         "screenshots": [
             {
                 "path": "docs/screenshots/business-homepage.webp",
-                "alt": "A tradesperson's home page with an open now banner, area cards, before-and-after photo sliders, quote steps and reviews",
-                "caption": "The phone number sits near the top, with proof of the work and customer reviews further down."
+                "alt": "A trades home page with the phone number in the header, a pipe being soldered and six jobs with prices from £65",
+                "caption": "The number, a quote button and the jobs with their prices come first."
             },
             {
                 "path": "docs/screenshots/business-directory.webp",
-                "alt": "A service areas page with area cards above a table of guide prices for common jobs and a row of accreditations",
-                "caption": "Customers can see where you work and roughly what common jobs cost."
+                "alt": "A services and prices page with six photographed jobs, the areas covered with postcodes and three customer reviews",
+                "caption": "Customers can see what common jobs cost and where you work."
             },
             {
                 "path": "docs/screenshots/business-detail.webp",
-                "alt": "A job write-up page with two before-and-after photo sliders, a technician team list and four customer comments",
+                "alt": "A write-up of one repair told by the hour, with photographs, what the customer said and who did the job",
                 "caption": "A single job can show the work done, who did it and what the customer said."
             },
             {
                 "path": "docs/screenshots/business-cta.webp",
-                "alt": "A quote page with three numbered steps, a Request a quote button and a row of customer reviews",
-                "caption": "A short page that takes a customer from the first call to a firm price."
+                "alt": "A quote page with a photograph, a call button, three numbered steps and customer reviews",
+                "caption": "A short page that takes a customer from the first call to a fixed price."
             }
         ],
         "categories": ["frontend", "themes"]
@@ -198,6 +198,11 @@
             {
                 "type": "content-widget",
                 "key": "renderable:layout-widget:capell.widget.business.before-after-comparison",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.business.common-questions",
                 "providerBucket": "runtime"
             },
             {

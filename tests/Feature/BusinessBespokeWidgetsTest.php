@@ -161,11 +161,11 @@ it('renders owned header, footer, and nav chrome on the seeded homepage through 
         ->toContain('<nav')
         ->toContain('<footer')
         ->toContain('Rapid Response Plumbing &amp; Electrical')
-        ->toContain('Service Areas')
+        ->toContain('Areas we cover')
         ->toContain('Get a quote')
         ->toContain('Services')
-        ->toContain('Trust')
-        ->toContain('Company')
+        ->toContain('About us')
+        ->toContain('Unit 4, Canal Yard')
         ->toContain('id="main-content"')
         ->not->toContain('capell-app/theme-business')
         ->not->toContain('authoring');
@@ -244,7 +244,11 @@ it('renders each bespoke widget view with real seeded copy and expected content 
     $teamWidget = $creator->bespokeContentWidget('business-team-render-test-1', 'Team render test', WidgetComponentEnum::TeamOnTheRoadCards->value, $teamSection);
 
     expect(view('capell-theme-business::widget.emergency-availability-banner', ['widget' => $availabilityWidget])->render())
-        ->toContain('We are open now')
+        ->toContain('Fixed price', '12-month guarantee', 'Insured and registered')
+        // This site has no time zone, so its hours are shown without open or closed.
+        ->toContain('Mon–Fri 7:30–18:00; Sat 8:00–13:00')
+        ->not->toContain('data-opening-hours')
+        ->not->toContain('tel:')
         ->not->toContain('capell-app/theme-business');
 
     expect(view('capell-theme-business::widget.service-area-map-grid', ['widget' => $serviceAreaWidget])->render())
@@ -253,17 +257,20 @@ it('renders each bespoke widget view with real seeded copy and expected content 
         ->not->toContain('capell-app/theme-business');
 
     expect(view('capell-theme-business::widget.before-after-comparison', ['widget' => $beforeAfterWidget])->render())
-        ->toContain('Under-sink pipe repair')
+        ->toContain('A seized basin tap')
         ->toContain('data-compare-slider')
-        ->toContain('aria-label="Under-sink pipe repair before and after"')
+        ->toContain('aria-label="A seized basin tap before and after"')
+        // The other pictures of the home page stand on the paper; these stand on the ink band.
+        ->toContain('rco-section--band')
         ->not->toContain('capell-app/theme-business');
 
     expect(view('capell-theme-business::widget.quote-path-stepper', ['widget' => $quotePathWidget])->render())
-        ->toContain('Call or send your details')
+        ->toContain('Tell us what has happened')
+        ->not->toContain('tel:')
         ->not->toContain('capell-app/theme-business');
 
     expect(view('capell-theme-business::widget.accreditation-insurance-strips', ['widget' => $accreditationWidget])->render())
-        ->toContain('Example accreditations and insurance', 'Example Gas Safety Register', 'Example Electrical Work Register', 'Example Local Trader Scheme')
+        ->toContain('Riverside Gas Engineers Register', 'Harbour Guild of Electricians', 'Fair Traders of Riverside', 'is a made up business')
         ->not->toContain('Gas Safe Registered')->not->toContain('NICEIC')->not->toContain('Which?')->not->toContain('£5m Public Liability')
         ->toContain('class="rco-strip-caption"')
         ->not->toContain('capell-app/theme-business');
@@ -281,14 +288,14 @@ it('renders each bespoke widget view with real seeded copy and expected content 
         ->not->toContain('capell-app/theme-business');
 
     expect(view('capell-theme-business::widget.team-on-the-road-cards', ['widget' => $teamWidget])->render())
-        ->toContain('Daniel Okafor', 'specialising in boiler repairs')
+        ->toContain('Daniel Okafor', 'most of them on boilers')
         ->not->toContain('Gas Safe registered')->not->toContain('NICEIC')->not->toContain('capell-app/theme-business');
 
     $teamCredentials = callOutSectionOfType($demoContent->sectionCopy('detail'), 'team-on-the-road-cards');
     $teamCredentialsWidget = $creator->bespokeContentWidget('business-team-credentials-render-test-1', 'Team credentials render test', WidgetComponentEnum::TeamOnTheRoadCards->value, $teamCredentials);
 
     expect(view('capell-theme-business::widget.team-on-the-road-cards', ['widget' => $teamCredentialsWidget])->render())
-        ->toContain('Example Gas Safety Register', 'Example Electrical Work Register')
+        ->toContain('Riverside Gas Engineers Register', 'First aid training')
         ->not->toContain('Gas Safe Registered')->not->toContain('NICEIC')->not->toContain('City &amp; Guilds')->not->toContain('18th Edition Wiring Regulations');
 
     CapellCore::clearPackages();
@@ -378,7 +385,7 @@ it('renders the pricing-guide-table widget through the shared responsive-table-t
     $html = view('capell-theme-business::widget.pricing-guide-table', ['widget' => $widget])->render();
 
     expect($html)
-        ->toContain('Burst pipe repair')
+        ->toContain('Burst or leaking pipe')
         ->toContain('Guide price')
         ->toContain('"@type":"Service"')
         ->not->toContain('capell-app/theme-business');
@@ -426,7 +433,7 @@ it('renders each emergency-availability-banner state with a distinct data-availa
     expect($html)->toContain('data-availability-state="' . $state . '"');
 
     CapellCore::clearPackages();
-})->with(['open', 'after-hours', 'closed']);
+})->with(['after-hours', 'closed']);
 
 it('seeds real Layout containers and a page-content Widget through ThemeDemoPageInstaller', function (): void {
     bootBusinessThemeForBespokeWidgetTests();
@@ -447,6 +454,7 @@ it('seeds real Layout containers and a page-content Widget through ThemeDemoPage
         ->where('meta->theme_demo->theme_key', BusinessThemeServiceProvider::THEME_KEY)
         ->where('meta->theme_demo->surface', 'homepage')
         ->firstOrFail();
+    $site = $homepage->site()->firstOrFail();
 
     $layout = $homepage->layout;
 
@@ -463,21 +471,25 @@ it('seeds real Layout containers and a page-content Widget through ThemeDemoPage
         ->and(data_get($layout->containers, 'header.meta.navigation.brand'))->toBe('Rapid Response Plumbing & Electrical')
         ->and(data_get($layout->containers, 'footer.meta.footer.brand'))->toBe('Rapid Response Plumbing & Electrical')
         ->and($widgetKeys)->toBe([
-            'business-hero-homepage-1',
+            WidgetCreator::keyForSite('business-hero-homepage-1', $site),
             'page-content',
-            'business-emergency-availability-banner-homepage-1',
-            'business-service-area-map-grid-homepage-1',
-            'business-before-after-comparison-homepage-1',
-            'business-quote-path-stepper-homepage-1',
-            'business-accreditation-insurance-strips-homepage-1',
-            'business-review-proof-wall-homepage-1',
-            'business-team-on-the-road-cards-homepage-1',
+            WidgetCreator::keyForSite('business-emergency-availability-banner-homepage-1', $site),
+            WidgetCreator::keyForSite('business-pricing-guide-table-homepage-1', $site),
+            WidgetCreator::keyForSite('business-review-proof-wall-homepage-1', $site),
+            WidgetCreator::keyForSite('business-before-after-comparison-homepage-1', $site),
+            WidgetCreator::keyForSite('business-quote-path-stepper-homepage-1', $site),
+            WidgetCreator::keyForSite('business-service-area-map-grid-homepage-1', $site),
+            WidgetCreator::keyForSite('business-team-on-the-road-cards-homepage-1', $site),
+            WidgetCreator::keyForSite('business-accreditation-insurance-strips-homepage-1', $site),
+            WidgetCreator::keyForSite('business-common-questions-homepage-1', $site),
+            WidgetCreator::keyForSite('business-quote-path-stepper-homepage-2', $site),
         ]);
 
-    $availabilityWidget = Widget::query()->where('key', 'business-emergency-availability-banner-homepage-1')->firstOrFail();
+    $availabilityWidget = Widget::query()->where('key', WidgetCreator::keyForSite('business-emergency-availability-banner-homepage-1', $site))->firstOrFail();
 
     expect($availabilityWidget->component)->toBe(WidgetComponentEnum::EmergencyAvailabilityBanner->value)
-        ->and($availabilityWidget->meta['state'] ?? null)->toBe('open');
+        ->and($availabilityWidget->meta['hours'] ?? null)->toBeArray()
+        ->and($availabilityWidget->name)->toBe('Opening hours and promises');
 
     CapellCore::clearPackages();
     resolve(ThemeRegistry::class)->reset();
@@ -540,10 +552,10 @@ it('opens the seeded homepage with one h1 in the hero, a photograph beside it an
         ->and(trim($image->getAttribute('alt')))->not->toBe('')
         ->and($image->getAttribute('loading'))->not->toBe('lazy');
 
-    // Both calls to action resolve to real destinations.
+    // Quote, call and the reviews each resolve to a real destination.
     $links = $page->count($hero . '//a[@href and @href!="#" and normalize-space(.)!=""]');
 
-    expect($links)->toBe(2)
+    expect($links)->toBe(3)
         ->and($page->count($hero . '//a[@href="#"]'))->toBe(0)
         ->and($html)->not->toContain('href="#"')
         ->not->toContain('capell-app/theme-business')
@@ -570,6 +582,7 @@ it('renders only safe hero links and media from the owner content', function ():
             'primaryUrl' => 'javascript:alert(1)',
             'mediaUrl' => 'data:text/html,<script>alert(1)</script>',
             'phoneNumber' => '',
+            'reviewsUrl' => 'javascript:alert(2)',
         ],
     );
 
@@ -584,6 +597,28 @@ it('renders only safe hero links and media from the owner content', function ():
 
     CapellCore::clearPackages();
 });
+
+it('draws the picture that the owner chose in place of the one from the sample, however it was added', function (array $source, string $address): void {
+    // Bug caught: after Replace with an uploaded file or a link, the hero kept the photograph of the sample.
+    bootBusinessThemeForBespokeWidgetTests();
+
+    $widget = resolve(WidgetCreator::class)->bespokeContentWidget(
+        'business-hero-replaced-picture-test-1',
+        'Hero with a picture of its own',
+        WidgetComponentEnum::Hero->value,
+        ['heading' => 'Plumbers', 'mediaUrl' => '/sample/pipe.webp', 'mediaAlt' => 'A pipe', 'image_source' => $source],
+    );
+    $image = new RenderedHtml(view('capell-theme-business::widget.hero-opening', ['widget' => $widget])->render())->element('//img');
+
+    expect(str_ends_with((string) $image->getAttribute('src'), $address))->toBeTrue()
+        ->and($image->getAttribute('alt'))->toBe($address === '/sample/pipe.webp' ? 'A pipe' : '');
+
+    CapellCore::clearPackages();
+})->with([
+    'an upload' => [['type' => 'upload', 'path' => 'capell/image-sources/van.jpg'], 'capell/image-sources/van.jpg'],
+    'a link' => [['type' => 'url', 'url' => '/images/van.jpg'], '/images/van.jpg'],
+    'nothing yet' => [['type' => 'media'], '/sample/pipe.webp'],
+]);
 
 it('does not render a hero without a heading, so the page title keeps the h1', function (): void {
     bootBusinessThemeForBespokeWidgetTests();

@@ -2,11 +2,13 @@
 
 declare(strict_types=1);
 
-use Capell\ThemeBusiness\View\Components\QuoteRequestPath;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\View;
 
 beforeEach(function (): void {
     View::addNamespace('capell-theme-business', dirname(__DIR__, 2) . '/resources/views');
+    Blade::componentNamespace('Capell\\ThemeBusiness\\View\\Components', 'capell-theme-business');
+    Blade::anonymousComponentPath(dirname(__DIR__, 2) . '/resources/views/components', 'capell-theme-business');
 });
 
 /*
@@ -25,18 +27,7 @@ const BUSINESS_LEGITIMATE_URL = 'https://capell.test/quote';
 
 function renderBusinessQuoteRequestPath(string $quoteUrl): string
 {
-    $component = new QuoteRequestPath(
-        phoneNumber: '+441234567890',
-        emailAddress: 'quotes@example.com',
-        quoteUrl: $quoteUrl,
-    );
-
-    return $component->render()->with([
-        'path' => $component->path,
-        'quoteUrl' => $component->quoteUrl,
-        'phoneNumber' => $component->phoneNumber,
-        'emailAddress' => $component->emailAddress,
-    ])->render();
+    return Blade::render('<x-capell-theme-business::quote-request-path phone-number="+441234567890" email-address="quotes@example.com" :quote-url="$quoteUrl" />', ['quoteUrl' => $quoteUrl]);
 }
 
 it('drops a javascript: scheme url from the rendered quote request path', function (): void {

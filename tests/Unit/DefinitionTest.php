@@ -6,7 +6,6 @@ use Capell\Core\Facades\CapellCore;
 use Capell\Core\ThemeStudio\Actions\ResolveBrandProfileAction;
 use Capell\Core\ThemeStudio\Assets\ThemeTokenRenderer;
 use Capell\Core\ThemeStudio\Data\BrandProfileData;
-use Capell\Core\ThemeStudio\Data\ThemeFrontendBuildAssetsData;
 use Capell\Core\ThemeStudio\Data\ThemeOverrideData;
 use Capell\Core\ThemeStudio\Data\ThemePresetData;
 use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
@@ -20,11 +19,7 @@ it('defines the business theme contract', function (): void {
         ->and($definition->name)->toBe('Trades and Local Services')
         ->and($definition->extends)->toBe('default')
         ->and($definition->runtime->value)->toBe('blade')
-        ->and($definition->assets)->toBe([])
-        ->and($definition->frontendBuildAssets())->toBeInstanceOf(ThemeFrontendBuildAssetsData::class)
-        ->and($definition->frontendBuildAssets()?->cssSource)->toBe('resources/css/theme-business.css')
-        ->and($definition->frontendBuildAssets()?->cssBuildInput)->toBe('resources/css/capell/themes/business.css')
-        ->and($definition->frontendBuildAssets()?->condition)->toBe('theme-css:business')
+        ->and($definition->assets)->toBe(['css' => 'vendor/capell/themes/business.css'])
         ->and($definition->presets)->toHaveCount(2);
 });
 

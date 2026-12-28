@@ -1,56 +1,63 @@
 @php
+    use Capell\ThemeBusiness\Support\WidgetContent;
+
     /**
-     * service-area-map-grid — locality coverage grid. Deliberately NO map or
-     * geo dependency (§0.8 modern-CSS guardrail spirit extended to "no heavy
-     * client library either"): a pure token-styled grid of service-area
-     * names/postcodes read straight from the payload.
+     * service-area-map-grid — the places the business works in, as a compact
+     * list beside its heading. Deliberately no map and no client library.
      *
-     * Two variants (theme-bar criterion 3), branched on payload `variant`:
-     * "default" (grid of named areas) and "postcode" (grid rows pairing an
-     * area name with its postcode/zip prefix, for trades that quote by
-     * postcode district rather than town name).
+     * Two variants, branched on the payload's `variant`: "default" (names)
+     * and "postcode" (names with their postcode district, for trades that
+     * quote by postcode).
      */
-    $heading = $widget->getMeta('heading', __('capell-theme-business::sections.service_areas.heading'));
-    $summary = $widget->getMeta('summary', __('capell-theme-business::sections.service_areas.summary'));
+    $heading = WidgetContent::text($widget->getMeta('heading')) ?: __('capell-theme-business::sections.service_areas.heading');
+    $summary = WidgetContent::text($widget->getMeta('summary'));
     $variant = $widget->getMeta('variant', 'default');
-    $areas = collect($widget->getMeta('areas', []))->take(50);
-    $businessName = (string) $widget->getMeta('businessName', '');
+    $areas = collect(WidgetContent::rows($widget->getMeta('areas'), 'name'))->take(50);
+    $businessName = WidgetContent::text($widget->getMeta('businessName'));
 @endphp
 
-<section
-    id="service-area-map-grid"
-    class="rco-shell rco-section"
-    data-widget="service-area-map-grid"
-    data-variant="{{ $variant }}"
->
-    @if ($businessName !== '' && $areas->isNotEmpty())
-        <x-capell-theme-foundation::structured-data
-            :schema="[
-            '@context' => 'https://schema.org',
-            '@type' => 'LocalBusiness',
-            'name' => $businessName,
-            'areaServed' => $areas->pluck('name')->filter()->values()->all(),
-        ]"
-        />
-    @endif
-    <div class="rco-section-inner">
-        <h2>{{ $heading }}</h2>
-        <p class="rco-section-summary">{{ $summary }}</p>
+@if ($areas->isNotEmpty())
+    <section
+        id="service-area-map-grid"
+        class="rco-shell rco-section"
+        data-widget="service-area-map-grid"
+        data-variant="{{ $variant }}"
+    >
+        @if ($businessName !== '')
+            <x-capell-theme-foundation::structured-data
+                :schema="[
+                '@context' => 'https://schema.org',
+                '@type' => 'LocalBusiness',
+                'name' => $businessName,
+                'areaServed' => $areas->pluck('name')->filter()->values()->all(),
+            ]"
+            />
+        @endif
+        <div class="rco-section-inner rco-section-inner--split">
+            <div class="rco-section-head">
+                <h2>{{ $heading }}</h2>
 
-        <ul class="rco-service-area-grid">
-            @foreach ($areas as $area)
-                <li class="rco-service-area-card">
-                    <span class="rco-service-area-name">
-                        {{ data_get($area, 'name', '') }}
-                    </span>
+                @if ($summary !== '')
+                    <p class="rco-section-summary">{{ $summary }}</p>
+                @endif
+            </div>
 
-                    @if ($variant === 'postcode' && filled(data_get($area, 'postcode')))
-                        <span class="rco-service-area-postcode">
-                            {{ data_get($area, 'postcode') }}
+            <ul class="rco-service-area-grid">
+                @foreach ($areas as $area)
+                    <li class="rco-service-area-card">
+                        <x-capell-theme-business::icon name="place" />
+                        <span class="rco-service-area-name">
+                            {{ data_get($area, 'name', '') }}
                         </span>
-                    @endif
-                </li>
-            @endforeach
-        </ul>
-    </div>
-</section>
+
+                        @if ($variant === 'postcode' && filled(data_get($area, 'postcode')))
+                            <span class="rco-service-area-postcode">
+                                {{ data_get($area, 'postcode') }}
+                            </span>
+                        @endif
+                    </li>
+                @endforeach
+            </ul>
+        </div>
+    </section>
+@endif

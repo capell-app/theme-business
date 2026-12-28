@@ -6,14 +6,16 @@
             "role": "first-screen",
             "width": 1600,
             "height": 900,
-            "sha256": "89ee3bfa258d3d3c34b230c6076956f0b6d26aa5aa31748317ca093ab0eaeae3",
-            "licence": "Capell-owned original artwork",
-            "rights": "Generated for Capell demo content. Capell holds all rights; no third-party licence applies.",
+            "sha256": "b9e4b502cf4176ec556c6a1d41a16438e1bd825a0c5667a2ea90d3dd731b83f1",
+            "licence": "Public domain",
+            "rights": "The maker released it to the public domain; no credit is asked for.",
             "provenance": {
-                "provider": "codex",
-                "model": "codex image_generation",
-                "prompt": "a tidy shopfront workshop interior ready for customers; wide hero image. Original editorial photograph-style image. Natural light, considered composition, a quiet area for overlaid copy. No text, lettering, logos, watermarks, signage, readable screens, brand marks or recognisable real people.",
-                "generatedAt": "2026-11-15"
+                "kind": "photograph",
+                "source": "https://commons.wikimedia.org/wiki/File:Swedish_bahco_wrench_20050612.jpg",
+                "maker": "Jonas Bergsten",
+                "subject": "A pipe wrench on weathered boards",
+                "retrievedAt": "2026-12-25",
+                "takenAt": "2005-06-12"
             }
         },
         {
@@ -22,14 +24,16 @@
             "role": "section",
             "width": 1600,
             "height": 900,
-            "sha256": "8320b89cf5a64e1bca613b280f2a9f04c48baac12621a30451c72ae521e9a68f",
-            "licence": "Capell-owned original artwork",
-            "rights": "Generated for Capell demo content. Capell holds all rights; no third-party licence applies.",
+            "sha256": "bdf93a98a8a69fe387b3d41a531b03b9900b06513cc14e9865214e0cdf29c14e",
+            "licence": "CC BY 2.0",
+            "rights": "Free to use and change with credit: \"Kevin L Neff, CC BY 2.0\". The demo pages print the credit in their footer. Cropped and made smaller.",
             "provenance": {
-                "provider": "codex",
-                "model": "codex image_generation",
-                "prompt": "tradespeople's tools, vans, workshops and finished home repairs; contact image 1 of 1. Original editorial photograph-style image. Natural light, considered composition, a quiet area for overlaid copy. No text, lettering, logos, watermarks, signage, readable screens, brand marks or recognisable real people.",
-                "generatedAt": "2026-11-15"
+                "kind": "photograph",
+                "source": "https://commons.wikimedia.org/wiki/File:Propane_torch_soldering_copper_pipe.jpg",
+                "maker": "Kevin L Neff",
+                "subject": "A torch flame soldering a joint on a copper water pipe",
+                "retrievedAt": "2026-12-25",
+                "takenAt": "2010-05-12"
             }
         },
         {
@@ -38,14 +42,16 @@
             "role": "section",
             "width": 1600,
             "height": 900,
-            "sha256": "5de0f930eaa0c0b1c213c0c522bfe442af279c7c6d6b90a41ebb3e2ec7249dd9",
-            "licence": "Capell-owned original artwork",
-            "rights": "Generated for Capell demo content. Capell holds all rights; no third-party licence applies.",
+            "sha256": "460405d13119b5178e75356bae281d97983ed36471d82abc1a40f83c429bc3ca",
+            "licence": "CC0 1.0",
+            "rights": "The maker gave up all rights; no credit is asked for.",
             "provenance": {
-                "provider": "codex",
-                "model": "codex image_generation",
-                "prompt": "tradespeople's tools, vans, workshops and finished home repairs; cta image 1 of 1. Original editorial photograph-style image. Natural light, considered composition, a quiet area for overlaid copy. No text, lettering, logos, watermarks, signage, readable screens, brand marks or recognisable real people.",
-                "generatedAt": "2026-11-15"
+                "kind": "photograph",
+                "source": "https://commons.wikimedia.org/wiki/File:247_Home_Rescue_back_of_sink_plumbing.jpg",
+                "maker": "247homerescue",
+                "subject": "The valves, copper pipes and waste under a sink",
+                "retrievedAt": "2026-12-25",
+                "takenAt": "2014-06-11"
             }
         },
         {
@@ -54,14 +60,16 @@
             "role": "section",
             "width": 1600,
             "height": 900,
-            "sha256": "f77ba54561ec4f399feb2e0cd069280f4e0a0e4c51a893edecf79b7bf7f7ff56",
-            "licence": "Capell-owned original artwork",
-            "rights": "Generated for Capell demo content. Capell holds all rights; no third-party licence applies.",
+            "sha256": "094ad2144c3f27366dd507678bebaef8ae99b31dd50a6d58c5a5d44892bbd48f",
+            "licence": "CC0 1.0",
+            "rights": "The maker gave up all rights; no credit is asked for.",
             "provenance": {
-                "provider": "codex",
-                "model": "codex image_generation",
-                "prompt": "a dripping, corroded pipe joint beneath a kitchen sink before repair. Original editorial photograph-style image. Natural light, considered composition, a quiet area for overlaid copy. No text, lettering, logos, watermarks, signage, readable screens, brand marks or recognisable real people.",
-                "generatedAt": "2026-11-15"
+                "kind": "photograph",
+                "source": "https://commons.wikimedia.org/wiki/File:247_Home_Rescue_tap_sink.jpg",
+                "maker": "247homerescue",
+                "subject": "A basin tap with no water running",
+                "retrievedAt": "2026-12-25",
+                "takenAt": "2014-06-11"
             }
         },
         {
@@ -70,14 +78,16 @@
             "role": "section",
             "width": 1600,
             "height": 900,
-            "sha256": "ea79da4331dee44ea459cc93120796777bd4e77a47c6ec84b50c5eb3b054ba6d",
-            "licence": "Capell-owned original artwork",
-            "rights": "Generated for Capell demo content. Capell holds all rights; no third-party licence applies.",
+            "sha256": "c77f21b462ed6ed1f6c2eee390fad58255fa4e03e99465ce4798c0de2f46c0c4",
+            "licence": "CC0 1.0",
+            "rights": "The maker gave up all rights; no credit is asked for.",
             "provenance": {
-                "provider": "codex",
-                "model": "codex image_generation",
-                "prompt": "an old, dated household fuse box with worn fittings before replacement, no labels. Original editorial photograph-style image. Natural light, considered composition, a quiet area for overlaid copy. No text, lettering, logos, watermarks, signage, readable screens, brand marks or recognisable real people.",
-                "generatedAt": "2026-11-15"
+                "kind": "photograph",
+                "source": "https://commons.wikimedia.org/wiki/File:Circuit_Breaker.jpg",
+                "maker": "Douglas Paul Perkins",
+                "subject": "A small consumer unit on a wall with its switches showing",
+                "retrievedAt": "2026-12-25",
+                "takenAt": "2014-03-08"
             }
         },
         {
@@ -86,14 +96,16 @@
             "role": "section",
             "width": 1600,
             "height": 900,
-            "sha256": "464873e51a0aa52d9ef34a9f4b6c806a012ae3fc41a81a5276d9a96379851a72",
-            "licence": "Capell-owned original artwork",
-            "rights": "Generated for Capell demo content. Capell holds all rights; no third-party licence applies.",
+            "sha256": "c459a88b794eb424e9cf37e73e7d1353bdff22601daf05f7f8009fa1177c0bac",
+            "licence": "CC BY 2.0",
+            "rights": "Free to use and change with credit: \"Tony Webster, CC BY 2.0\". The demo pages print the credit in their footer. Cropped and made smaller.",
             "provenance": {
-                "provider": "codex",
-                "model": "codex image_generation",
-                "prompt": "tradespeople's tools, vans, workshops and finished home repairs; listing image 1 of 3. Original editorial photograph-style image. Natural light, considered composition, a quiet area for overlaid copy. No text, lettering, logos, watermarks, signage, readable screens, brand marks or recognisable real people.",
-                "generatedAt": "2026-11-15"
+                "kind": "photograph",
+                "source": "https://commons.wikimedia.org/wiki/File:Copper_Water_Pipes_and_Water_Line_Shutoff.jpg",
+                "maker": "Tony Webster",
+                "subject": "A shut-off valve on copper water pipes",
+                "retrievedAt": "2026-12-25",
+                "takenAt": "2024-12-24"
             }
         },
         {
@@ -102,14 +114,16 @@
             "role": "section",
             "width": 1600,
             "height": 900,
-            "sha256": "4fd4592586ce51bf30dcb5e7c36adb3c0520644ebf07806f56caff4651a63eec",
-            "licence": "Capell-owned original artwork",
-            "rights": "Generated for Capell demo content. Capell holds all rights; no third-party licence applies.",
+            "sha256": "49e5b4498800b41077e6699defab0bcea8fe6d334c793450a5968e62e09eec69",
+            "licence": "CC0 1.0",
+            "rights": "The maker gave up all rights; no credit is asked for.",
             "provenance": {
-                "provider": "codex",
-                "model": "codex image_generation",
-                "prompt": "tradespeople's tools, vans, workshops and finished home repairs; listing image 2 of 3. Original editorial photograph-style image. Natural light, considered composition, a quiet area for overlaid copy. No text, lettering, logos, watermarks, signage, readable screens, brand marks or recognisable real people.",
-                "generatedAt": "2026-11-15"
+                "kind": "photograph",
+                "source": "https://commons.wikimedia.org/wiki/File:247_Home_Rescue_radiator_thermostat.jpg",
+                "maker": "247homerescue",
+                "subject": "A thermostatic valve on a white radiator",
+                "retrievedAt": "2026-12-25",
+                "takenAt": "2014-06-11"
             }
         },
         {
@@ -118,14 +132,16 @@
             "role": "section",
             "width": 1600,
             "height": 900,
-            "sha256": "b64f836496cdfa23923ca88ff844ba43c967bcf7757dfe0b7a5b0b2cebcce52d",
-            "licence": "Capell-owned original artwork",
-            "rights": "Generated for Capell demo content. Capell holds all rights; no third-party licence applies.",
+            "sha256": "e075c418c069ee08399830c57ef2043a402347de5d53da5f602922ccdb87a6c2",
+            "licence": "CC0 1.0",
+            "rights": "The maker gave up all rights; no credit is asked for.",
             "provenance": {
-                "provider": "codex",
-                "model": "codex image_generation",
-                "prompt": "tradespeople's tools, vans, workshops and finished home repairs; listing image 3 of 3. Original editorial photograph-style image. Natural light, considered composition, a quiet area for overlaid copy. No text, lettering, logos, watermarks, signage, readable screens, brand marks or recognisable real people.",
-                "generatedAt": "2026-11-15"
+                "kind": "photograph",
+                "source": "https://commons.wikimedia.org/wiki/File:247_Home_Rescue_electric_plugs.jpg",
+                "maker": "247homerescue",
+                "subject": "A white double socket with switches on a trunking strip",
+                "retrievedAt": "2026-12-25",
+                "takenAt": "2014-06-11"
             }
         },
         {
@@ -134,14 +150,16 @@
             "role": "section",
             "width": 1600,
             "height": 900,
-            "sha256": "bb863dcd03bebcb74aa2befb88bfc37fc25d5c36b314f354b0e48247a5ebb0cc",
-            "licence": "Capell-owned original artwork",
-            "rights": "Generated for Capell demo content. Capell holds all rights; no third-party licence applies.",
+            "sha256": "851009cc246ebfb7882d59550682fe1e90065110dd4dfe3eae1c14e50707dd69",
+            "licence": "CC0 1.0",
+            "rights": "The maker gave up all rights; no credit is asked for.",
             "provenance": {
-                "provider": "codex",
-                "model": "codex image_generation",
-                "prompt": "the same under-sink pipework after a neat repair with new copper fittings. Original editorial photograph-style image. Natural light, considered composition, a quiet area for overlaid copy. No text, lettering, logos, watermarks, signage, readable screens, brand marks or recognisable real people.",
-                "generatedAt": "2026-11-15"
+                "kind": "photograph",
+                "source": "https://commons.wikimedia.org/wiki/File:247_Home_Rescue_sink_tap_plumbing_water_running.jpg",
+                "maker": "247homerescue",
+                "subject": "The same basin tap with the water running",
+                "retrievedAt": "2026-12-25",
+                "takenAt": "2014-06-11"
             }
         },
         {
@@ -150,14 +168,16 @@
             "role": "section",
             "width": 1600,
             "height": 900,
-            "sha256": "c531e14706d4d89fb29f80a98074383a2c18d330db156e33a9641e8a51c4322f",
-            "licence": "Capell-owned original artwork",
-            "rights": "Generated for Capell demo content. Capell holds all rights; no third-party licence applies.",
+            "sha256": "b54197939a07cf6d3f25b0fde3aa8312b0c543ac4fdc7bdd2252dfe1021968f1",
+            "licence": "Public domain",
+            "rights": "The maker released it to the public domain; no credit is asked for.",
             "provenance": {
-                "provider": "codex",
-                "model": "codex image_generation",
-                "prompt": "a new, tidy household consumer unit freshly installed, blank labels. Original editorial photograph-style image. Natural light, considered composition, a quiet area for overlaid copy. No text, lettering, logos, watermarks, signage, readable screens, brand marks or recognisable real people.",
-                "generatedAt": "2026-11-15"
+                "kind": "photograph",
+                "source": "https://commons.wikimedia.org/wiki/File:Pipe_Wrench.jpg",
+                "maker": "Jayess",
+                "subject": "Three pipe wrenches on a workshop floor",
+                "retrievedAt": "2026-12-25",
+                "takenAt": "2006-01-01"
             }
         }
     ]

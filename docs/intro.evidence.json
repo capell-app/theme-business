@@ -1,23 +1,35 @@
 [
     {
-        "claim": "A banner says open now, on call after hours or closed, with a Call now button once a number is set",
+        "claim": "The header shows a phone number, the hero a Call button, and a strip whether the business is open now with today's hours and its promises",
         "evidence": [
-            "resources/views/widget/emergency-availability-banner.blade.php",
-            "resources/lang/en/sections.php",
-            "tests/Feature/BusinessBespokeWidgetsTest.php"
+            "resources/views/components/business-header.blade.php",
+            "resources/views/components/hero-opening.blade.php",
+            "resources/views/components/availability-strip.blade.php",
+            "tests/Feature/BusinessHomePageTest.php"
         ]
     },
     {
-        "claim": "The banner is a widget the sample homepage places just below the page heading, near the top of the first phone screen",
+        "claim": "The sample homepage places the strip just below the hero",
         "evidence": [
             "src/Support/Demo/BusinessDemoContent.php",
-            "docs/screenshots/business-homepage-mobile.webp"
+            "tests/Unit/BusinessDemoContentTest.php"
         ]
     },
     {
-        "claim": "The banner shows the message you pick and does not follow the clock",
+        "claim": "Open or closed follows the hours the owner fills in and the site's time zone, and an empty promise is not shown",
         "evidence": [
-            "resources/views/widget/emergency-availability-banner.blade.php"
+            "src/Support/OpeningHours.php",
+            "src/View/Components/AvailabilityStrip.php",
+            "tests/Unit/OpeningHoursTest.php",
+            "tests/Feature/BusinessHomePageTest.php"
+        ]
+    },
+    {
+        "claim": "Jobs are listed with guide prices, and common questions with answers",
+        "evidence": [
+            "resources/views/widget/pricing-guide-table.blade.php",
+            "resources/views/widget/common-questions.blade.php",
+            "tests/Feature/BusinessHomePageTest.php"
         ]
     },
     {

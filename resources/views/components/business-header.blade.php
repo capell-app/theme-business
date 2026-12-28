@@ -1,23 +1,23 @@
-<header class="rco-shell rco-header">
-    <div class="rco-header-inner">
-        <a
-            class="rco-header-brand"
-            href="{{ $homeUrl }}"
-        >
-            <span
-                class="rco-header-mark"
-                aria-hidden="true"
-                >RR</span
+@if ($showsSiteDetails)
+    <x-capell::header.index shell-class="rco-shell rco-site-header" />
+@else
+    <header class="rco-shell rco-header">
+        <div class="rco-header-inner">
+            <a
+                class="rco-header-brand"
+                href="{{ $homeUrl }}"
             >
-            <span>{{ $brand }}</span>
-        </a>
+                @if ($mark !== '')
+                    <span
+                        class="rco-header-mark"
+                        aria-hidden="true"
+                        >{{ $mark }}</span
+                    >
+                @endif
 
-        @if ($hasHeaderWidgets)
-            <x-capell::layout.area
-                area="header"
-                :layout="$layout"
-            />
-        @else
+                <span>{{ $brand }}</span>
+            </a>
+
             <nav
                 class="rco-header-navigation"
                 aria-label="{{ __('capell-theme-business::sections.navigation.aria_label') }}"
@@ -25,24 +25,44 @@
                 <ul class="rco-header-links capell-desktop-nav">
                     @foreach ($items as $item)
                         <li>
-                            <a
-                                href="{{ $item['url'] }}"
-                                @if ($item['active'])
-                                    aria-current="page"
-                                @endif
-                            >
-                                {{ $item['label'] }}
-                            </a>
+                            @if ($item['children'] !== [])
+                                {!! view('capell-theme-foundation::theme.partials.desktop-submenu', ['item' => $item])->render() !!}
+                            @else
+                                <a
+                                    href="{{ $item['url'] }}"
+                                    @if ($item['active'])
+                                        aria-current="page"
+                                    @endif
+                                >
+                                    {{ $item['label'] }}
+                                </a>
+                            @endif
                         </li>
                     @endforeach
                 </ul>
 
-                <a
-                    class="rco-btn rco-btn-primary rco-header-cta capell-desktop-nav-action"
-                    href="{{ $ctaUrl }}"
-                >
-                    {{ $ctaLabel }}
-                </a>
+                @if ($phoneNumber !== '')
+                    <a
+                        class="rco-header-phone"
+                        href="tel:{{ $phoneNumber }}"
+                        aria-label="{{ __('capell-theme-business::sections.quote_path.call_cta') }} {{ $phoneNumber }}"
+                    >
+                        <x-capell-theme-business::icon name="phone" />
+                        <span
+                            class="rco-header-phone-number"
+                            >{{ $phoneNumber }}</span
+                        >
+                    </a>
+                @endif
+
+                @if ($ctaLabel !== '')
+                    <a
+                        class="rco-btn rco-btn-primary rco-header-cta capell-desktop-nav-action"
+                        href="{{ $ctaUrl }}"
+                    >
+                        {{ $ctaLabel }}
+                    </a>
+                @endif
 
                 {!!
                     view('capell-theme-foundation::theme.partials.mobile-navigation', [
@@ -52,9 +72,9 @@
                     ])->render()
                 !!}
             </nav>
-        @endif
-    </div>
-</header>
+        </div>
+    </header>
+@endif
 
 <span
     id="main-content"

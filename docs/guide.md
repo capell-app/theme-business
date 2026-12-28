@@ -15,11 +15,11 @@ Open **Trades and Local Services** in theme management and preview the target si
 
 ## Presets and page sections
 
-Choose Daytime for the light preset or After Hours for a dark palette. In Layout Builder, put the availability banner near the opening heading and follow it with service areas, a before-and-after comparison and a quote section.
+Choose Daytime for the light preset or After Hours for a dark palette. In Layout Builder, put **Opening hours and promises** under the hero. Follow it with your prices, as a list or as **Tiles with a picture** that lead to a page for each job. Then add reviews, a before-and-after comparison and how a quote works, and close with the contact band.
 
 ## Settings
 
-Use Theme Studio for shared appearance controls. Set the availability label in its block and update it when your hours change. Link the quote section to the supported form or booking page when the corresponding package is installed. Check the contact fallback too.
+Use Theme Studio for shared appearance controls. Fill in your opening hours in **Opening hours and promises**. Whether you are open now follows from them and from the site's time zone. A site without a time zone shows the hours without saying open or closed. Without hours, the strip shows your promises only. Add the dates you are closed, and the page says “Closed today” on them. For a form on the page, choose **Form beside the steps** in **How to get a quote** and pick a form you made in Form Builder. Without Form Builder the section shows the steps, your phone number and your email address. On phones, **Call** and your quote button stay at the bottom of the screen. They use the phone number and quote link that your site or the page already has.
 
 ## For your editor
 
@@ -27,4 +27,4 @@ Test the phone link on a mobile device. Replace the demo names, reviews, photos 
 
 ## Extension points
 
-Use the theme widgets in Layout Builder. Form Builder and Bookings own submissions and appointments, while the theme links visitors to their entry points. See the [editor overview](overview.admin.md).
+Use the theme widgets in Layout Builder. Form Builder and Bookings own submissions and appointments, while the theme shows the form you pick or links to its page. See the [editor overview](overview.admin.md).

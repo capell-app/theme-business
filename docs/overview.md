@@ -2,13 +2,13 @@
 
 <!-- prettier-ignore-start -->
 
-Customers who find you on a phone see your number near the top of the homepage. A banner there says you're open now, on call after hours or closed, with a Call now button once you've added your number. It's a ready-made website look for a plumber, electrician or any trade that lives by the phone.
+Customers who find you on a phone see your number in the header and a Call button under your heading. A strip below shows if you're open now, with today's hours, next to your promises on price and insurance. It's a ready-made website look for a plumber, electrician or any trade that lives by the phone.
 
-The banner is a block of its own, and the sample homepage puts it just below your heading. You pick which message it shows, and it stays until you change it. Further down there's room to list the areas you cover by name, up to 50 of them, with no map. Before-and-after photo pairs have a divider visitors can drag across to compare the job. Reviews are ones you copy in yourself, as it can't pull them from a review site.
+Fill in your days and times once, and the strip says open or closed by your site's time zone. A promise you leave empty is not shown. Further down there's room for jobs with guide prices, for common questions, and for the areas you cover, up to 50 of them by name, with no map. Before-and-after photo pairs have a divider visitors can drag across. Reviews are ones you copy in yourself, as it can't pull them from a review site.
 
-If you have Form Builder or Bookings, the quote section shows a button to the form or booking page you choose, where customers ask for a quote or book. Otherwise it shows your phone number and email.
+If you have Form Builder or Bookings, the quote section shows the form you pick, or a button to your booking page. Otherwise it shows your phone number and email.
 
-Both looks use the same style of lettering. One is light with amber touches, and the other is the near-black After Hours look for emergency and out-of-hours work. In either, a customer with a burst pipe sees your number and taps Call now.
+Both looks use the same style of lettering. One is light with amber touches, and the other is the near-black After Hours look for emergency and out-of-hours work. In either, a customer with a burst pipe sees your number and taps Call.
 
 ## What this theme gives you
 
@@ -27,7 +27,7 @@ To recover the previous design, reopen the previous theme's management entry, se
 
 ## What it adds
 
-- Sections for emergency availability, before-and-after comparisons, pricing guides, reviews, accreditations, service areas, field teams, and quote steps.
+- Sections for opening hours and promises, jobs with guide prices, reviews, before-and-after comparisons, quote steps, service areas, the team, accreditations, common questions, and a closing band with your contact details. Each opens with its own fields in the visual editor.
 - Trades and Local Services-owned navigation and footer presentation, with Foundation Theme providing the shared runtime.
 - Optional paths into Form Builder, Bookings, and Blog when those packages are installed.
 
@@ -37,13 +37,13 @@ To recover the previous design, reopen the previous theme's management entry, se
 - The quote path prefers Form Builder when it is available, otherwise uses Bookings when available, and falls back to the configured email contact when neither integration is installed. Those packages own form processing and appointment data; this theme only presents the route into them.
 - Blog content is optional. When Blog is unavailable, its tips rail is omitted rather than showing a broken control.
 - The theme adds no package-specific settings, permissions, public routes, or database tables. Site access and publishing still follow the normal Capell workflow.
-- `capell:theme-business-demo` can install sample pages for selected sites and languages. Scoped setup rewrites demo page content and layouts; `--force` also replaces site configuration; review demo copy and contact details before publishing it.
+- `capell:theme-business-demo` can install sample pages for selected sites and languages. A repeat keeps what somebody has changed; `--force` also sets the theme, the on-switch and the address of the site; review demo copy and contact details before publishing it.
 
 ## Try fictional demo content safely
 
 Use private theme Preview for existing content. Ask a developer to follow [safe demo setup](../../theme-foundation/docs/demo-setup.md) in a disposable local site when you want fictional sample pages instead.
 
-A scoped demo run writes sample pages, widgets and demo layouts, including on repeats, and can adopt the site recovery page. An unscoped run refuses existing sites; a scoped run preserves site configuration unless the developer deliberately chooses the documented overwrite option. Review the target, languages and domains together before setup.
+A scoped demo run writes sample pages, sections and demo layouts for that site, and can fill the site recovery page while it still has its first text. A repeat refreshes what nobody has changed and leaves everything else alone. An unscoped run refuses existing sites; a scoped run preserves site configuration unless the developer deliberately chooses the documented overwrite option. Review the target, languages and domains together before setup.
 
 ---
 

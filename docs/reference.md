@@ -22,6 +22,11 @@ Trades and Local Services is an **Available** Capell theme in the **Capell Theme
 - `Capell\ThemeBusiness\BusinessThemeServiceProvider`
 - `Capell\ThemeBusiness\Providers\ConsoleServiceProvider`
 
+### Filament classes
+
+- `BusinessWidgetContentExtender`
+- `StoredContent`
+
 ### Actions
 
 - `InstallBusinessThemeDemoAction`
@@ -44,13 +49,20 @@ Trades and Local Services is an **Available** Capell theme in the **Capell Theme
 
 ### Blade views
 
+- `packages/theme-business/resources/views/components/availability-strip.blade.php`
 - `packages/theme-business/resources/views/components/blog-tips-rail.blade.php`
 - `packages/theme-business/resources/views/components/business-footer.blade.php`
 - `packages/theme-business/resources/views/components/business-header.blade.php`
+- `packages/theme-business/resources/views/components/contact-bar.blade.php`
 - `packages/theme-business/resources/views/components/hero-opening.blade.php`
+- `packages/theme-business/resources/views/components/icon.blade.php`
 - `packages/theme-business/resources/views/components/quote-request-path.blade.php`
+- `packages/theme-business/resources/views/components/review-stars.blade.php`
+- `packages/theme-business/resources/views/components/review.blade.php`
+- `packages/theme-business/resources/views/components/week-hours.blade.php`
 - `packages/theme-business/resources/views/widget/accreditation-insurance-strips.blade.php`
 - `packages/theme-business/resources/views/widget/before-after-comparison.blade.php`
+- `packages/theme-business/resources/views/widget/common-questions.blade.php`
 - `packages/theme-business/resources/views/widget/emergency-availability-banner.blade.php`
 - `packages/theme-business/resources/views/widget/hero-opening.blade.php`
 - `packages/theme-business/resources/views/widget/pricing-guide-table.blade.php`

@@ -1,8 +1,11 @@
+@import '../../../theme-foundation/resources/css/theme/chrome.css';
 @import '../../../theme-foundation/resources/css/theme/error-recovery.css';
+@import '../../../theme-foundation/resources/css/theme/site-chrome.css';
 
-/* Business — bold, high-visibility conversion register for quote-led trades
-   and local-service businesses: amber accent, bordered cards, state-driven
-   urgency banner (green/amber/red), bold numbers. */
+/* Business — for quote-led trades and local services. One bold element: an
+   ink band, like the livery on a van, that carries the opening hours and the
+   owner's promises under the hero and returns as the closing band. Everything
+   between stays quiet: a rate card, quotations, pictures and plain lists. */
 
 /*
  * Layout-native theme (mirrors Platform's conversion note): Business
@@ -21,7 +24,7 @@
     --rco-ink: var(--theme-foreground, #1c2530);
     --rco-muted: color-mix(in srgb, var(--rco-ink) 70%, transparent);
     --rco-line: color-mix(in srgb, var(--rco-ink) 14%, transparent);
-    --rco-accent: var(--theme-accent, #d97706);
+    --rco-accent: var(--theme-accent, #b45309);
     --rco-accent-soft: color-mix(in srgb, var(--rco-accent) 16%, transparent);
     --rco-accent-line: color-mix(in srgb, var(--rco-accent) 45%, transparent);
     --rco-surface: var(--theme-surface, #ffffff);
@@ -29,25 +32,17 @@
     --rco-state-open: oklch(64.8% 0.15 149);
     --rco-state-after-hours: oklch(76.9% 0.165 70);
     --rco-state-closed: oklch(58.5% 0.22 25);
-    /* The state colours fill the dot. The label mixes each towards the ink
-       so the words stay readable on light and dark surfaces alike. */
-    --rco-state-open-text: color-mix(
-        in oklch,
-        var(--rco-state-open) 45%,
-        var(--rco-ink)
+    /* The state colours fill the dot; the state itself is written in words. */
+    --rco-on-accent: var(--theme-accent-contrast, #ffffff);
+    --rco-band: var(--rco-ink);
+    --rco-on-band: var(--rco-surface);
+    --rco-on-band-muted: color-mix(
+        in srgb,
+        var(--rco-on-band) 80%,
+        var(--rco-band)
     );
-    --rco-state-after-hours-text: color-mix(
-        in oklch,
-        var(--rco-state-after-hours) 45%,
-        var(--rco-ink)
-    );
-    --rco-state-closed-text: color-mix(
-        in oklch,
-        var(--rco-state-closed) 45%,
-        var(--rco-ink)
-    );
-    --rco-on-accent: var(--theme-accent-contrast, oklch(18% 0.025 65));
     --rco-radius: 0.65rem;
+    --rco-section-space: clamp(2.75rem, 5.5vw, 4.5rem);
     --rco-ease: cubic-bezier(0.2, 0.9, 0.25, 1);
     background: var(--rco-surface);
     color: var(--rco-ink);
@@ -58,15 +53,46 @@
     container: rco-tokens / normal;
 }
 
+/* Foundation's page widgets on this theme's paper take this theme's colours. */
+.rco-shell :is(.widget, .capell-asset-banners) {
+    --foundation-page-bg: var(--rco-surface);
+    --foundation-surface-bg: var(--rco-surface);
+    --foundation-card-bg: var(--rco-surface);
+    --foundation-muted-bg: var(--rco-panel);
+    --foundation-heading-fg: var(--rco-ink);
+    --foundation-body-fg: var(--rco-ink);
+    --foundation-muted-fg: var(--rco-muted);
+    --foundation-border: var(--rco-line);
+    --foundation-accent: var(--rco-accent);
+    --foundation-primary-action: var(--rco-accent);
+    --foundation-primary-action-fg: var(--rco-surface);
+}
+
+/* The colours of the site's own header and footer; see Foundation's site-chrome.css. */
+.rco-shell.theme-site-chrome {
+    --site-chrome-paper: var(--rco-surface);
+    --site-chrome-ink: var(--rco-ink);
+    --site-chrome-accent: var(--rco-accent);
+}
+
+/* --theme-spacing: `balanced` is the space set above. A section is its own
+   outermost element, so the rule asks whatever holds it. */
+@container style(--theme-spacing: compact) {
+    .rco-shell {
+        --rco-section-space: clamp(2rem, 4vw, 3.25rem);
+    }
+}
+
+@container style(--theme-spacing: airy) {
+    .rco-shell {
+        --rco-section-space: clamp(3.75rem, 7.5vw, 6.5rem);
+    }
+}
+
 /* --theme-card-style: `bordered` is Business's own preset default; `flat`
    drops the border for operators who prefer a quieter card treatment. */
 @container rco-tokens style(--theme-card-style: flat) {
-    :is(
-        .rco-service-area-card,
-        .rco-before-after-card,
-        .rco-review-card,
-        .rco-team-card
-    ) {
+    :is(.rco-service-area-card, .rco-rate, .rco-review-card, .rco-question) {
         border-color: transparent;
     }
 }
@@ -90,19 +116,7 @@
    that want a bolder, more poster-like conversion register. */
 @container rco-tokens style(--theme-heading-scale: expressive) {
     .rco-shell h2 {
-        font-size: 2.5rem;
-    }
-}
-
-/* --theme-overlay-treatment: `strong` deepens the availability banner's
-   inverse overlay for higher-contrast emergency messaging. */
-@container rco-tokens style(--theme-overlay-treatment: strong) {
-    .rco-availability-banner {
-        --rco-accent-soft: color-mix(
-            in srgb,
-            var(--rco-accent) 32%,
-            transparent
-        );
+        font-size: clamp(1.85rem, 3.6vw, 2.5rem);
     }
 }
 
@@ -131,6 +145,9 @@
 .rco-shell a:focus-visible,
 .rco-shell button:focus-visible,
 .rco-shell input:focus-visible,
+.rco-shell select:focus-visible,
+.rco-shell textarea:focus-visible,
+.rco-shell summary:focus-visible,
 .rco-shell [tabindex]:focus-visible {
     box-shadow:
         0 0 0 2px var(--rco-surface),
@@ -165,8 +182,13 @@
     font-weight: 750;
     gap: 0.75rem;
     line-height: 1.15;
-    max-width: 21rem;
+    max-width: 15rem;
+    min-block-size: 2.75rem;
     text-decoration: none;
+}
+
+.rco-shell .capell-mobile-nav__toggle {
+    font-size: 0.9375rem;
 }
 
 .rco-header-mark {
@@ -176,7 +198,7 @@
     color: var(--rco-on-accent);
     display: inline-flex;
     flex: 0 0 2.75rem;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     font-weight: 800;
     justify-content: center;
     min-block-size: 2.75rem;
@@ -200,22 +222,30 @@
     padding: 0;
 }
 
-.rco-header-links a {
+.rco-header-links > li > a,
+.rco-header .capell-submenu__toggle {
+    align-items: center;
     color: var(--rco-muted);
     display: inline-flex;
     font-weight: 700;
     min-block-size: 2.75rem;
-    padding: 0.65rem 0.75rem;
+    padding: 0.65rem 0.7rem;
     text-decoration: none;
+    white-space: nowrap;
 }
 
-.rco-header-links a:hover,
-.rco-header-links a:focus-visible,
-.rco-header-links a[aria-current='page'] {
+.rco-header .capell-submenu__toggle:hover,
+.rco-header .capell-submenu[open] > .capell-submenu__toggle {
     color: var(--rco-ink);
 }
 
-.rco-header-links a[aria-current='page'] {
+.rco-header-links > li > a:hover,
+.rco-header-links > li > a:focus-visible,
+.rco-header-links > li > a[aria-current='page'] {
+    color: var(--rco-ink);
+}
+
+.rco-header-links > li > a[aria-current='page'] {
     text-decoration: underline;
     text-decoration-color: var(--rco-accent);
     text-decoration-thickness: 0.18rem;
@@ -223,7 +253,52 @@
 }
 
 .rco-header-cta {
+    white-space: nowrap;
+}
+
+.rco-header {
+    --capell-menu-radius: var(--rco-radius);
+}
+
+/* The telephone number: an icon button where there is no room for the digits. */
+.rco-header-phone {
+    align-items: center;
+    border: 1px solid var(--rco-line);
+    border-radius: var(--rco-radius);
+    color: var(--rco-ink);
+    display: inline-flex;
+    font-weight: 750;
+    gap: 0.5rem;
+    justify-content: center;
     min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.rco-header-phone:hover {
+    border-color: var(--rco-accent);
+}
+
+.rco-header-phone-number {
+    display: none;
+}
+
+@media (min-width: 76rem) {
+    .rco-header-phone {
+        border-color: transparent;
+        padding-inline: 0.5rem;
+    }
+
+    .rco-header-phone-number {
+        display: inline;
+    }
+}
+
+.rco-icon {
+    block-size: 1.35em;
+    flex: none;
+    inline-size: 1.35em;
 }
 
 .rco-footer {
@@ -232,8 +307,8 @@
 
 .rco-footer-inner {
     display: grid;
-    gap: clamp(2rem, 5vw, 4rem);
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 2fr);
+    gap: clamp(2rem, 5vw, 3rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     margin-inline: auto;
     max-width: 72rem;
     padding: clamp(3rem, 6vw, 5rem) 1.5rem;
@@ -254,26 +329,263 @@
 
 .rco-footer-columns {
     display: grid;
-    gap: 2rem;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
 }
 
-.rco-footer-columns h3 {
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+.rco-shell .rco-footer-contact .rco-link {
+    align-items: center;
+    display: inline-flex;
+    min-block-size: 2.75rem;
 }
 
-.rco-footer-columns ul {
+.rco-footer-contact {
     display: grid;
-    gap: 0.6rem;
+    font-style: normal;
+    justify-items: start;
+    margin-block-start: 1rem;
+}
+
+.rco-address > span {
+    display: block;
+}
+
+.rco-shell .rco-phone-line {
+    align-items: center;
+    color: var(--rco-ink);
+    display: inline-flex;
+    font-size: 1.35rem;
+    font-weight: 750;
+    min-block-size: 2.75rem;
+}
+
+.rco-week {
+    margin: 0.35rem 0 0;
+}
+
+.rco-week > div {
+    border-block-end: 1px solid var(--rco-line);
+    display: flex;
+    /* In a narrow column the hours go under the days, which stay whole. */
+    flex-wrap: wrap;
+    gap: 0 0.4rem;
+    justify-content: space-between;
+    padding-block: 0.6rem;
+}
+
+.rco-week dt {
+    color: var(--rco-muted);
+}
+
+.rco-week dd {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    margin: 0;
+    text-align: end;
+}
+
+.rco-footer-base {
+    border-block-start: 1px solid var(--rco-line);
+    color: var(--rco-muted);
+    display: grid;
+    font-size: 0.95rem;
+    gap: 0.75rem;
+    grid-column: 1 / -1;
+    padding-block-start: 1.5rem;
+}
+
+.rco-footer-base p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.rco-footer-base strong {
+    color: var(--rco-ink);
+    margin-inline-end: 0.35rem;
+}
+
+/* The site's own header and footer keep to the column of the sections, with links that are easy to tap and to read. */
+:is(
+    .rco-site-header .capell-product-header__inner,
+    .rco-site-footer .capell-product-footer__inner
+) {
+    max-width: 72rem;
+    padding-inline: 1.5rem;
+}
+
+:is(.rco-site-header, .rco-site-footer) :is(a, button) {
+    align-items: center;
+    min-block-size: 2.75rem;
+}
+
+:is(
+    .rco-site-header .capell-product-header__brand-link,
+    .rco-site-footer .footer-site-info a
+) {
+    display: inline-flex;
+}
+
+.rco-site-footer .sub-footer :is(p, a) {
+    font-size: 0.875rem;
+}
+
+.rco-site-footer .sub-footer > div {
+    max-width: 72rem;
+    padding-inline: 1.5rem;
+}
+
+/* The labels of a price on a phone. The shared shade is just under the contrast that small text needs. */
+.rco-shell .responsive-data-table__card dt {
+    color: var(--rco-muted);
+}
+
+/* Foundation's opening hours section in this theme's letters and colours. */
+:is(.rco-shell, .rco-shell ~ .capell-layout-main) .fs-hours {
+    background: transparent;
+    color: var(--rco-ink);
+    font-family: inherit;
+    font-size: 1rem;
+    padding-block: var(--rco-section-space);
+}
+
+:is(.rco-shell, .rco-shell ~ .capell-layout-main) .fs-hours .fs-wrap {
+    display: grid;
+    gap: 2.5rem 4rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    margin-inline: auto;
+    max-width: 72rem;
+    padding: 0 1.5rem;
+}
+
+:is(.rco-shell, .rco-shell ~ .capell-layout-main) .fs-hours .fs-wrap > div {
+    margin: 0;
+}
+
+:is(.rco-shell, .rco-shell ~ .capell-layout-main) .fs-hours table {
+    border-collapse: collapse;
+    margin-block-start: 1rem;
+    width: 100%;
+}
+
+:is(.rco-shell, .rco-shell ~ .capell-layout-main) .fs-hours tbody :is(th, td) {
+    border-block-end: 1px solid var(--rco-line);
+    color: inherit;
+    font-variant-numeric: tabular-nums;
+    padding-block: 0.7rem;
+    padding-inline: 0 1rem;
+    text-align: start;
+}
+
+:is(.rco-shell, .rco-shell ~ .capell-layout-main) .fs-hours .fs-bars {
+    display: grid;
+    gap: 1.25rem;
     list-style: none;
     margin: 1rem 0 0;
     padding: 0;
 }
 
-.rco-footer-columns a {
+:is(.rco-shell, .rco-shell ~ .capell-layout-main) .fs-hours .fs-bars > li {
+    border: 0;
+    padding: 0;
+}
+
+:is(.rco-shell, .rco-shell ~ .capell-layout-main)
+    .fs-hours
+    :is(h2, h3, .fs-text) {
+    color: inherit;
+    font-family: inherit;
+    margin: 0;
+}
+
+:is(.rco-shell, .rco-shell ~ .capell-layout-main) .fs-hours h3 {
+    font-size: 1.1rem;
+}
+
+:is(.rco-shell, .rco-shell ~ .capell-layout-main) .fs-hours .fs-text {
     color: var(--rco-muted);
+    margin-block-start: 0.35rem;
+}
+
+.rco-site-footer .fs-hours {
+    padding-block: 1.5rem 0;
+}
+
+.rco-site-footer .fs-hours .fs-wrap {
+    max-width: none;
+    padding: 0;
+}
+
+/* Sections an owner puts in the site's own footer take its paper and its width. */
+.rco-site-footer :is(.rco-section, .rco-availability-banner) {
+    background: none;
+    color: inherit;
+    padding-block: 1.5rem 0;
+}
+
+.rco-site-footer .rco-section-inner {
+    max-width: none;
+    padding-inline: 0;
+}
+
+/* On a phone the two ways to get in touch stay at the bottom of the screen. The bar comes after the footer and sticks
+   there, so at the end of the page it stands under the last line instead of on it. */
+.rco-contact-bar {
+    border-block-start: 1px solid var(--rco-line);
+    display: flex;
+    gap: 0.75rem;
+    inset-block-end: 0;
+    padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom, 0px));
+    position: sticky;
+    z-index: 30;
+}
+
+.rco-contact-bar .rco-btn {
+    flex: 1 1 0;
+    padding-inline: 0.75rem;
+}
+
+@media (min-width: 48rem) {
+    .rco-contact-bar {
+        display: none;
+    }
+}
+
+@media (max-width: 47.999rem) {
+    /* A field or link that takes the focus comes to rest above the bar. */
+    html:has(.rco-contact-bar) {
+        scroll-padding-block-end: 5rem;
+    }
+
+    body:has(.rco-contact-bar) .site-scroll-top {
+        inset-block-end: 4.25rem;
+    }
+}
+
+@media print {
+    .rco-contact-bar {
+        display: none;
+    }
+}
+
+.rco-footer-columns h3 {
+    font-size: 1rem;
+}
+
+.rco-footer-columns ul {
+    display: grid;
+    list-style: none;
+    margin: 0.35rem 0 0;
+    padding: 0;
+}
+
+.rco-footer-columns a {
+    align-items: center;
+    color: var(--rco-muted);
+    display: inline-flex;
+    min-block-size: 2.75rem;
+    /* A link of two lines keeps the same space above and below as a link of one. */
+    padding-block: max(0px, (2.75rem - 1lh) / 2);
     text-decoration-color: transparent;
     text-underline-offset: 0.25rem;
 }
@@ -284,40 +596,211 @@
     text-decoration-color: var(--rco-accent);
 }
 
+/* A page's own title and text start where the sections start, and the title has the whole column: the shared page is
+   narrower and leaves a title beside a picture two words to a line. */
+.layout-container.rco-shell {
+    display: flow-root;
+}
+
+/* The page for an address that is gone is set in; its sections already keep to their own column. */
+.rco-shell ~ .capell-layout-main .capell-error-page {
+    max-width: none;
+    padding-inline: 0;
+}
+
+:is(.rco-shell, .rco-shell ~ .capell-layout-main) .capell-standard-page {
+    max-width: 72rem;
+    padding-inline: 1.5rem;
+    width: 100%;
+}
+
+/* A widget of Foundation, such as the first picture with its heading, keeps to that column too. The class is the side
+   space that a widget has unless it takes the whole width. */
+:is(.rco-shell, .rco-shell ~ .capell-layout-main) .widget > .px-\[6\%\] {
+    margin-inline: auto;
+    max-width: 72rem;
+    padding-inline: 1.5rem;
+    width: 100%;
+}
+
+:is(.rco-shell, .rco-shell ~ .capell-layout-main)
+    .capell-standard-page-content {
+    display: flow-root;
+    max-width: none;
+}
+
+:is(.rco-shell, .rco-shell ~ .capell-layout-main)
+    .capell-standard-page-content
+    > :where(p, ul, ol, blockquote) {
+    max-inline-size: 65ch;
+}
+
+:is(.rco-shell, .rco-shell ~ .capell-layout-main)
+    .capell-standard-page-content
+    > img {
+    border-radius: var(--rco-radius);
+    margin-block-start: 0;
+}
+
+:is(.rco-shell, .rco-shell ~ .capell-layout-main)
+    .capell-standard-page-content
+    li::marker {
+    color: var(--rco-accent);
+}
+
+/* On a phone the title comes before the picture. Text without a title of its own has the picture after it. */
+@media (max-width: 47.999rem) {
+    :is(.rco-shell, .rco-shell ~ .capell-layout-main)
+        .capell-standard-page-content:has(> img) {
+        display: flex;
+        flex-direction: column;
+    }
+
+    :is(.rco-shell, .rco-shell ~ .capell-layout-main)
+        .capell-standard-page-content:has(> img)
+        > :where(p, ul, ol) {
+        margin-block-start: 0;
+    }
+
+    :is(.rco-shell, .rco-shell ~ .capell-layout-main)
+        .capell-standard-page-content
+        > img {
+        margin-block-end: 1.25rem;
+        order: 1;
+    }
+
+    :is(.rco-shell, .rco-shell ~ .capell-layout-main)
+        .capell-standard-page-content:has(> h1)
+        > img {
+        margin-block-start: 1rem;
+        order: -1;
+    }
+
+    :is(.rco-shell, .rco-shell ~ .capell-layout-main)
+        .capell-standard-page-content:has(> img)
+        > h1 {
+        order: -2;
+    }
+}
+
+.rco-shell .capell-page-content {
+    margin-block: var(--rco-section-space);
+}
+
+/* Shorter steps than the shared page, so the title leads and its text belongs to it. */
+.rco-shell .capell-standard-page-content :where(h2, h3) {
+    margin-block: 1.6em 0.5em;
+}
+
+.rco-shell .capell-standard-page-content > h2:first-child {
+    margin-block-start: 0;
+}
+
+/* A link in a page's text is underlined in the ink of the text, light or dark. */
+.rco-shell .capell-standard-page-content a:not([class]) {
+    color: inherit;
+}
+
+/* One rhythm: every section has the same space above and below. A `--panel`
+   section has a quiet tint, so neighbours never look like one long page. */
 .rco-section {
-    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+    padding-block: var(--rco-section-space);
 }
 
 .rco-section--compact {
-    padding-block: clamp(1.5rem, 3vw, 2.5rem);
+    padding-block: calc(var(--rco-section-space) * 0.55);
 }
 
-/* --theme-spacing: shared fleet scale, mirrors theme-platform's usage. */
+.rco-section--panel {
+    background: var(--rco-panel);
+}
+
+/* Pictures of finished work stand out on the ink band. */
+.rco-section--band {
+    background: var(--rco-band);
+    color: var(--rco-on-band);
+}
+
+.rco-section--band :is(h2, h3) {
+    color: inherit;
+}
+
+.rco-section--band :is(.rco-section-summary, figcaption p) {
+    color: var(--rco-on-band-muted);
+}
+
+/* Two dark sections beside each other have a line between them, so they do not read as one. */
+[data-capell-widget-runtime]:has(
+        > .layout-widget
+            > :is(.rco-section--band, .rco-quote-band, .rco-availability-banner)
+    )
+    + [data-capell-widget-runtime]
+    > .layout-widget
+    > :is(.rco-section--band, .rco-quote-band, .rco-availability-banner) {
+    border-block-start: 1px solid
+        color-mix(in srgb, var(--rco-on-band) 45%, var(--rco-band));
+}
+
 .rco-section-inner {
     display: grid;
-    gap: var(--theme-spacing, 1.25rem);
+    gap: 1.75rem;
     margin-inline: auto;
     max-width: 72rem;
     padding-inline: 1.5rem;
 }
 
-.rco-section-summary {
-    color: var(--rco-muted);
-    margin-block-end: 1.5rem;
-    max-width: 48ch;
+@media (min-width: 64rem) {
+    .rco-section-inner--split {
+        align-items: start;
+        gap: 3.5rem;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+    }
 }
 
-.rco-strip-caption {
+.rco-section-head {
+    display: grid;
+    gap: 0.6rem;
+}
+
+.rco-section-head h2 {
+    margin: 0;
+}
+
+.rco-section-summary {
     color: var(--rco-muted);
-    font-size: 0.95rem;
-    font-weight: 600;
+    font-size: 1.05rem;
+    margin: 0;
+    max-width: 52ch;
+}
+
+.rco-section-more {
+    margin: 0;
+}
+
+.rco-link {
+    color: var(--rco-ink);
+    display: inline-block;
+    font-weight: 700;
+    padding-block: 0.4rem;
+    text-decoration-color: var(--rco-accent);
+    text-decoration-line: underline;
+    text-decoration-thickness: 0.14rem;
+    text-underline-offset: 0.3rem;
+}
+
+.rco-link:hover {
+    text-decoration-thickness: 0.22rem;
+}
+
+.rco-shell .rco-strip-caption {
+    font-size: 1.15rem;
 }
 
 /* hero — the homepage opening: the page's one h1, the intro, a quote button
-   and a call button on the left, a photograph on the right. It stacks on
-   narrow screens with the photograph below the buttons. */
+   and a call button, and the review score; a photograph on the right. It
+   stacks on narrow screens with the photograph below the words. */
 .rco-hero {
-    padding-block: clamp(2rem, 5vw, 4.5rem);
+    padding-block: clamp(1.75rem, 3.4vw, 2.75rem);
 }
 
 .rco-hero-grid {
@@ -327,26 +810,46 @@
 
 @media (min-width: 64rem) {
     .rco-hero-grid {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr) 50%;
+    }
+
+    .rco-hero-grid--words-only {
+        grid-template-columns: minmax(0, 48rem);
     }
 }
 
 .rco-hero-copy {
     display: grid;
-    gap: 1.25rem;
+    gap: 1.15rem;
+    /* The column keeps its width, so a long word breaks and does not run into the picture. */
+    grid-template-columns: minmax(0, 1fr);
     justify-items: start;
 }
 
 .rco-hero-heading {
-    font-size: clamp(2.25rem, 5vw, 3.5rem);
-    line-height: 1.05;
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    line-height: 1.08;
     margin: 0;
+    max-inline-size: 100%;
+    overflow-wrap: break-word;
     text-wrap: balance;
+}
+
+.rco-hero-copy .rco-back {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.4rem;
+    min-block-size: 2.75rem;
+}
+
+/* The arrow points back the way the language reads. */
+.rco-hero-copy .rco-back > span:dir(rtl) {
+    transform: scaleX(-1);
 }
 
 .rco-hero-summary {
     color: var(--rco-muted);
-    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    font-size: clamp(1.05rem, 1.5vw, 1.2rem);
     margin: 0;
     max-inline-size: 38rem;
 }
@@ -355,10 +858,45 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
+    margin-block-start: 0.25rem;
 }
 
-.rco-hero-actions .rco-btn {
-    min-block-size: 2.75rem;
+.rco-hero-score,
+.rco-review-score {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    font-weight: 600;
+    gap: 0.25rem 0.6rem;
+    margin: 0;
+}
+
+.rco-hero-score a {
+    color: var(--rco-ink);
+    padding-block: 0.6rem;
+    text-decoration-color: var(--rco-accent);
+    text-underline-offset: 0.3rem;
+}
+
+.rco-stars {
+    background: linear-gradient(
+        to right,
+        var(--rco-accent) var(--rco-stars-filled, 100%),
+        var(--rco-line) var(--rco-stars-filled, 100%)
+    );
+    background-clip: text;
+    color: transparent;
+    font-size: 1.25rem;
+    letter-spacing: 0.06em;
+    line-height: 1;
+}
+
+.rco-stars:dir(rtl) {
+    background-image: linear-gradient(
+        to left,
+        var(--rco-accent) var(--rco-stars-filled, 100%),
+        var(--rco-line) var(--rco-stars-filled, 100%)
+    );
 }
 
 .rco-hero-media {
@@ -366,21 +904,30 @@
 }
 
 .rco-hero-image {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 2;
     block-size: auto;
-    border: 1px solid var(--rco-line);
     border-radius: var(--rco-radius);
     display: block;
     inline-size: 100%;
     object-fit: cover;
 }
 
+@media (max-width: 63.999rem) {
+    .rco-hero-image {
+        aspect-ratio: 16 / 9;
+    }
+}
+
 /* Buttons */
 .rco-btn {
+    align-items: center;
     border-radius: var(--rco-radius);
     display: inline-flex;
     font-weight: 700;
-    padding-block: 0.75rem;
+    gap: 0.5rem;
+    justify-content: center;
+    min-block-size: 2.75rem;
+    padding-block: 0.7rem;
     padding-inline: 1.25rem;
     text-decoration: none;
     transition: transform 150ms var(--rco-ease);
@@ -393,12 +940,7 @@
 
 .rco-btn-secondary {
     background: transparent;
-    border: 1px solid var(--rco-accent-line);
-    color: var(--rco-ink);
-}
-
-.rco-btn-inverse {
-    background: var(--rco-surface);
+    border: 1px solid color-mix(in srgb, var(--rco-ink) 55%, transparent);
     color: var(--rco-ink);
 }
 
@@ -408,144 +950,462 @@
     }
 }
 
-/* emergency-availability-banner — state-driven urgency (§0 guardrail 2:
-   `state` is an editorial payload field, never detected/polled). Each state
-   resolves through a CSS custom property, never a hardcoded hex, so the
-   after-hours dark preset can recolour the same three states legibly. */
-.rco-availability-banner {
-    border-block-end: 1px solid var(--rco-line);
-    padding-block: 1rem;
+/* emergency-availability-banner — the ink band under the hero: open now with
+   today's hours, and what the business promises. */
+.rco-availability-banner,
+.rco-quote-band {
+    background: var(--rco-band);
+    color: var(--rco-on-band);
 }
 
-.rco-availability-banner-inner {
+.rco-availability-banner {
+    padding-block: 1.15rem;
+}
+
+.rco-availability-list {
+    gap: 0.9rem 1.5rem;
+    list-style: none;
+    margin-block: 0;
+}
+
+.rco-availability-item {
     align-items: center;
     display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    justify-content: space-between;
+    gap: 0.85rem;
 }
 
-.rco-availability-banner--open {
-    --rco-availability-state-color: var(--rco-state-open);
-    --rco-availability-state-text: var(--rco-state-open-text);
-}
+@media (min-width: 40rem) {
+    .rco-availability-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 
-.rco-availability-banner--after-hours {
-    --rco-availability-state-color: var(--rco-state-after-hours);
-    --rco-availability-state-text: var(--rco-state-after-hours-text);
-}
-
-.rco-availability-banner--closed {
-    --rco-availability-state-color: var(--rco-state-closed);
-    --rco-availability-state-text: var(--rco-state-closed-text);
-}
-
-.rco-availability-banner--compact .rco-availability-response {
-    display: none;
-}
-
-.rco-availability-dot {
-    background: var(--rco-availability-state-color, var(--rco-state-open));
-    border-radius: 50%;
-    block-size: 0.85rem;
-    flex-shrink: 0;
-    inline-size: 0.85rem;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    .rco-availability-banner--open .rco-availability-dot,
-    .rco-availability-banner--after-hours .rco-availability-dot {
-        animation: rco-availability-pulse 2.4s var(--rco-ease) infinite;
+    .rco-availability-item:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
     }
 }
 
-@keyframes rco-availability-pulse {
-    0%,
-    100% {
-        box-shadow: 0 0 0 0
-            color-mix(
-                in srgb,
-                var(--rco-availability-state-color) 45%,
-                transparent
-            );
+@media (min-width: 64rem) and (max-width: 74.999rem) {
+    .rco-availability-item {
+        gap: 0.65rem;
     }
 
-    50% {
-        box-shadow: 0 0 0 0.4rem
-            color-mix(
-                in srgb,
-                var(--rco-availability-state-color) 0%,
-                transparent
-            );
+    .rco-availability-label {
+        font-size: 1rem;
     }
+
+    .rco-availability-response {
+        font-size: 0.875rem;
+    }
+}
+
+@media (min-width: 64rem) {
+    .rco-availability-list {
+        grid-auto-columns: minmax(0, auto);
+        grid-auto-flow: column;
+        gap: 1rem;
+        grid-template-columns: none;
+        justify-content: space-between;
+    }
+
+    .rco-availability-item:last-child:nth-child(odd) {
+        grid-column: auto;
+    }
+}
+
+.rco-availability-icon {
+    align-items: center;
+    background: var(--rco-accent);
+    block-size: 2.75rem;
+    border-radius: 0.5rem;
+    color: var(--rco-on-accent);
+    display: inline-flex;
+    flex: none;
+    font-size: 1.1rem;
+    inline-size: 2.75rem;
+    justify-content: center;
 }
 
 .rco-availability-copy {
-    flex: 1 1 16rem;
+    display: grid;
 }
 
 .rco-availability-label {
-    color: var(--rco-availability-state-text, var(--rco-ink));
-    font-size: 1.1rem;
-    font-weight: 800;
-    margin: 0;
+    align-items: center;
+    display: flex;
+    font-size: 1.05rem;
+    font-weight: 750;
+    gap: 0.5rem;
+    line-height: 1.3;
 }
 
 .rco-availability-response {
-    color: var(--rco-muted);
-    margin: 0;
+    color: var(--rco-on-band-muted);
+    font-size: 0.95rem;
+    line-height: 1.4;
 }
 
-.rco-availability-cta {
-    flex-shrink: 0;
+.rco-availability-dot {
+    background: var(--rco-state-closed);
+    block-size: 0.65rem;
+    border-radius: 50%;
+    flex: none;
+    inline-size: 0.65rem;
 }
 
-/* service-area-map-grid */
-.rco-service-area-grid {
+[data-availability-state='open'] .rco-availability-dot {
+    background: var(--rco-state-open);
+}
+
+[data-availability-state='after-hours'] .rco-availability-dot {
+    background: var(--rco-state-after-hours);
+}
+
+.rco-availability-banner--compact {
+    padding-block: 0.75rem;
+}
+
+.rco-shell .rco-availability-phone {
+    color: inherit;
+    padding-block: 0.5rem;
+    text-decoration-color: var(--rco-accent);
+    text-underline-offset: 0.3rem;
+}
+
+/* A stored page could say "open now" hours too late, so nobody sees it until
+   Foundation's script has worked it out. Its place is kept, so nothing moves. */
+.rco-availability-item[data-opening-hours]:not([data-opening-ready]) {
+    visibility: hidden;
+}
+
+/* Without scripts that never happens: leave the hours out, keep the promises. */
+@media (scripting: none) {
+    .rco-availability-item[data-opening-hours] {
+        display: none;
+    }
+}
+
+/* pricing-guide-table, `services`: a rate card. The whole row is the link. */
+.rco-rate-card {
+    column-gap: 3.5rem;
     display: grid;
-    gap: 0.75rem;
-    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
-.rco-service-area-card {
-    background: var(--rco-panel);
+.rco-rate {
+    /* A row whose neighbour wraps is taller than its words: keep them together at the top. */
+    align-content: start;
+    align-items: baseline;
+    border-block-end: 1px solid var(--rco-line);
+    column-gap: 1rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-block: 1rem;
+    position: relative;
+}
+
+.rco-rate:first-child {
+    border-block-start: 2px solid var(--rco-ink);
+}
+
+@media (min-width: 48rem) {
+    .rco-rate-card {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rco-rate:nth-child(2) {
+        border-block-start: 2px solid var(--rco-ink);
+    }
+}
+
+.rco-shell .rco-rate-job {
+    font-size: 1.15rem;
+    margin: 0;
+}
+
+.rco-rate-job a {
+    color: inherit;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 0.14rem;
+    text-underline-offset: 0.3rem;
+}
+
+.rco-rate-job a::after {
+    content: '';
+    inset: 0;
+    position: absolute;
+}
+
+.rco-rate:hover .rco-rate-job a {
+    text-decoration-color: var(--rco-accent);
+}
+
+.rco-rate-price {
+    font-size: 1.15rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 750;
+    margin: 0;
+    white-space: nowrap;
+}
+
+/* Without a job name the price still stands where the prices stand. */
+.rco-rate-price:first-child {
+    grid-column: 2;
+}
+
+.rco-rate-notes {
+    color: var(--rco-muted);
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.rco-pricing-table {
+    margin-block-start: 0;
+}
+
+/* pricing-guide-table, `tiles`: each job with its picture, leading to its own page. On a phone the picture stands
+   beside the words, so six jobs fit two screens. */
+.rco-tiles {
+    display: grid;
+    gap: 0.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.rco-tile {
+    background: var(--rco-surface);
     border: 1px solid var(--rco-line);
     border-radius: var(--rco-radius);
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-    padding: 0.9rem 1rem;
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    overflow: hidden;
+    position: relative;
 }
 
-.rco-service-area-name {
-    font-weight: 700;
+.rco-tile--words {
+    grid-template-columns: minmax(0, 1fr);
 }
 
-.rco-service-area-postcode {
+.rco-tile:hover {
+    border-color: var(--rco-accent);
+}
+
+.rco-tile-picture {
+    block-size: 100%;
+    inline-size: 100%;
+    object-fit: cover;
+}
+
+.rco-tile-copy {
+    align-content: start;
+    display: grid;
+    gap: 0.2rem;
+    /* A long word without a break, as German has, wraps instead of being cut off by the tile's edge. */
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
+    padding: 0.85rem 1rem;
+}
+
+.rco-tile-copy :is(h3, p) {
+    margin: 0;
+}
+
+.rco-tile h3 a {
+    color: inherit;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.3rem;
+}
+
+.rco-tile h3 a::after {
+    content: '';
+    inset: 0;
+    position: absolute;
+}
+
+.rco-tile:hover h3 a {
+    text-decoration-color: var(--rco-accent);
+}
+
+.rco-tile-price {
+    font-size: 1.1rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 750;
+}
+
+.rco-tile-notes {
     color: var(--rco-muted);
-    font-size: 0.85rem;
 }
 
-/* before-after-comparison */
+@media (min-width: 40rem) {
+    /* Six narrow columns: a tile takes two, and the last row shares them out, so no tile stands alone. */
+    .rco-tiles {
+        gap: 1.25rem;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .rco-tile {
+        grid-column: span 3;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+    }
+
+    .rco-tile-picture {
+        aspect-ratio: 16 / 10;
+        block-size: auto;
+    }
+
+    .rco-tile-copy {
+        padding: 1.1rem 1.25rem 1.25rem;
+    }
+
+    .rco-tile:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 64rem) {
+    .rco-tile,
+    .rco-tile:last-child:nth-child(odd) {
+        grid-column: span 2;
+    }
+
+    .rco-tiles:has(> :nth-child(3n + 1):last-child) > :nth-last-child(-n + 4),
+    .rco-tile:nth-child(3n + 1):nth-last-child(2),
+    .rco-tile:nth-child(3n + 2):last-child {
+        grid-column: span 3;
+    }
+
+    .rco-tiles > .rco-tile:only-child {
+        grid-column: span 4;
+    }
+}
+
+/* review-proof-wall */
+.rco-reviews {
+    display: grid;
+    gap: 1.75rem;
+}
+
+.rco-review {
+    align-content: start;
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+}
+
+.rco-review-rating {
+    color: var(--rco-accent);
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+}
+
+.rco-review-quote {
+    margin: 0;
+}
+
+.rco-review-author {
+    color: var(--rco-muted);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+/* The average stands above it, so the large quotation speaks first. */
+.rco-review-featured .rco-review-rating {
+    margin-block-start: 0.5rem;
+    order: 1;
+}
+
+.rco-review-featured .rco-review-author {
+    order: 2;
+}
+
+.rco-review-featured .rco-review-quote {
+    font-family: var(--theme-heading-font, 'Sora'), system-ui, sans-serif;
+    font-size: clamp(1.4rem, 2.5vw, 1.95rem);
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    line-height: 1.28;
+    text-wrap: pretty;
+}
+
+.rco-review-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Four reviews stand two by two: three to a row would leave the fourth alone. */
+.rco-review-grid:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(max(17rem, 40%), 100%), 1fr)
+    );
+}
+
+.rco-review-card {
+    background: var(--rco-surface);
+    border: 1px solid var(--rco-line);
+    border-radius: var(--rco-radius);
+    padding: 1.25rem;
+}
+
+.rco-reviews--featured .rco-review-grid {
+    gap: 0;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.rco-reviews--featured .rco-review-card {
+    background: none;
+    border-block-end: 0;
+    border-inline: 0;
+    border-radius: 0;
+    padding: 1.1rem 0;
+}
+
+@media (min-width: 64rem) {
+    .rco-reviews--featured {
+        gap: 4.5rem;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    }
+
+    .rco-reviews--featured .rco-review-card:first-child {
+        border-block-start: 0;
+        padding-block-start: 0;
+    }
+}
+
+/* before-after-comparison — two jobs beside each other, so heading, pictures
+   and captions fit one screen. */
 .rco-before-after-grid {
     display: grid;
-    gap: 1.5rem;
+    gap: 1.75rem;
 }
 
 .rco-before-after-grid--gallery {
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+}
+
+@media (min-width: 48rem) {
+    .rco-before-after-grid--default {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 .rco-before-after-card {
     margin: 0;
+    max-inline-size: 40rem;
 }
 
 .rco-before-after-compare {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 2;
     border-radius: var(--rco-radius);
+    /* The picture before is on the left in every language, and so is its label. */
+    direction: ltr;
     overflow: hidden;
     position: relative;
 }
@@ -558,17 +1418,38 @@
     position: absolute;
 }
 
+/* Before on the left of the handle, after on its right. */
 .rco-before-after-layer-after {
-    clip-path: inset(0 calc(100% - var(--compare-slider-position, 50%)) 0 0);
+    clip-path: inset(0 0 0 var(--compare-slider-position, 50%));
+}
+
+.rco-before-after-tag {
+    background: var(--rco-band);
+    border-radius: 0.35rem;
+    color: var(--rco-on-band);
+    font-size: 0.875rem;
+    font-weight: 700;
+    inset-block-start: 0.75rem;
+    line-height: 1;
+    padding: 0.45rem 0.6rem;
+    position: absolute;
+}
+
+.rco-before-after-tag--before {
+    inset-inline-start: 0.75rem;
+}
+
+.rco-before-after-tag--after {
+    inset-inline-end: 0.75rem;
 }
 
 .rco-before-after-handle {
     background: var(--rco-surface);
-    block-size: 2.25rem;
+    block-size: 2.75rem;
     border: 2px solid var(--rco-accent);
     border-radius: 50%;
     cursor: ew-resize;
-    inline-size: 2.25rem;
+    inline-size: 2.75rem;
     inset-block-start: 50%;
     inset-inline-start: var(--compare-slider-position, 50%);
     position: absolute;
@@ -576,83 +1457,301 @@
     transform: translate(-50%, -50%);
 }
 
+/* The line between the pictures, and the arrows that say it can be moved. */
+.rco-before-after-handle::before {
+    background: var(--rco-surface);
+    block-size: 100rem;
+    content: '';
+    inline-size: 2px;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    pointer-events: none;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+}
+
+.rco-before-after-handle::after {
+    background:
+        conic-gradient(
+                from 45deg at 0 50%,
+                var(--rco-ink) 0 90deg,
+                transparent 0
+            )
+            left / 0.4rem 0.8rem no-repeat,
+        conic-gradient(
+                from 225deg at 100% 50%,
+                var(--rco-ink) 0 90deg,
+                transparent 0
+            )
+            right / 0.4rem 0.8rem no-repeat;
+    block-size: 0.8rem;
+    content: '';
+    inline-size: 1.4rem;
+    inset: 0;
+    margin: auto;
+    position: absolute;
+}
+
 .rco-before-after-handle:focus-visible {
     outline: 2px solid var(--rco-accent);
     outline-offset: 2px;
 }
 
+/* One job alone: its words stand beside the pictures, so the row is full. */
+@media (min-width: 48rem) {
+    .rco-before-after-grid:has(> .rco-before-after-card:only-child) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rco-before-after-card:only-child:has(figcaption) {
+        align-items: center;
+        display: grid;
+        gap: clamp(1.5rem, 4vw, 3.5rem);
+        grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+        max-inline-size: none;
+    }
+}
+
 .rco-before-after-card figcaption {
-    padding-block-start: 0.75rem;
+    padding-block-start: 0.9rem;
+}
+
+.rco-before-after-card figcaption p {
+    color: var(--rco-muted);
+    margin: 0;
 }
 
 /* quote-path-stepper */
 .rco-quote-stepper {
-    counter-reset: none;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
+    display: grid;
+    gap: 1.5rem;
     list-style: none;
-    margin: 0 0 2rem;
+    margin: 0;
     padding: 0;
-}
-
-.rco-quote-stepper--horizontal {
-    flex-direction: row;
-    flex-wrap: wrap;
 }
 
 .rco-quote-step {
     display: flex;
     gap: 1rem;
+    position: relative;
 }
 
-.rco-quote-stepper--horizontal .rco-quote-step {
-    flex: 1 1 12rem;
-    flex-direction: column;
+.rco-quote-step-copy p {
+    color: var(--rco-muted);
+    margin: 0;
 }
 
 .rco-quote-step-number {
-    background: var(--rco-accent);
-    block-size: 2.25rem;
+    background: var(--rco-surface);
+    block-size: 2.75rem;
+    border: 2px solid var(--rco-accent);
     border-radius: 50%;
-    color: var(--rco-surface);
+    color: var(--rco-ink);
     display: grid;
-    flex-shrink: 0;
+    flex: none;
+    font-size: 1.1rem;
     font-weight: 800;
-    inline-size: 2.25rem;
+    inline-size: 2.75rem;
     place-items: center;
+}
+
+@media (min-width: 48rem) {
+    .rco-quote-stepper--horizontal {
+        gap: 2.5rem;
+        grid-auto-columns: minmax(0, 1fr);
+        grid-auto-flow: column;
+    }
+
+    .rco-quote-stepper--horizontal .rco-quote-step {
+        flex-direction: column;
+    }
+
+    /* The steps follow each other, so a line joins each number to the next. */
+    .rco-quote-stepper--horizontal .rco-quote-step:not(:last-child)::before {
+        background: var(--rco-accent-line);
+        block-size: 2px;
+        content: '';
+        inset-block-start: 1.375rem;
+        inset-inline: 3.5rem -1.75rem;
+        position: absolute;
+    }
 }
 
 .rco-quote-path-card {
     align-items: center;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: 0.75rem 1rem;
 }
 
 .rco-quote-path-note {
     color: var(--rco-muted);
-    flex: 1 1 16rem;
+    flex: 1 1 100%;
     margin: 0;
+}
+
+/* quote-path-stepper, `form`: the steps and the direct ways on the left, the form on the right. The frame is there only
+   while the form is: one that was removed since leaves the words. */
+@media (min-width: 64rem) {
+    .rco-quote-with-form:has(form, .capell-form__message, [wire\:init]) {
+        column-gap: 4rem;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        grid-template-rows: auto auto 1fr;
+    }
+
+    .rco-quote-with-form > * {
+        grid-column: 1;
+    }
+
+    .rco-quote-with-form:has(form, .capell-form__message, [wire\:init])
+        > .rco-quote-form {
+        grid-column: 2;
+        grid-row: 1 / span 3;
+    }
+
+    .rco-quote-with-form > .rco-quote-path-card {
+        align-self: start;
+    }
+}
+
+/* On a phone the form comes straight after the heading, and the steps after it. */
+@media (max-width: 63.999rem) {
+    .rco-quote-with-form > :is(.rco-quote-stepper, .rco-quote-path-card) {
+        order: 1;
+    }
+}
+
+.rco-quote-form:has(form, .capell-form__message) {
+    background: var(--rco-surface);
+    border: 1px solid var(--rco-line);
+    border-block-start: 4px solid var(--rco-accent);
+    border-radius: var(--rco-radius);
+    padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.rco-quote-form .capell-form__title {
+    font-size: 1.35rem;
+}
+
+.rco-quote-form
+    :is(.capell-form__label, .capell-form__description, .capell-form__control) {
+    color: var(--rco-ink);
+    font-size: 1rem;
+}
+
+/* The form's own red is too dark for the dark looks; this one follows the ink. */
+.rco-quote-form .capell-form__error {
+    color: color-mix(in srgb, var(--rco-state-closed) 60%, var(--rco-ink));
+}
+
+.rco-quote-form .capell-form__control {
+    background: var(--rco-surface);
+    border-color: color-mix(in srgb, var(--rco-ink) 55%, transparent);
+    min-block-size: 2.75rem;
+}
+
+.rco-quote-form button[type='submit'] {
+    background: var(--rco-accent);
+    border-radius: var(--rco-radius);
+    color: var(--rco-on-accent);
+    font-size: 1rem;
+    font-weight: 700;
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+}
+
+.rco-quote-band .rco-section-inner {
+    align-items: center;
+}
+
+@media (min-width: 64rem) {
+    .rco-quote-band .rco-section-inner {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .rco-quote-band .rco-quote-path-card {
+        max-inline-size: 30rem;
+    }
+}
+
+.rco-quote-band h2,
+.rco-quote-band .rco-link {
+    color: var(--rco-on-band);
+}
+
+.rco-quote-band .rco-section-summary {
+    color: var(--rco-on-band-muted);
+}
+
+.rco-quote-band .rco-btn-secondary {
+    border-color: var(--rco-on-band-muted);
+    color: var(--rco-on-band);
+}
+
+/* service-area-map-grid — a plain list in columns. The browser fills the
+   columns evenly, so no place is left alone on a row. */
+.rco-service-area-grid {
+    column-gap: clamp(1.25rem, 3vw, 2.5rem);
+    columns: 2;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.rco-service-area-card {
+    align-items: center;
+    border-block-end: 1px solid var(--rco-line);
+    break-inside: avoid;
+    display: flex;
+    gap: 0.5rem;
+    padding-block: 0.7rem;
+}
+
+.rco-service-area-card .rco-icon {
+    color: var(--rco-accent);
+    display: none;
+}
+
+@media (min-width: 40rem) {
+    .rco-service-area-grid:has(> :nth-child(3)) {
+        columns: 3;
+    }
+
+    .rco-service-area-card .rco-icon {
+        display: block;
+    }
+}
+
+.rco-service-area-name {
+    font-weight: 700;
+}
+
+.rco-service-area-postcode {
+    color: var(--rco-muted);
+    font-size: 0.95rem;
+    margin-inline-start: auto;
 }
 
 /* accreditation-insurance-strips */
 .rco-accreditation-strip {
-    align-items: center;
     display: flex;
     flex-wrap: wrap;
-    gap: 1.75rem;
+    gap: 1rem 2.25rem;
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
 .rco-accreditation-badge {
-    align-items: center;
-    display: flex;
-    flex-direction: column;
+    display: grid;
     gap: 0.25rem;
-    text-align: center;
+}
+
+.rco-accreditation-strip--detailed {
+    display: grid;
+    gap: 1.5rem 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
 }
 
 .rco-accreditation-logo {
@@ -664,86 +1763,136 @@
 }
 
 .rco-accreditation-name {
+    align-items: center;
+    display: flex;
     font-weight: 700;
+    gap: 0.5rem;
 }
 
-.rco-accreditation-summary {
-    color: var(--rco-muted);
-    font-size: 0.8rem;
-}
-
-/* review-proof-wall */
-.rco-review-featured {
-    background: var(--rco-panel);
-    border-inline-start: 4px solid var(--rco-accent);
-    border-radius: var(--rco-radius);
-    margin: 0 0 1.5rem;
-    padding: 1.5rem;
-}
-
-.rco-review-grid {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-.rco-review-card {
-    background: var(--rco-panel);
-    border: 1px solid var(--rco-line);
-    border-radius: var(--rco-radius);
-    padding: 1.25rem;
-}
-
-.rco-review-rating {
+.rco-accreditation-name .rco-icon {
     color: var(--rco-accent);
-    letter-spacing: 0.1em;
 }
 
-.rco-review-author {
+.rco-accreditation-summary,
+.rco-accreditation-note {
     color: var(--rco-muted);
-    font-weight: 700;
-}
-
-/* pricing-guide-table */
-.rco-pricing-table {
-    margin-block-start: 1rem;
+    font-size: 0.95rem;
+    margin: 0;
 }
 
 /* team-on-the-road-cards */
 .rco-team-grid {
     display: grid;
-    gap: 1.5rem;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.5rem 2.5rem;
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
+@media (min-width: 64rem) {
+    .rco-team-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .rco-team-grid:has(> :nth-child(4):last-child) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 .rco-team-card {
-    text-align: start;
+    align-items: start;
+    display: flex;
+    gap: 1rem;
 }
 
 .rco-team-photo {
-    aspect-ratio: 1;
-    block-size: auto;
+    block-size: 4.5rem;
     border-radius: var(--rco-radius);
-    inline-size: 100%;
+    flex: none;
+    inline-size: 4.5rem;
     object-fit: cover;
 }
 
+.rco-team-initials {
+    background: var(--rco-band);
+    color: var(--rco-on-band);
+    display: grid;
+    font-size: 1.35rem;
+    font-weight: 750;
+    place-items: center;
+}
+
+.rco-team-copy h3,
+.rco-team-copy p {
+    margin: 0;
+}
+
 .rco-team-role {
-    color: var(--rco-accent);
-    font-weight: 700;
+    font-weight: 600;
+}
+
+.rco-team-bio {
+    color: var(--rco-muted);
 }
 
 .rco-team-credentials {
     color: var(--rco-muted);
-    font-size: 0.85rem;
+    font-size: 0.95rem;
     list-style: disc;
+    margin: 0.4rem 0 0;
     padding-inline-start: 1.25rem;
+}
+
+/* common-questions */
+.rco-question {
+    border-block-end: 1px solid var(--rco-line);
+}
+
+.rco-question:first-child {
+    border-block-start: 1px solid var(--rco-line);
+}
+
+.rco-question summary {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    font-size: 1.1rem;
+    font-weight: 700;
+    gap: 1rem;
+    justify-content: space-between;
+    list-style: none;
+    min-block-size: 3.25rem;
+    padding-block: 0.75rem;
+}
+
+.rco-question summary::-webkit-details-marker {
+    display: none;
+}
+
+/* A plus that becomes a minus. */
+.rco-question summary::after {
+    background:
+        linear-gradient(var(--rco-accent), var(--rco-accent)) center / 1rem 2px
+            no-repeat,
+        linear-gradient(var(--rco-accent), var(--rco-accent)) center / 2px 1rem
+            no-repeat;
+    block-size: 1rem;
+    content: '';
+    flex: none;
+    inline-size: 1rem;
+}
+
+.rco-question[open] summary::after {
+    background-size:
+        1rem 2px,
+        0 0;
+}
+
+.rco-question p {
+    color: var(--rco-muted);
+    margin: 0;
+    max-inline-size: 62ch;
+    padding-block-end: 1.1rem;
 }
 
 /* blog-tips-rail */
@@ -777,9 +1926,48 @@
         display: none;
     }
 
-    .rco-footer-inner,
-    .rco-footer-columns {
+    .rco-header .capell-mobile-nav {
+        display: block;
+    }
+
+    .rco-header-navigation {
+        gap: 0.6rem;
+    }
+}
+
+/* A long name needs the room of the mark on a phone. */
+@media (max-width: 29.999rem) {
+    .rco-header-inner {
+        gap: 1rem;
+    }
+
+    .rco-header-brand {
+        font-size: 0.95rem;
+    }
+
+    .rco-header-mark {
+        display: none;
+    }
+
+    .rco-hero-actions .rco-btn {
+        flex: 1 1 auto;
+        padding-inline: 0.9rem;
+    }
+}
+
+@media (max-width: 68.999rem) {
+    .rco-footer-inner {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 47.999rem) {
+    .rco-footer-columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rco-footer-hours:nth-child(odd) {
+        grid-column: 1 / -1;
     }
 }
 
@@ -793,6 +1981,9 @@
     --rco-accent-line: color-mix(in oklch, var(--rco-accent) 55%, transparent);
     --rco-surface: oklch(16% 0.018 255);
     --rco-panel: oklch(21% 0.02 255);
+    --rco-band: oklch(27% 0.03 255);
+    --rco-on-band: var(--rco-ink);
+    --rco-on-band-muted: var(--rco-muted);
     color-scheme: dark;
 }
 
@@ -800,6 +1991,8 @@
     .rco-shell a:focus-visible,
     .rco-shell button:focus-visible,
     .rco-shell input:focus-visible,
+    .rco-shell select:focus-visible,
+    .rco-shell textarea:focus-visible,
     .rco-shell [tabindex]:focus-visible {
         outline: 2px solid;
         outline-offset: 3px;
@@ -807,65 +2000,55 @@
 
     .rco-header-mark,
     .rco-availability-dot,
+    .rco-availability-icon,
     .rco-quote-step-number {
         forced-color-adjust: none;
     }
 }
 
 /* --theme-availability-emphasis (Theme Studio identity control, this theme
-   only). Business is a local-trade conversion theme, and its signature
-   surface is the availability banner: open/after-hours/closed state, pulsing
-   dot, response-time promise and call CTA. How insistent that banner is, is
-   the decision every operator makes differently — a 24/7 emergency plumber
-   wants it pinned and loud, a studio-hours firm wants it barely there.
-   Options are discreet | standard | urgent; `standard` is the unconditioned
-   default so an unset value renders exactly as before. */
+   only). How insistent the strip under the hero is, is a decision every
+   business makes differently: an emergency plumber wants it loud, a firm with
+   office hours wants it barely there. Options are discreet | standard |
+   urgent; `standard` is the unconditioned default. */
 @container rco-tokens style(--theme-availability-emphasis: discreet) {
     .rco-shell .rco-availability-banner {
-        padding-block: 0.5rem;
+        background: var(--rco-panel);
+        color: var(--rco-ink);
+        padding-block: 0.75rem;
     }
 
     .rco-shell .rco-availability-label {
-        font-size: 0.95rem;
-        font-weight: 600;
+        font-size: 1rem;
+        font-weight: 650;
     }
 
     .rco-shell .rco-availability-response {
-        display: none;
+        color: var(--rco-muted);
     }
 
-    .rco-shell .rco-availability-dot {
-        animation: none;
-        block-size: 0.55rem;
-        inline-size: 0.55rem;
+    .rco-shell .rco-availability-icon {
+        background: none;
+        block-size: auto;
+        color: var(--rco-ink);
+        inline-size: auto;
     }
 }
 
 @container rco-tokens style(--theme-availability-emphasis: urgent) {
     .rco-shell .rco-availability-banner {
-        background: var(--rco-panel);
-        border-block-end-color: var(--rco-accent-line);
-        border-block-end-width: 3px;
+        border-block: 4px solid var(--rco-accent);
         padding-block: 1.5rem;
-        position: sticky;
-        top: 0;
-        z-index: 30;
     }
 
     .rco-shell .rco-availability-label {
-        font-size: 1.45rem;
-        letter-spacing: -0.01em;
+        font-size: 1.25rem;
     }
 
-    .rco-shell .rco-availability-dot {
-        block-size: 1.1rem;
-        inline-size: 1.1rem;
-    }
-
-    .rco-shell .rco-availability-cta .rco-btn {
-        font-size: 1.05rem;
-        padding-block: 0.9rem;
-        padding-inline: 1.6rem;
+    .rco-shell .rco-availability-icon {
+        block-size: 3.25rem;
+        font-size: 1.3rem;
+        inline-size: 3.25rem;
     }
 }
 

@@ -5,9 +5,9 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "d779a5d222fb34cbaed8ccb7133e0c8a9f6e1d5d",
+                "commit": "163cd891930cc957147f06ed2873a5bc85185cee",
                 "providers": {
-                    "BusinessThemeServiceProvider.php": "8eff533389c78e8af5f5d7ad1e296e6aae31eb854469713129e124e5f69f314d",
+                    "BusinessThemeServiceProvider.php": "c6014cdba40d88c235ea0aac95938299dc181a066b0076ddad8a3ca470286783",
                     "Providers/ConsoleServiceProvider.php": "7419d139ffad70aea1b8e52d5a547dc618baf4c9d16250014e7f637c7f16839c"
                 },
                 "configure": null
@@ -105,6 +105,14 @@
                         "context"
                     ],
                     [
+                        "content-widget",
+                        "renderable:layout-widget:capell.widget.business.common-questions",
+                        "Capell\\Core\\Data\\RenderableDefinitionData",
+                        "Capell\\Core\\Support\\Renderables\\RenderableRegistry",
+                        "runtime",
+                        "context"
+                    ],
+                    [
                         "model",
                         "model-interceptor:Capell\\Core\\Models\\Theme:Capell\\ThemeBusiness\\Support\\Interceptors\\Themes\\BusinessThemeInterceptor:business",
                         "Capell\\ThemeBusiness\\Support\\Interceptors\\Themes\\BusinessThemeInterceptor",
@@ -158,6 +166,11 @@
                         [
                             "content-widget",
                             "renderable:layout-widget:capell.widget.business.team-on-the-road-cards",
+                            "Capell\\Core\\Data\\RenderableDefinitionData"
+                        ],
+                        [
+                            "content-widget",
+                            "renderable:layout-widget:capell.widget.business.common-questions",
                             "Capell\\Core\\Data\\RenderableDefinitionData"
                         ]
                     ],
@@ -235,6 +248,19 @@
                                         "blade": "capell-theme-business::widget.before-after-comparison",
                                         "contribution": null,
                                         "key": "capell.widget.business.before-after-comparison",
+                                        "livewire": null,
+                                        "type": "layout-widget",
+                                        "viewDataResolver": null
+                                    }
+                                ],
+                                "capell.widget.business.common-questions": [
+                                    "Capell\\Core\\Data\\RenderableDefinitionData",
+                                    {
+                                        "adminPreview": null,
+                                        "assetComponent": null,
+                                        "blade": "capell-theme-business::widget.common-questions",
+                                        "contribution": null,
+                                        "key": "capell.widget.business.common-questions",
                                         "livewire": null,
                                         "type": "layout-widget",
                                         "viewDataResolver": null
@@ -347,25 +373,19 @@
                             "business": [
                                 "Capell\\Core\\ThemeStudio\\Data\\ThemeDefinitionData",
                                 {
-                                    "assets": [],
+                                    "assets": {
+                                        "css": "vendor/capell/themes/business.css"
+                                    },
                                     "bestFit": [
                                         "Plumbers and electricians",
                                         "Local clinics and salons",
                                         "Home-service contractors",
-                                        "Emergency business trades",
+                                        "Emergency call-out trades",
                                         "Field-service businesses"
                                     ],
-                                    "description": "Bold, high-visibility conversion pages for quote-led trades and local-service businesses \u2014 plumbers, electricians, clinics, and salons. State-driven emergency-availability urgency, before/after proof, and a clear numbered path to a quote.",
+                                    "description": "For plumbers, electricians and other trades, with prices, reviews and a number to call.",
                                     "extends": "default",
                                     "frontend": {
-                                        "assets": [
-                                            "Capell\\Core\\ThemeStudio\\Data\\ThemeFrontendBuildAssetsData",
-                                            {
-                                                "condition": "theme-css:business",
-                                                "cssBuildInput": "resources/css/capell/themes/business.css",
-                                                "cssSource": "resources/css/theme-business.css"
-                                            }
-                                        ],
                                         "editor": {
                                             "groups": {
                                                 "identity": [
@@ -377,7 +397,6 @@
                                                     "cardStyle",
                                                     "cardDensity"
                                                 ],
-                                                "media": ["overlayTreatment"],
                                                 "typography": ["headingScale"]
                                             },
                                             "tokens": {
@@ -416,13 +435,6 @@
                                                         "full-bleed"
                                                     ]
                                                 },
-                                                "overlayTreatment": {
-                                                    "options": [
-                                                        "none",
-                                                        "subtle",
-                                                        "strong"
-                                                    ]
-                                                },
                                                 "spacing": {
                                                     "options": [
                                                         "compact",
@@ -431,6 +443,9 @@
                                                     ]
                                                 }
                                             }
+                                        },
+                                        "runtime": {
+                                            "uses_foundation_script": true
                                         }
                                     },
                                     "includedSections": [],
@@ -449,7 +464,7 @@
                                                 "sectionVariants": [],
                                                 "typePairing": null,
                                                 "values": {
-                                                    "accentColor": "#d97706",
+                                                    "accentColor": "#b45309",
                                                     "alignment": "left",
                                                     "availabilityEmphasis": "standard",
                                                     "bodyFont": "inter",
@@ -474,7 +489,7 @@
                                         [
                                             "Capell\\Core\\ThemeStudio\\Data\\ThemePresetData",
                                             {
-                                                "description": "A dark \"dispatch console\" counterpart for emergency/after-hours business branding \u2014 near-black surface, the same amber accent turned into a glowing beacon, bordered cards.",
+                                                "description": "A dark \"dispatch console\" counterpart for businesses that also work at night \u2014 near-black surface, the same amber accent turned into a glowing beacon, bordered cards.",
                                                 "key": "after-hours",
                                                 "layout": null,
                                                 "name": "After Hours",
@@ -536,7 +551,18 @@
                                         "pattern": "/^Business [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-shield-check",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "AccreditationInsuranceStrips",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
                                     {
@@ -565,11 +591,62 @@
                                         "pattern": "/^Business [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-arrows-right-left",
                                 "name": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
                                     {
                                         "key": "BeforeAfterComparison",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "BeforeAfterComparison",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.business.common-questions": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "CommonQuestions",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Business [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "icon": "heroicon-o-question-mark-circle",
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "CommonQuestions",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "CommonQuestions",
                                         "line": {
                                             "object": "Closure"
                                         }
@@ -594,7 +671,18 @@
                                         "pattern": "/^Business [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-clock",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "EmergencyAvailabilityBanner",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
                                     {
@@ -623,7 +711,18 @@
                                         "pattern": "/^Business [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-phone",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "Hero",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
                                     {
@@ -652,7 +751,18 @@
                                         "pattern": "/^Business [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-banknotes",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "PricingGuideTable",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
                                     {
@@ -681,7 +791,18 @@
                                         "pattern": "/^Business [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-numbered-list",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "QuotePathStepper",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
                                     {
@@ -710,7 +831,18 @@
                                         "pattern": "/^Business [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-chat-bubble-left-right",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "ReviewProofWall",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
                                     {
@@ -739,7 +871,18 @@
                                         "pattern": "/^Business [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-map-pin",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "ServiceAreaMapGrid",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
                                     {
@@ -768,7 +911,18 @@
                                         "pattern": "/^Business [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-user-group",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
+                                    {
+                                        "key": "TeamOnTheRoadCards",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
                                     {
@@ -899,8 +1053,31 @@
                             "type": "layout-widget",
                             "viewDataResolver": null
                         }
+                    ],
+                    [
+                        "Capell\\Core\\Data\\RenderableDefinitionData",
+                        {
+                            "adminPreview": null,
+                            "assetComponent": null,
+                            "blade": "capell-theme-business::widget.common-questions",
+                            "contribution": null,
+                            "key": "capell.widget.business.common-questions",
+                            "livewire": null,
+                            "type": "layout-widget",
+                            "viewDataResolver": null
+                        }
                     ]
                 ],
+                "tagged-consumers": {
+                    "capell.widget_schema.extenders": [
+                        "Capell\\ThemeBusiness\\Filament\\Extenders\\BusinessWidgetContentExtender"
+                    ]
+                },
+                "tags": {
+                    "capell.widget_schema.extenders": [
+                        "Capell\\ThemeBusiness\\Filament\\Extenders\\BusinessWidgetContentExtender"
+                    ]
+                },
                 "vendor-assets": [
                     [
                         "Capell\\Core\\Data\\VendorAssetData",
@@ -934,6 +1111,16 @@
                 "config-values": {
                     "app.providers": [
                         "Capell\\ThemeBusiness\\BusinessThemeServiceProvider"
+                    ]
+                },
+                "tagged-consumers": {
+                    "capell.widget_schema.extenders": [
+                        "Capell\\ThemeBusiness\\Filament\\Extenders\\BusinessWidgetContentExtender"
+                    ]
+                },
+                "tags": {
+                    "capell.widget_schema.extenders": [
+                        "Capell\\ThemeBusiness\\Filament\\Extenders\\BusinessWidgetContentExtender"
                     ]
                 }
             },
@@ -1006,6 +1193,14 @@
                 [
                     "content-widget",
                     "renderable:layout-widget:capell.widget.business.team-on-the-road-cards",
+                    "Capell\\Core\\Data\\RenderableDefinitionData",
+                    "Capell\\Core\\Support\\Renderables\\RenderableRegistry",
+                    "runtime",
+                    "context"
+                ],
+                [
+                    "content-widget",
+                    "renderable:layout-widget:capell.widget.business.common-questions",
                     "Capell\\Core\\Data\\RenderableDefinitionData",
                     "Capell\\Core\\Support\\Renderables\\RenderableRegistry",
                     "runtime",

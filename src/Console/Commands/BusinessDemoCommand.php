@@ -19,13 +19,18 @@ final class BusinessDemoCommand extends Command
 
     public function handle(): int
     {
-        return InstallBusinessThemeDemoAction::run(new ThemeDemoInstallData(
+        $data = new ThemeDemoInstallData(
             siteNames: $this->parseCsvOption('sites'),
             languageCodes: $this->parseCsvOption('languages'),
             baseUrl: $this->resolveBaseUrl(),
             force: (bool) $this->option('force'),
             profile: $this->profileOption(),
-        ));
+        );
+        $result = InstallBusinessThemeDemoAction::run($data);
+
+        $this->tellWhatWasKept($data->kept);
+
+        return $result;
     }
 
     /** @return array<int, string> */

@@ -12,14 +12,16 @@ use Capell\Core\Facades\CapellCore;
 use Capell\Core\Models\Theme;
 use Capell\Core\Support\Renderables\RenderableRegistry;
 use Capell\Core\ThemeStudio\Data\ThemeDefinitionData;
-use Capell\Core\ThemeStudio\Data\ThemeFrontendBuildAssetsData;
 use Capell\Core\ThemeStudio\Data\ThemePresetData;
 use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
+use Capell\FoundationTheme\Support\Assets\PackagedThemeStylesheet;
 use Capell\FoundationTheme\Support\Editor\StandardThemeEditorSchema;
 use Capell\FoundationTheme\Support\Providers\AbstractThemeServiceProvider;
 use Capell\FoundationTheme\Support\Providers\RegistersLayoutNativeThemeDefaults;
 use Capell\FoundationTheme\Support\Providers\RegistersWidgetPickerCopy;
+use Capell\LayoutBuilder\Contracts\Extenders\WidgetContentExtender;
 use Capell\ThemeBusiness\Enums\WidgetComponentEnum;
+use Capell\ThemeBusiness\Filament\Extenders\BusinessWidgetContentExtender;
 use Capell\ThemeBusiness\Providers\ConsoleServiceProvider;
 use Capell\ThemeBusiness\Support\Interceptors\Themes\BusinessThemeInterceptor;
 use Illuminate\Support\Facades\Blade;
@@ -30,7 +32,7 @@ use Override;
  * service-business (quote-led trades and local services) vertical theme,
  * modelled on `Capell\ThemePlatform\PlatformThemeServiceProvider`.
  * Registers a `ThemeDefinitionData`, the shared `header`/`footer` layout
- * areas, and nine bespoke `capell.widget.business.*` widgets (Part 2 §E).
+ * areas, and ten bespoke `capell.widget.business.*` widgets (Part 2 §E).
  * It registers no `ThemeRenderer` or section renderers, so every public
  * surface renders through the shared `x-capell::layout` + layout-builder
  * container pipeline instead of a theme-owned page shell.
@@ -52,8 +54,6 @@ final class BusinessThemeServiceProvider extends AbstractThemeServiceProvider
 
     public const string CSS_SOURCE = 'resources/css/theme-business.css';
 
-    public const string CSS_BUILD_INPUT = 'resources/css/capell/themes/business.css';
-
     public const string CSS_CONDITION = 'theme-css:business';
 
     public static string $packageName = 'capell-app/theme-business';
@@ -63,11 +63,11 @@ final class BusinessThemeServiceProvider extends AbstractThemeServiceProvider
         return new ThemeDefinitionData(
             key: self::THEME_KEY,
             name: 'Trades and Local Services',
-            description: 'Bold, high-visibility conversion pages for quote-led trades and local-service businesses — plumbers, electricians, clinics, and salons. State-driven emergency-availability urgency, before/after proof, and a clear numbered path to a quote.',
+            description: 'For plumbers, electricians and other trades, with prices, reviews and a number to call.',
             package: self::$packageName,
             previewImage: '/vendor/capell/themes/business.webp',
             tags: ['Trades', 'Local Services', 'Service Business', 'Conversion', 'Emergency Callout'],
-            bestFit: ['Plumbers and electricians', 'Local clinics and salons', 'Home-service contractors', 'Emergency business trades', 'Field-service businesses'],
+            bestFit: ['Plumbers and electricians', 'Local clinics and salons', 'Home-service contractors', 'Emergency call-out trades', 'Field-service businesses'],
             presets: [
                 new ThemePresetData(
                     key: self::THEME_KEY,
@@ -76,7 +76,8 @@ final class BusinessThemeServiceProvider extends AbstractThemeServiceProvider
                     previewImage: '/vendor/capell/themes/business.webp',
                     values: [
                         'primaryColor' => '#1c2530',
-                        'accentColor' => '#d97706',
+                        // Core replaces an accent below 4.5:1 on the surface with the text colour, so this is the amber that stays.
+                        'accentColor' => '#b45309',
                         'neutralColor' => '#1c2530',
                         'surfaceColor' => '#ffffff',
                         'foregroundColor' => '#1c2530',
@@ -98,7 +99,7 @@ final class BusinessThemeServiceProvider extends AbstractThemeServiceProvider
                 new ThemePresetData(
                     key: 'after-hours',
                     name: 'After Hours',
-                    description: 'A dark "dispatch console" counterpart for emergency/after-hours business branding — near-black surface, the same amber accent turned into a glowing beacon, bordered cards.',
+                    description: 'A dark "dispatch console" counterpart for businesses that also work at night — near-black surface, the same amber accent turned into a glowing beacon, bordered cards.',
                     previewImage: '/vendor/capell/themes/business.webp',
                     values: [
                         'primaryColor' => '#f4f1ea',
@@ -121,17 +122,14 @@ final class BusinessThemeServiceProvider extends AbstractThemeServiceProvider
                     typePairing: 'archivo+ibm-plex-sans',
                 ),
             ],
-            assets: [],
+            assets: ['css' => PackagedThemeStylesheet::publicPath(self::THEME_KEY)],
             runtime: FrontendRuntime::Blade,
             frontend: [
+                'runtime' => ['uses_foundation_script' => true],
                 'editor' => StandardThemeEditorSchema::withExtraTokens(
                     groups: ['identity' => ['availabilityEmphasis']],
                     tokens: ['availabilityEmphasis' => ['options' => ['discreet', 'standard', 'urgent']]],
-                ),
-                'assets' => new ThemeFrontendBuildAssetsData(
-                    cssSource: self::CSS_SOURCE,
-                    cssBuildInput: self::CSS_BUILD_INPUT,
-                    condition: self::CSS_CONDITION,
+                    without: ['overlayTreatment'],
                 ),
             ],
             extends: 'default',
@@ -144,6 +142,7 @@ final class BusinessThemeServiceProvider extends AbstractThemeServiceProvider
         parent::register();
 
         $this->app->register(ConsoleServiceProvider::class);
+        $this->app->tag(BusinessWidgetContentExtender::class, WidgetContentExtender::TAG);
     }
 
     #[Override]
@@ -151,7 +150,7 @@ final class BusinessThemeServiceProvider extends AbstractThemeServiceProvider
     {
         $this->loadTranslationsFrom(__DIR__ . '/../resources/lang', 'capell-theme-business');
 
-        $this->registerWidgetPickerCopy('capell-theme-business', 'Business', array_column(WidgetComponentEnum::cases(), 'value', 'name'), static fn (string $key, string $field): mixed => trans('capell-theme-business::widget_picker.' . $key . '.' . $field));
+        $this->registerWidgetPickerCopy('capell-theme-business', 'Business', array_column(WidgetComponentEnum::cases(), 'value', 'name'), static fn (string $key, string $field): mixed => trans('capell-theme-business::widget_picker.' . $key . '.' . $field), array_combine(array_column(WidgetComponentEnum::cases(), 'name'), array_map(static fn (WidgetComponentEnum $widget): string => $widget->icon(), WidgetComponentEnum::cases())));
 
         // See RegistersLayoutNativeThemeDefaults::registerThemeViewNamespace()'s
         // docblock for why this theme needs both a plain view namespace AND
@@ -216,7 +215,7 @@ final class BusinessThemeServiceProvider extends AbstractThemeServiceProvider
     }
 
     /**
-     * Registers Business's nine bespoke layout-builder widget component
+     * Registers Business's ten bespoke layout-builder widget component
      * keys (`capell.widget.business.*`) against the shared
      * `RenderableRegistry`, mirroring
      * `PlatformThemeServiceProvider::registerBespokeWidgetRenderables()`.
@@ -238,6 +237,7 @@ final class BusinessThemeServiceProvider extends AbstractThemeServiceProvider
             WidgetComponentEnum::ReviewProofWall->value => 'capell-theme-business::widget.review-proof-wall',
             WidgetComponentEnum::PricingGuideTable->value => 'capell-theme-business::widget.pricing-guide-table',
             WidgetComponentEnum::TeamOnTheRoadCards->value => 'capell-theme-business::widget.team-on-the-road-cards',
+            WidgetComponentEnum::CommonQuestions->value => 'capell-theme-business::widget.common-questions',
         ];
 
         foreach (WidgetComponentEnum::cases() as $widgetComponent) {
