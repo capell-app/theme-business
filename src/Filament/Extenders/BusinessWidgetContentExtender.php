@@ -68,7 +68,7 @@ final class BusinessWidgetContentExtender implements WidgetContentExtender
         return ! StoredContent::isUnchanged($component);
     }
 
-    private static function isNumberOrChanged(Field $component): bool
+    private function isNumberOrChanged(Field $component): bool
     {
         return is_numeric($component->getRawState()) || self::isChanged($component);
     }
@@ -311,11 +311,11 @@ final class BusinessWidgetContentExtender implements WidgetContentExtender
         return Textarea::make($path)->label($this->word($word))->rows(3)->maxLength($this->limit($length));
     }
 
-    /** A page of this site, or a full address. */
+    /** A page of this site, a full address, an email address or a telephone number. */
     private function link(string $path, string $word): TextInput
     {
         return $this->line($path, $word, 2048)
-            ->regex(static fn (Field $component): ?string => self::isChanged($component) ? '/^(?:\/(?!\/)|#|https?:\/\/)/i' : null)
+            ->regex(static fn (Field $component): ?string => self::isChanged($component) ? '/^(?:\/(?!\/)|#|https?:\/\/|mailto:|tel:)/i' : null)
             ->validationMessages(['regex' => __('capell-theme-business::widget_form.link_invalid')]);
     }
 
@@ -338,7 +338,7 @@ final class BusinessWidgetContentExtender implements WidgetContentExtender
     {
         return TextInput::make($path)
             ->label($this->word('average_rating'))
-            ->numeric(self::isNumberOrChanged(...))
+            ->numeric($this->isNumberOrChanged(...))
             ->minValue($this->limit(0))
             ->maxValue($this->limit(5))
             // A browser refuses a stored 4.75 in steps of 0.1.
@@ -354,7 +354,7 @@ final class BusinessWidgetContentExtender implements WidgetContentExtender
     {
         return TextInput::make($path)
             ->label($this->word($word))
-            ->integer(self::isNumberOrChanged(...))
+            ->integer($this->isNumberOrChanged(...))
             ->minValue($this->limit($least))
             ->maxValue($this->limit($most));
     }

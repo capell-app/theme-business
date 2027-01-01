@@ -5,9 +5,9 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "163cd891930cc957147f06ed2873a5bc85185cee",
+                "commit": "13a962f7a6c0e0be266f4b603c93f171c05a8bf1",
                 "providers": {
-                    "BusinessThemeServiceProvider.php": "c6014cdba40d88c235ea0aac95938299dc181a066b0076ddad8a3ca470286783",
+                    "BusinessThemeServiceProvider.php": "ef30cb7589f4c2d9417f7387e3d4ea7c0feab359d8a943773e508dab2a24d177",
                     "Providers/ConsoleServiceProvider.php": "7419d139ffad70aea1b8e52d5a547dc618baf4c9d16250014e7f637c7f16839c"
                 },
                 "configure": null
@@ -386,6 +386,9 @@
                                     "description": "For plumbers, electricians and other trades, with prices, reviews and a number to call.",
                                     "extends": "default",
                                     "frontend": {
+                                        "colourUses": {
+                                            "primaryColor": "capell-theme-business::theme.primary_colour_use"
+                                        },
                                         "editor": {
                                             "groups": {
                                                 "identity": [
@@ -562,6 +565,7 @@
                                         }
                                     }
                                 ],
+                                "source": "written",
                                 "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
@@ -602,6 +606,7 @@
                                         }
                                     }
                                 ],
+                                "source": "written",
                                 "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
@@ -642,6 +647,7 @@
                                         }
                                     }
                                 ],
+                                "source": "written",
                                 "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
@@ -682,6 +688,7 @@
                                         }
                                     }
                                 ],
+                                "source": "written",
                                 "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
@@ -722,6 +729,7 @@
                                         }
                                     }
                                 ],
+                                "source": "written",
                                 "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
@@ -762,6 +770,7 @@
                                         }
                                     }
                                 ],
+                                "source": "written",
                                 "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
@@ -802,6 +811,7 @@
                                         }
                                     }
                                 ],
+                                "source": "written",
                                 "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
@@ -842,6 +852,7 @@
                                         }
                                     }
                                 ],
+                                "source": "written",
                                 "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
@@ -882,6 +893,7 @@
                                         }
                                     }
                                 ],
+                                "source": "written",
                                 "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
@@ -922,6 +934,7 @@
                                         }
                                     }
                                 ],
+                                "source": "written",
                                 "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBusiness\\BusinessThemeServiceProvider():string",
@@ -933,6 +946,18 @@
                                     }
                                 ]
                             }
+                        },
+                        "drawn": {
+                            "capell.widget.business.accreditation-insurance-strips": [],
+                            "capell.widget.business.before-after-comparison": [],
+                            "capell.widget.business.common-questions": [],
+                            "capell.widget.business.emergency-availability-banner": [],
+                            "capell.widget.business.hero": ["picture"],
+                            "capell.widget.business.pricing-guide-table": [],
+                            "capell.widget.business.quote-path-stepper": [],
+                            "capell.widget.business.review-proof-wall": [],
+                            "capell.widget.business.service-area-map-grid": [],
+                            "capell.widget.business.team-on-the-road-cards": []
                         }
                     }
                 },

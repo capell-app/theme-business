@@ -90,7 +90,10 @@
             </div>
 
             @if ($areas !== [] || $legal !== '' || $copyright !== '')
-                <div class="rco-footer-base">
+                <div
+                    class="rco-footer-base"
+                    data-privacy-consent-place
+                >
                     @if ($areas !== [])
                         <p>
                             <strong

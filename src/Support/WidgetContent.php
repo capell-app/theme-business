@@ -38,7 +38,7 @@ final class WidgetContent
     {
         $path = self::text($upload);
 
-        return PublicUrlSanitizer::sanitize($path === '' ? $address : Storage::disk(self::DISK)->url($path));
+        return PublicUrlSanitizer::sanitize($path === '' ? $address : self::uploaded($path));
     }
 
     /** Up to two letters that stand for a person without a photograph. */
@@ -54,5 +54,14 @@ final class WidgetContent
     public static function form(mixed $handle): string
     {
         return CapellCore::isPackageAvailable('capell-app/form-builder') ? self::text($handle) : '';
+    }
+
+    /** Without the site's own address in front: Core refuses a full one on a site without https. */
+    private static function uploaded(string $path): string
+    {
+        $address = Storage::disk(self::DISK)->url($path);
+        $site = rtrim(url('/'), '/') . '/';
+
+        return str_starts_with($address, $site) ? '/' . substr($address, strlen($site)) : $address;
     }
 }

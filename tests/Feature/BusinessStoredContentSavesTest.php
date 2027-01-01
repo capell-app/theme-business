@@ -38,6 +38,7 @@ beforeEach(function (): void {
     $provider = new BusinessThemeServiceProvider(app());
     $provider->register();
     $provider->boot(resolve(ThemeRegistry::class));
+
     test()->actingAsAdmin();
 });
 
@@ -110,6 +111,14 @@ it('holds a value that the owner changes to the rules', function (): void {
 
     expect(data_get($heroWidget->refresh()->meta, 'primaryUrl'))->toBe('tel:08081570192');
 });
+
+it('takes a button that writes an email or rings a number', function (string $address): void {
+    [$hero, $widget] = businessOpenedSection(WidgetComponentEnum::Hero, ['heading' => 'Plumbers', 'primaryLabel' => 'Ask', 'primaryUrl' => '/ask']);
+
+    // Bug caught: with one such button the whole block could not be saved any more.
+    $hero->set('inspectorWidgetData.meta.primaryUrl', $address)->call('saveInspectorWidget')->assertHasNoErrors();
+    expect(data_get($widget->refresh()->meta, 'primaryUrl'))->toBe($address);
+})->with(['mailto:desk@example.test', 'tel:08081570192']);
 
 it('asks for a job name that the owner takes away', function (): void {
     [$editor] = businessOpenedSection(WidgetComponentEnum::PricingGuideTable, ['rows' => [['job' => 'Boiler service', 'price' => '£90']]]);

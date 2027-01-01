@@ -2,7 +2,10 @@
     <x-capell::header.index shell-class="rco-shell rco-site-header" />
 @else
     <header class="rco-shell rco-header">
-        <div class="rco-header-inner">
+        <div
+            class="rco-header-inner"
+            data-header-row
+        >
             <a
                 class="rco-header-brand"
                 href="{{ $homeUrl }}"
@@ -44,6 +47,7 @@
                 @if ($phoneNumber !== '')
                     <a
                         class="rco-header-phone"
+                        data-header-part
                         href="tel:{{ $phoneNumber }}"
                         aria-label="{{ __('capell-theme-business::sections.quote_path.call_cta') }} {{ $phoneNumber }}"
                     >
@@ -74,6 +78,8 @@
             </nav>
         </div>
     </header>
+
+    @include('capell-theme-foundation::theme.partials.header-fit')
 @endif
 
 <span

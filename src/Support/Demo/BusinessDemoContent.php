@@ -105,16 +105,14 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
      */
     public function definitions(string $themeKey, string $themeName, string $baseUrl): array
     {
-        $media = ThemeDemoMedia::groupedForTheme($themeKey);
-
         return [
-            $this->homepage($themeKey, $media),
-            $this->directory($themeKey, $media),
-            $this->detail($themeKey, $media),
-            $this->contact($themeKey, $media),
-            $this->empty($themeKey, $media),
-            $this->notFound($themeKey, $media),
-            $this->cta($themeKey, $media),
+            $this->homepage($themeKey),
+            $this->directory($themeKey),
+            $this->detail($themeKey),
+            $this->contact($themeKey),
+            $this->empty($themeKey),
+            $this->notFound($themeKey),
+            $this->cta($themeKey),
             ...array_map($this->service(...), array_keys(BusinessDemoServices::ALL)),
         ];
     }
@@ -145,7 +143,6 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
                     heading: 'What local customers say',
                     summary: '',
                     variant: 'featured',
-                    withScore: true,
                 ),
                 $this->beforeAfterSection(
                     heading: 'Before and after',
@@ -193,7 +190,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
                     heading: 'What the customer said',
                     summary: '',
                     variant: 'featured',
-                    by: 'Priya N.',
+                    limit: 1,
                 ),
                 $this->teamSection(
                     heading: 'Who did the job',
@@ -253,7 +250,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
             'cta' => [
                 $this->pageHeroSection(
                     heading: 'Get a same-day quote',
-                    summary: 'Most customers get a firm price on the phone in under five minutes.',
+                    summary: 'Tell us what needs fixing, and you get a price before any work starts.',
                     backLabel: 'Home',
                     backUrl: '/theme-business',
                     pictureUrl: $media['hero'][0] ?? null,
@@ -280,7 +277,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
      * @param  array<string, list<string>>  $media
      * @return array<string, string> the address of each picture by its file name
      */
-    private static function pictures(array $media): array
+    private function pictures(array $media): array
     {
         $pictures = [];
 
@@ -291,10 +288,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
         return $pictures;
     }
 
-    /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
-     */
-    private function homepage(string $themeKey, array $media): ThemeDemoPageDefinition
+    private function homepage(string $themeKey): ThemeDemoPageDefinition
     {
         return new ThemeDemoPageDefinition(
             surface: 'homepage',
@@ -314,10 +308,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
         );
     }
 
-    /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
-     */
-    private function directory(string $themeKey, array $media): ThemeDemoPageDefinition
+    private function directory(string $themeKey): ThemeDemoPageDefinition
     {
         return new ThemeDemoPageDefinition(
             surface: 'directory',
@@ -336,10 +327,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
         );
     }
 
-    /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
-     */
-    private function detail(string $themeKey, array $media): ThemeDemoPageDefinition
+    private function detail(string $themeKey): ThemeDemoPageDefinition
     {
         return new ThemeDemoPageDefinition(
             surface: 'detail',
@@ -347,9 +335,9 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
             title: 'A burst pipe under the sink, fixed before lunch',
             slug: 'theme-' . $themeKey . '-detail',
             content: implode('', [
-                '<h2>8:00: the call</h2><p>A homeowner on Maple Street found water spreading from the cupboard under the kitchen sink. We told them where to look for the stopcock, and the water was off before we hung up.</p>',
-                '<h2>8:40: at the door</h2><p>The joint on the cold feed had split. It was easy to reach, so the price was agreed there and then: £120, parts included.</p>',
-                '<h2>11:30: dry and tested</h2><p>A new joint, a new shut-off valve and a pressure test. We left a fan running in the cupboard and collected it two days later.</p>',
+                '<h2>7:00: the call</h2><p>A homeowner on Maple Street found water spreading from the cupboard under the kitchen sink. We told them where to look for the stopcock, and the water was off before we hung up.</p>',
+                '<h2>7:40: at the door</h2><p>The joint on the cold feed had split. It was easy to reach, so the price was agreed there and then: £120, parts included.</p>',
+                '<h2>8:30: dry and tested</h2><p>A new joint, a new shut-off valve and a pressure test. We left a fan running in the cupboard and collected it two days later.</p>',
             ]),
             renderData: [
                 'page_image' => 'local-services/contact-1',
@@ -362,10 +350,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
         );
     }
 
-    /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
-     */
-    private function contact(string $themeKey, array $media): ThemeDemoPageDefinition
+    private function contact(string $themeKey): ThemeDemoPageDefinition
     {
         return new ThemeDemoPageDefinition(
             surface: 'contact',
@@ -385,10 +370,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
         );
     }
 
-    /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
-     */
-    private function empty(string $themeKey, array $media): ThemeDemoPageDefinition
+    private function empty(string $themeKey): ThemeDemoPageDefinition
     {
         return new ThemeDemoPageDefinition(
             surface: 'empty',
@@ -406,10 +388,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
         );
     }
 
-    /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
-     */
-    private function notFound(string $themeKey, array $media): ThemeDemoPageDefinition
+    private function notFound(string $themeKey): ThemeDemoPageDefinition
     {
         return new ThemeDemoPageDefinition(
             surface: 'not-found',
@@ -429,10 +408,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
         );
     }
 
-    /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
-     */
-    private function cta(string $themeKey, array $media): ThemeDemoPageDefinition
+    private function cta(string $themeKey): ThemeDemoPageDefinition
     {
         return new ThemeDemoPageDefinition(
             surface: 'cta',
@@ -441,7 +417,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
             slug: 'theme-' . $themeKey . '-cta',
             content: '',
             renderData: [
-                'summary' => 'Get a same-day quote from Rapid Response Plumbing & Electrical. Most customers get a firm price in under five minutes.',
+                'summary' => 'Get a same-day quote from Rapid Response Plumbing & Electrical. You get a price before any work starts.',
                 'navigation' => $this->navigation(),
                 'footer' => $this->footer(),
             ],
@@ -491,7 +467,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
                 summary: $service['summary'],
                 backLabel: 'Services and prices',
                 backUrl: '/theme-business-directory',
-                pictureUrl: self::pictures($media)[$service['picture']] ?? null,
+                pictureUrl: $this->pictures($media)[$service['picture']] ?? null,
                 pictureAlt: $service['pictureAlt'],
             ),
             [
@@ -501,7 +477,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
                 'variant' => 'default',
                 'rows' => $service['prices'],
             ],
-            $this->reviewSection(heading: 'What a customer said', summary: '', variant: 'featured', by: $service['reviewBy']),
+            $this->reviewSection(heading: 'What a customer said', summary: '', variant: 'featured', limit: 1),
             ['type' => 'common-questions', 'heading' => 'Questions people ask', 'questions' => $service['questions']],
             $this->pricingSection(heading: 'Other jobs we do', summary: '', variant: 'tiles', media: $media, except: $key, limit: 3),
             $this->closingSection(),
@@ -692,9 +668,6 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
             'primaryLabel' => 'Get a quote',
             'primaryUrl' => '/theme-business-contact',
             'phoneNumber' => self::PHONE_NUMBER,
-            'ratingValue' => 4.8,
-            'reviewCount' => 212,
-            'reviewsUrl' => '/theme-business#review-proof-wall',
             'mediaUrl' => $media['contact'][0] ?? $media['listing'][0] ?? null,
             'mediaAlt' => 'A torch flame soldering a joint on a copper water pipe',
         ];
@@ -712,10 +685,10 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
             'outOfHoursText' => 'Emergencies answered all night',
             'priceFact' => 'Fixed price',
             'priceFactDetail' => 'Agreed before work starts',
-            'guaranteeFact' => '12-month guarantee',
-            'guaranteeFactDetail' => 'On parts and labour',
-            'insuranceFact' => 'Insured and registered',
-            'insuranceFactDetail' => 'Cover up to £5 million',
+            'guaranteeFact' => 'No work without your yes',
+            'guaranteeFactDetail' => 'You decide once you know the price',
+            'insuranceFact' => 'Questions are welcome',
+            'insuranceFactDetail' => 'Ask us anything before you book',
         ];
     }
 
@@ -809,7 +782,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
             'summary' => 'Something else on your mind? Ask when you call.',
             'questions' => [
                 ['question' => 'Is there a call-out charge?', 'answer' => 'Not during opening hours. At night and at weekends the first hour is £65, and we take it off the bill if you go ahead with the job.'],
-                ['question' => 'What does the guarantee cover?', 'answer' => 'Parts and labour for 12 months. If the same fault comes back, we come back and put it right at no charge.'],
+                ['question' => 'What if the same fault comes back?', 'answer' => '[Say what you promise here: what it covers, for how long, and how to ask for it.]'],
                 ['question' => 'How do I pay?', 'answer' => 'By card or bank transfer once the work is done. For jobs over £1,000 we ask for a quarter when you book.'],
                 ['question' => 'What should I do in an emergency until you arrive?', 'answer' => 'For a leak, turn off the stopcock, which is often under the kitchen sink. For a fault with sparks or a burning smell, switch off the power at the consumer unit. If you smell gas, leave the house and ring the gas emergency line first.'],
             ],
@@ -819,17 +792,17 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
     /**
      * @return array<string, mixed>
      */
-    private function accreditationSection(string $variant = 'default', string $note = 'Rapid Response is a made up business. So are the names, reviews and prices on these pages.'): array
+    private function accreditationSection(string $variant = 'default', string $note = 'Rapid Response is a made up business. So are the names and prices on these pages. Fill in the words in square brackets, or take them out.'): array
     {
         return [
             'type' => 'accreditation-insurance-strips',
-            'heading' => 'Registered and insured',
+            'heading' => 'Memberships and insurance',
             'variant' => $variant,
+            // Nobody can check these for the owner, so each is a gap to fill in, never a claim that could go live unseen.
             'badges' => [
-                ['name' => 'Riverside Gas Engineers Register', 'summary' => 'Gas work, checked every year.'],
-                ['name' => 'Harbour Guild of Electricians', 'summary' => 'Every installation tested and signed off.'],
-                ['name' => 'Fair Traders of Riverside', 'summary' => 'Prices and complaints handled openly.'],
-                ['name' => 'Insured to £5 million', 'summary' => 'Your home is covered while we work in it.'],
+                ['name' => '[Your trade register]', 'summary' => '[Your registration number, and where to check it.]'],
+                ['name' => '[Your trade association]', 'summary' => '[What membership means for a customer.]'],
+                ['name' => '[Your insurance]', 'summary' => '[Your insurer, and what you are covered for.]'],
             ],
             'note' => $note,
         ];
@@ -838,13 +811,13 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
     /**
      * @return array<string, mixed>
      */
-    private function reviewSection(string $heading, string $summary, string $variant = 'default', bool $withScore = false, ?string $by = null): array
+    private function reviewSection(string $heading, string $summary, string $variant = 'default', ?int $limit = null): array
     {
+        // A review is somebody's own words. The sample leaves room for them, and shows no stars that nobody gave.
         $reviews = [
-            ['author' => 'Priya N.', 'job' => 'burst pipe, Maple Heights', 'rating' => 5, 'quote' => 'Called at 7am about a burst pipe and someone was at my door before 8. Fixed, cleaned up, and gone within the hour.'],
-            ['author' => 'Tom W.', 'job' => 'new consumer unit, Old Town', 'rating' => 5, 'quote' => 'Tidy work, and the price matched the quote exactly.'],
-            ['author' => 'Grace L.', 'job' => 'boiler repair, Riverside', 'rating' => 5, 'quote' => 'Used them twice now. The same engineer came both times, which was a nice touch.'],
-            ['author' => 'Marcus D.', 'job' => 'socket fault, Northgate', 'rating' => 4, 'quote' => 'Quick and professional. I had to wait until the next morning, but it was an evening call.'],
+            ['author' => "[Customer's name]", 'job' => '[the job, the place]', 'quote' => "[A customer's own words. Ask them first whether you may use them.]"],
+            ['author' => '[Second customer]', 'job' => '[the job, the place]', 'quote' => '[What they said about the work.]'],
+            ['author' => '[Third customer]', 'job' => '[the job, the place]', 'quote' => '[What they said about the price.]'],
         ];
 
         return [
@@ -853,8 +826,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
             'summary' => $summary,
             'variant' => $variant,
             'businessName' => self::BRAND,
-            ...$withScore ? ['aggregateRating' => ['ratingValue' => 4.8, 'reviewCount' => 212]] : [],
-            'reviews' => array_values(array_filter($reviews, static fn (array $review): bool => $by === null || $review['author'] === $by)),
+            'reviews' => array_slice($reviews, 0, $limit),
         ];
     }
 
@@ -878,7 +850,7 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
             'variant' => $variant,
             'businessName' => self::BRAND,
             ...$withListLink ? ['listUrl' => '/theme-business-directory'] : [],
-            'rows' => array_slice(BusinessDemoServices::rows(self::pictures($media), $except), 0, $limit),
+            'rows' => array_slice(BusinessDemoServices::rows($this->pictures($media), $except), 0, $limit),
         ];
     }
 
@@ -888,9 +860,9 @@ final class BusinessDemoContent implements ProvidesThemeDemoContent
     private function teamSection(string $heading, string $summary, string $variant = 'default', ?string $only = null): array
     {
         $members = [
-            ['name' => 'Daniel Okafor', 'role' => 'Lead plumber', 'bio' => '14 years on the tools, most of them on boilers.', 'credentials' => ['Riverside Gas Engineers Register', 'Boiler repairs']],
-            ['name' => 'Sam Whitfield', 'role' => 'Senior electrician', 'bio' => 'Rewires, consumer units and faults nobody else can find.', 'credentials' => ['Harbour Guild of Electricians', 'Consumer units']],
-            ['name' => 'Aisha Bello', 'role' => 'Emergency engineer', 'bio' => 'Runs the night and weekend call-outs across the region.', 'credentials' => ['Riverside Gas Engineers Register', 'First aid training']],
+            ['name' => 'Daniel Okafor', 'role' => 'Lead plumber', 'bio' => 'Leaks, radiators and anything to do with boilers.', 'credentials' => ['Boiler repairs', 'Leaks behind walls']],
+            ['name' => 'Sam Whitfield', 'role' => 'Senior electrician', 'bio' => 'Rewires, consumer units and faults nobody else can find.', 'credentials' => ['Consumer units', 'Fault finding']],
+            ['name' => 'Aisha Bello', 'role' => 'Emergency engineer', 'bio' => 'Runs the night and weekend call-outs across the region.', 'credentials' => ['Burst pipes', 'Night call-outs']],
         ];
 
         return [

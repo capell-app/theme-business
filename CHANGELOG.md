@@ -4,8 +4,24 @@ All notable changes to `capell-app/theme-business` will be documented in this fi
 
 ## Unreleased
 
+- A button may write an email (`mailto:`) or ring a number (`tel:`). With one of those the whole block could not be saved.
+- The form of a widget no longer offers words, buttons or a picture that its page does not show. What was already filled in stays.
+- An uploaded picture shows on a site without https too. Visitors saw none there.
+- The name of a menu item with others under it opens its page, and the arrow beside it opens the list.
+- With Privacy Centre, the **Cookie settings** link stands with the legal links at the foot of the page.
+- The space between the sections is about a quarter smaller on a wide window.
+- On a phone a picture below the text of a page has room above it. It touched the last line.
+- The whole page has one ground, light and dark: the header, the opening, the text, the search page and the footer. With **After hours** the page was white between a dark header and footer. A page colour you chose stays.
+- The header stays on one line with a long name or long menu words. What does not fit goes into the menu.
+- The title and the picture of a page change places by the room they have, not by the width of the window.
+- Requires Theme Foundation 1.0.67 and Layout Builder 1.0.67 or later, which have files this theme uses.
+- The sample job story starts at 7 in the morning, as the customer's review of it says.
+- The photographs beside the text of the sample pages say what they show.
+- The sample no longer claims a rating, a number of reviews, a guarantee, memberships or insurance that an owner could put live unseen. Each has a gap in square brackets to fill in. Sample pages that exist stay as they are.
+- The stars of a review are a little darker in light mode, so they can be read on a tinted section.
 - The heading beside the first picture, and every other widget of Foundation, starts on one line with the logo and the text of the page. It started up to 56 pixels further left.
 - A long email or web address in the footer goes onto the next line after an @, a dot or a slash. It ran into the column beside it, or off a narrow phone.
+- The colours window of the visual editor says what **Primary colour** is for: the page you are on in the menus, and the open menu on a phone.
 - A footer link of two lines has the same space below its heading as a link of one line.
 - The footer keeps its opening hours beside the links on a window just over 1024 px wide.
 - A long word in the first heading breaks onto the next line. It ran into the picture.
@@ -32,7 +48,6 @@ All notable changes to `capell-app/theme-business` will be documented in this fi
 - Every page shows the site's own name, logo, menus, footer text, contact details and social links. The header and footer no longer name the sample company, and no longer say "Licensed and insured" for you. A block without entries is left out.
 - The theme's own styles work as soon as it is applied, without building the front end again, and the site's own stylesheet stays linked.
 - The logo suits the colour behind it. On a dark header or footer your inverted logo is shown. Without one, the ordinary logo stands on a white plate.
-- Requires Theme Foundation 1.0.66 or later, which has a class this theme uses.
 - The menu works again. The phone menu stood as plain text beside the wide-screen menu, and opening it broke the header. Now a wide screen shows one menu and a phone shows one button, and a menu item with pages under it opens by mouse, keyboard and touch.
 - **Opening hours and promises** takes the place of the "We are open now" bar. It says open or closed by the hours you fill in and your site's time zone, and shows your price promise, guarantee and insurance beside it. It never says open without hours. A site without a time zone shows the hours only, and the form links to where you choose one. Your phone number shows there only when the page has it nowhere else.
 - The links of the demo work on a site that stands under a path, such as `example.test/shop`, and in each language. They led to the root of the domain, where there was no page. A demo that is installed already keeps its old links; install the demo on a new site to get the new ones.
@@ -45,7 +60,6 @@ All notable changes to `capell-app/theme-business` will be documented in this fi
 - A section you filled in before this version can still be saved. The new limits apply to what you change.
 - A section shows only what you filled in. Words such as "insured" or "within the hour" no longer appear by themselves.
 - The sample pages link to each other instead of to your own home page, and their wording is mended.
-- Requires Theme Foundation 1.0.66 and Layout Builder 1.0.67 or later, which have files this theme uses.
 
 ### Upgrade note: your header and footer now come from your site
 

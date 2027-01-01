@@ -10,7 +10,7 @@ final class BusinessDemoServices
     /**
      * Each job by the last part of its address. One picture opens the page, and the other stands beside its text.
      *
-     * @var array<string, array{job: string, price: string, notes: string, picture: string, textPicture: string, pictureAlt: string, title: string, summary: string, content: string, prices: list<array{job: string, price: string, notes: string}>, reviewBy: string, questions: list<array{question: string, answer: string}>}>
+     * @var array<string, array{job: string, price: string, notes: string, picture: string, textPicture: string, pictureAlt: string, title: string, summary: string, content: string, prices: list<array{job: string, price: string, notes: string}>, questions: list<array{question: string, answer: string}>}>
      */
     public const array ALL = [
         'burst-pipes' => [
@@ -28,7 +28,6 @@ final class BusinessDemoServices
                 ['job' => 'New length of pipe', 'price' => 'from £165', 'notes' => 'Copper or plastic, up to 2 metres'],
                 ['job' => 'Leak behind a wall or floor', 'price' => 'from £240', 'notes' => 'Finding it included'],
             ],
-            'reviewBy' => 'Priya N.',
             'questions' => [
                 ['question' => 'Where is my stopcock?', 'answer' => 'Often under the kitchen sink, by the front door or under the stairs. Turn it clockwise. If it is stuck, leave it and ring us.'],
                 ['question' => 'Will my insurance pay?', 'answer' => 'Many home policies pay for the damage, and some for finding the leak. We give you photos and a written report to send them.'],
@@ -49,7 +48,6 @@ final class BusinessDemoServices
                 ['job' => 'Boiler repair', 'price' => 'from £110', 'notes' => 'Parts priced before we fit them'],
                 ['job' => 'New radiator valve', 'price' => 'from £85', 'notes' => 'Valve included'],
             ],
-            'reviewBy' => 'Grace L.',
             'questions' => [
                 ['question' => 'How often does a boiler need a service?', 'answer' => 'Once a year. Most warranties ask for it, and a small fault costs less when it is found early.'],
                 ['question' => 'Which makes do you work on?', 'answer' => 'Most gas boilers sold in the last 20 years. Tell us the make and model when you ring and we will say straight away.'],
@@ -70,7 +68,6 @@ final class BusinessDemoServices
                 ['job' => 'Unit with up to 12 circuits', 'price' => 'from £620', 'notes' => 'Unit and certificate included'],
                 ['job' => 'Check of the wiring only', 'price' => 'from £150', 'notes' => 'Written report'],
             ],
-            'reviewBy' => 'Tom W.',
             'questions' => [
                 ['question' => 'How do I know if I need a new unit?', 'answer' => 'Fuse wire, a wooden back or no test button are good reasons to have it looked at. We tell you honestly if yours is fine.'],
                 ['question' => 'How long will the power be off?', 'answer' => 'About four hours. We agree the day with you, and can keep a fridge or freezer running from a spare lead.'],
@@ -91,7 +88,6 @@ final class BusinessDemoServices
                 ['job' => 'Add a double socket', 'price' => 'from £110', 'notes' => 'From a circuit close by'],
                 ['job' => 'Fit a light', 'price' => 'from £80', 'notes' => 'Your light or one of ours'],
             ],
-            'reviewBy' => 'Marcus D.',
             'questions' => [
                 ['question' => 'A socket is warm. Is that dangerous?', 'answer' => 'It can be. Stop using it, switch off its circuit at the consumer unit and ring us.'],
                 ['question' => 'Can you fit a light I have bought?', 'answer' => 'Yes, if it is safe to use here and has its fittings. Send us a photo first.'],
@@ -112,7 +108,6 @@ final class BusinessDemoServices
                 ['job' => 'Fit a new tap', 'price' => 'from £95', 'notes' => 'Tap not included'],
                 ['job' => 'New toilet valve', 'price' => 'from £85', 'notes' => 'Valve included'],
             ],
-            'reviewBy' => 'Grace L.',
             'questions' => [
                 ['question' => 'Mend it or buy a new one?', 'answer' => 'A good tap is worth a new cartridge. If parts are no longer made, a new tap costs you less over time.'],
                 ['question' => 'Can I buy the tap myself?', 'answer' => 'Yes. Tell us which one before you order it and we check that it fits your sink and your water pressure.'],
@@ -133,7 +128,6 @@ final class BusinessDemoServices
                 ['job' => 'Evening or weekend, first hour', 'price' => '£65', 'notes' => 'Taken off the bill if you go ahead'],
                 ['job' => 'Each half hour after that', 'price' => '£35', 'notes' => 'We ask before we carry on'],
             ],
-            'reviewBy' => 'Priya N.',
             'questions' => [
                 ['question' => 'How fast can you be here?', 'answer' => 'Usually within the hour in the areas we cover. We tell you the time when you ring, and call if anything changes.'],
                 ['question' => 'What counts as an emergency?', 'answer' => 'Water you cannot stop, no power, or anything that is not safe to leave until morning. If it can wait, we say so and save you the charge.'],

@@ -560,8 +560,7 @@ html:not(.dark) .site-logo--light-mode-on-black,
     text-decoration: none;
 }
 
-.capell-mobile-nav__panel a:hover,
-.capell-mobile-nav__panel a[aria-current='page'] {
+.capell-mobile-nav__panel a:hover {
     background: color-mix(
         in srgb,
         var(--theme-primary, currentColor) 9%,
@@ -571,7 +570,8 @@ html:not(.dark) .site-logo--light-mode-on-black,
 }
 
 .capell-mobile-nav__panel a[aria-current='page'] {
-    box-shadow: inset 3px 0 0 var(--theme-primary, currentColor);
+    color: var(--theme-primary, currentColor);
+    font-weight: 750;
 }
 
 .capell-mobile-nav__cta {
@@ -599,9 +599,41 @@ html:not(.dark) .site-logo--light-mode-on-black,
     margin-inline-start: 0.8rem;
 }
 
-/* ---------- Wide-screen sub-menu ---------- */
-.capell-submenu {
+/* Its name is a link; the arrow at the end of the line opens the list below. */
+.capell-mobile-nav__item {
     position: relative;
+}
+
+.capell-mobile-nav__item > .capell-mobile-nav__name {
+    padding-inline-end: 3.5rem;
+}
+
+.capell-mobile-nav__name
+    + .capell-mobile-nav__group
+    > .capell-mobile-nav__group-toggle {
+    inline-size: 3rem;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    justify-content: center;
+    padding: 0;
+    position: absolute;
+}
+
+/* ---------- Wide-screen sub-menu ---------- */
+.capell-submenu-item {
+    align-items: center;
+    display: flex;
+    position: relative;
+}
+
+.capell-submenu-item > .capell-submenu__name {
+    padding-inline-end: 0.25rem;
+}
+
+.capell-submenu__name + .capell-submenu > .capell-submenu__toggle {
+    justify-content: center;
+    min-inline-size: 1.75rem;
+    padding-inline: 0.25rem;
 }
 
 .capell-submenu__toggle {
@@ -859,6 +891,83 @@ html:not(.dark) .site-logo--light-mode-on-black,
         background: var(--site-chrome-paper);
     }
 }
+/*
+ * One column for a whole page of a child theme. Its sections have a width and side space of their own, and the site's
+ * header and footer, the opening of a page, the breadcrumb and Foundation's widgets start and end on the same lines.
+ * A theme names both as --site-column and --site-gutter. A width that an owner chose has another class and stays.
+ */
+:is(
+        .capell-product-header__inner,
+        .capell-product-footer > div,
+        .capell-footer-sub-footer > div,
+        .widget > div,
+        .hero-item div,
+        .search-main
+    ).px-\[6\%\].xl\:container {
+    margin-inline: auto;
+    max-width: var(--site-column);
+    padding-inline: var(--site-gutter);
+    width: 100%;
+}
+
+/* Under a breadcrumb the page's text follows at once, without the space it needs under a header. */
+.capell-widget-runtime:has(.capell-page-breadcrumbs)
+    + .capell-widget-runtime
+    .capell-page-content
+    > div {
+    padding-block-start: 0;
+}
+
+/* The big opening of a page takes these when nobody chose colours for it. */
+body:has(.rco-shell, .rr-shell, .dps-shell, .eser-shell) {
+    --site-opening-paper: var(--foundation-page-bg);
+    --site-opening-accent: var(--foundation-primary-action);
+    --site-opening-ink: var(--foundation-heading-fg);
+}
+
+/* Knowledge's column; the other themes name theirs in their own stylesheet. */
+body:has(.rr-shell) {
+    --site-column: 90rem;
+    --site-gutter: clamp(1.25rem, 4.45vw, 4rem);
+}
+
+body:has(.rco-shell) {
+    --site-column: 72rem;
+    --site-gutter: 1.5rem;
+}
+
+/* The whole page has one ground, also where Foundation or another package draws: the opening, a page's text, search. */
+body:has(.rco-shell) {
+    --foundation-page-bg: var(--site-light-page, var(--theme-surface, #ffffff));
+    --foundation-surface-bg: var(--foundation-page-bg);
+    --foundation-card-bg: var(--foundation-page-bg);
+    --foundation-muted-bg: color-mix(
+        in srgb,
+        var(--foundation-heading-fg) 6%,
+        var(--foundation-page-bg)
+    );
+    --foundation-heading-fg: var(--theme-foreground, #1c2430);
+    --foundation-body-fg: var(--foundation-heading-fg);
+    --foundation-muted-fg: color-mix(
+        in srgb,
+        var(--foundation-heading-fg) 76%,
+        var(--foundation-page-bg)
+    );
+    --foundation-border: color-mix(
+        in srgb,
+        var(--foundation-heading-fg) 18%,
+        var(--foundation-page-bg)
+    );
+    --foundation-primary-action: var(--theme-accent);
+    --foundation-primary-action-fg: var(--foundation-page-bg);
+}
+
+.dark body:has(.rco-shell) {
+    --foundation-page-bg: var(--site-dark-page, oklch(16% 0.018 255));
+    --foundation-heading-fg: oklch(96% 0.01 80);
+    --foundation-primary-action: oklch(78% 0.16 70);
+    --foundation-primary-action-fg: oklch(18% 0.025 65);
+}
 
 /* Business — for quote-led trades and local services. One bold element: an
    ink band, like the livery on a van, that carries the opening hours and the
@@ -900,7 +1009,7 @@ html:not(.dark) .site-logo--light-mode-on-black,
         var(--rco-band)
     );
     --rco-radius: 0.65rem;
-    --rco-section-space: clamp(2.75rem, 5.5vw, 4.5rem);
+    --rco-section-space: clamp(2.25rem, 4.2vw, 3.25rem);
     --rco-ease: cubic-bezier(0.2, 0.9, 0.25, 1);
     background: var(--rco-surface);
     color: var(--rco-ink);
@@ -937,13 +1046,13 @@ html:not(.dark) .site-logo--light-mode-on-black,
    outermost element, so the rule asks whatever holds it. */
 @container style(--theme-spacing: compact) {
     .rco-shell {
-        --rco-section-space: clamp(2rem, 4vw, 3.25rem);
+        --rco-section-space: clamp(1.75rem, 3.2vw, 2.5rem);
     }
 }
 
 @container style(--theme-spacing: airy) {
     .rco-shell {
-        --rco-section-space: clamp(3.75rem, 7.5vw, 6.5rem);
+        --rco-section-space: clamp(3rem, 6vw, 5rem);
     }
 }
 
@@ -1081,6 +1190,7 @@ html:not(.dark) .site-logo--light-mode-on-black,
 }
 
 .rco-header-links > li > a,
+.rco-header .capell-submenu__name,
 .rco-header .capell-submenu__toggle {
     align-items: center;
     color: var(--rco-muted);
@@ -1092,6 +1202,15 @@ html:not(.dark) .site-logo--light-mode-on-black,
     white-space: nowrap;
 }
 
+.rco-header .capell-submenu__name {
+    padding-inline-end: 0.25rem;
+}
+
+.rco-header .capell-submenu__name + .capell-submenu > .capell-submenu__toggle {
+    padding-inline: 0.25rem;
+}
+
+.rco-header .capell-submenu__name:is(:hover, :focus-visible, [aria-current]),
 .rco-header .capell-submenu__toggle:hover,
 .rco-header .capell-submenu[open] > .capell-submenu__toggle {
     color: var(--rco-ink);
@@ -1263,15 +1382,7 @@ html:not(.dark) .site-logo--light-mode-on-black,
     margin-inline-end: 0.35rem;
 }
 
-/* The site's own header and footer keep to the column of the sections, with links that are easy to tap and to read. */
-:is(
-    .rco-site-header .capell-product-header__inner,
-    .rco-site-footer .capell-product-footer__inner
-) {
-    max-width: 72rem;
-    padding-inline: 1.5rem;
-}
-
+/* Links in the site's own header and footer are easy to tap and to read. */
 :is(.rco-site-header, .rco-site-footer) :is(a, button) {
     align-items: center;
     min-block-size: 2.75rem;
@@ -1472,15 +1583,6 @@ html:not(.dark) .site-logo--light-mode-on-black,
     width: 100%;
 }
 
-/* A widget of Foundation, such as the first picture with its heading, keeps to that column too. The class is the side
-   space that a widget has unless it takes the whole width. */
-:is(.rco-shell, .rco-shell ~ .capell-layout-main) .widget > .px-\[6\%\] {
-    margin-inline: auto;
-    max-width: 72rem;
-    padding-inline: 1.5rem;
-    width: 100%;
-}
-
 :is(.rco-shell, .rco-shell ~ .capell-layout-main)
     .capell-standard-page-content {
     display: flow-root;
@@ -1506,8 +1608,8 @@ html:not(.dark) .site-logo--light-mode-on-black,
     color: var(--rco-accent);
 }
 
-/* On a phone the title comes before the picture. Text without a title of its own has the picture after it. */
-@media (max-width: 47.999rem) {
+/* Where the two do not fit beside each other, the title comes before the picture. Text without a title of its own has the picture after it. */
+@container capell-page (max-width: 43.999rem) {
     :is(.rco-shell, .rco-shell ~ .capell-layout-main)
         .capell-standard-page-content:has(> img) {
         display: flex;
@@ -1523,7 +1625,7 @@ html:not(.dark) .site-logo--light-mode-on-black,
     :is(.rco-shell, .rco-shell ~ .capell-layout-main)
         .capell-standard-page-content
         > img {
-        margin-block-end: 1.25rem;
+        margin-block: 1.5rem 1.25rem;
         order: 1;
     }
 
@@ -2154,7 +2256,7 @@ html:not(.dark) .site-logo--light-mode-on-black,
 }
 
 .rco-review-rating {
-    color: var(--rco-accent);
+    color: color-mix(in srgb, var(--rco-accent) 90%, var(--rco-ink));
     letter-spacing: 0.1em;
     line-height: 1.2;
 }

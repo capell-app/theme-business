@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Capell\Core\Facades\CapellCore;
 use Capell\Core\Models\Layout;
+use Capell\Core\Models\Media;
 use Capell\Core\Models\Page;
 use Capell\Core\Models\PageUrl;
 use Capell\Core\Models\Theme;
@@ -22,6 +23,7 @@ use Capell\ThemeBusiness\Enums\WidgetComponentEnum;
 use Capell\ThemeBusiness\Support\Demo\BusinessDemoContent;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Lang;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\View;
 
 use function Pest\Laravel\get;
@@ -244,7 +246,7 @@ it('renders each bespoke widget view with real seeded copy and expected content 
     $teamWidget = $creator->bespokeContentWidget('business-team-render-test-1', 'Team render test', WidgetComponentEnum::TeamOnTheRoadCards->value, $teamSection);
 
     expect(view('capell-theme-business::widget.emergency-availability-banner', ['widget' => $availabilityWidget])->render())
-        ->toContain('Fixed price', '12-month guarantee', 'Insured and registered')
+        ->toContain('Fixed price', 'No work without your yes', 'Questions are welcome')
         // This site has no time zone, so its hours are shown without open or closed.
         ->toContain('Mon–Fri 7:30–18:00; Sat 8:00–13:00')
         ->not->toContain('data-opening-hours')
@@ -270,32 +272,32 @@ it('renders each bespoke widget view with real seeded copy and expected content 
         ->not->toContain('capell-app/theme-business');
 
     expect(view('capell-theme-business::widget.accreditation-insurance-strips', ['widget' => $accreditationWidget])->render())
-        ->toContain('Riverside Gas Engineers Register', 'Harbour Guild of Electricians', 'Fair Traders of Riverside', 'is a made up business')
-        ->not->toContain('Gas Safe Registered')->not->toContain('NICEIC')->not->toContain('Which?')->not->toContain('£5m Public Liability')
+        ->toContain('Memberships and insurance', 'is a made up business', 'words in square brackets')
+        ->not->toContain('Gas Safe Registered')->not->toContain('NICEIC')->not->toContain('Which?')
         ->toContain('class="rco-strip-caption"')
         ->not->toContain('capell-app/theme-business');
 
-    // The caption is a plain sentence-case line, not a tracked uppercase label.
+    // Outcome: visitors read the caption as a plain sentence-case line, not as a tracked uppercase label.
     $captionRule = preg_match('/\.rco-strip-caption\s*\{([^}]*)\}/', (string) file_get_contents(dirname(__DIR__, 2) . '/resources/css/theme-business.css'), $matches) === 1 ? $matches[1] : '';
     expect($captionRule)->not->toBe('')
         ->and($captionRule)->not->toContain('text-transform')
         ->and($captionRule)->not->toContain('letter-spacing');
 
     expect(view('capell-theme-business::widget.review-proof-wall', ['widget' => $reviewWidget])->render())
-        ->toContain('Priya N.')
+        ->toContain('[')
         ->not->toContain('"@type":"AggregateRating"')
-        ->toContain('aria-label="5 out of 5"')
+        ->not->toContain('out of 5')
         ->not->toContain('capell-app/theme-business');
 
     expect(view('capell-theme-business::widget.team-on-the-road-cards', ['widget' => $teamWidget])->render())
-        ->toContain('Daniel Okafor', 'most of them on boilers')
+        ->toContain('Daniel Okafor')
         ->not->toContain('Gas Safe registered')->not->toContain('NICEIC')->not->toContain('capell-app/theme-business');
 
     $teamCredentials = callOutSectionOfType($demoContent->sectionCopy('detail'), 'team-on-the-road-cards');
     $teamCredentialsWidget = $creator->bespokeContentWidget('business-team-credentials-render-test-1', 'Team credentials render test', WidgetComponentEnum::TeamOnTheRoadCards->value, $teamCredentials);
 
     expect(view('capell-theme-business::widget.team-on-the-road-cards', ['widget' => $teamCredentialsWidget])->render())
-        ->toContain('Riverside Gas Engineers Register', 'First aid training')
+        ->toContain('Burst pipes', 'Night call-outs')
         ->not->toContain('Gas Safe Registered')->not->toContain('NICEIC')->not->toContain('City &amp; Guilds')->not->toContain('18th Edition Wiring Regulations');
 
     CapellCore::clearPackages();
@@ -495,6 +497,39 @@ it('seeds real Layout containers and a page-content Widget through ThemeDemoPage
     resolve(ThemeRegistry::class)->reset();
 });
 
+it('says what the photograph of every sample page shows, in each language of the site', function (): void {
+    bootBusinessThemeForBespokeWidgetTests();
+    Storage::fake('public');
+    config(['media-library.disk_name' => 'public']);
+
+    ThemeDemoPageInstaller::run(
+        data: new ThemeDemoInstallData(siteNames: ['Described pictures'], languageCodes: ['en', 'de'], baseUrl: 'https://business.pictures.test'),
+        themeKey: BusinessThemeServiceProvider::THEME_KEY,
+        themeName: 'Trades and Local Services',
+        contentProvider: new BusinessDemoContent,
+    );
+
+    $pages = Page::query()->with('translations')->where('meta->theme_demo->theme_key', BusinessThemeServiceProvider::THEME_KEY)->get()->keyBy('id');
+    $pictures = Media::query()->with('translations')->where('model_type', (new Page)->getMorphClass())->whereIn('model_id', $pages->keys())->get();
+    $undescribed = [];
+
+    foreach ($pictures as $picture) {
+        $page = $pages->get($picture->model_id);
+
+        foreach ($page->translations ?? [] as $translation) {
+            if (blank($picture->getAltText($translation->language_id))) {
+                $undescribed[] = $page?->name . ': ' . $picture->file_name;
+            }
+        }
+    }
+
+    expect($undescribed)->toBe([])
+        ->and($pictures)->not->toBeEmpty();
+
+    CapellCore::clearPackages();
+    resolve(ThemeRegistry::class)->reset();
+});
+
 it('throws a clear error naming the missing key when a widget references an unregistered bespoke component', function (): void {
     bootBusinessThemeForBespokeWidgetTests();
 
@@ -552,10 +587,10 @@ it('opens the seeded homepage with one h1 in the hero, a photograph beside it an
         ->and(trim($image->getAttribute('alt')))->not->toBe('')
         ->and($image->getAttribute('loading'))->not->toBe('lazy');
 
-    // Quote, call and the reviews each resolve to a real destination.
+    // Quote and call each resolve to a real destination.
     $links = $page->count($hero . '//a[@href and @href!="#" and normalize-space(.)!=""]');
 
-    expect($links)->toBe(3)
+    expect($links)->toBe(2)
         ->and($page->count($hero . '//a[@href="#"]'))->toBe(0)
         ->and($html)->not->toContain('href="#"')
         ->not->toContain('capell-app/theme-business')
@@ -610,7 +645,7 @@ it('draws the picture that the owner chose in place of the one from the sample, 
     );
     $image = new RenderedHtml(view('capell-theme-business::widget.hero-opening', ['widget' => $widget])->render())->element('//img');
 
-    expect(str_ends_with((string) $image->getAttribute('src'), $address))->toBeTrue()
+    expect(str_ends_with($image->getAttribute('src'), $address))->toBeTrue()
         ->and($image->getAttribute('alt'))->toBe($address === '/sample/pipe.webp' ? 'A pipe' : '');
 
     CapellCore::clearPackages();

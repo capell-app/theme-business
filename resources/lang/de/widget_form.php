@@ -11,7 +11,7 @@ return [
     'back' => 'Weg zurück',
     'back_label' => 'Text des Links zurück',
     'back_link' => 'Seite, zu der er führt',
-    'link_invalid' => 'Beginnen Sie den Link mit / für eine Seite dieser Website oder mit https:// für eine andere.',
+    'link_invalid' => 'Beginnen Sie den Link mit / für eine Seite dieser Website, https:// für eine andere, mailto: für eine E-Mail-Adresse oder tel: für eine Telefonnummer.',
     'phone' => 'Telefonnummer',
     'phone_and_email' => 'Telefon und E-Mail',
     'email' => 'E-Mail-Adresse',

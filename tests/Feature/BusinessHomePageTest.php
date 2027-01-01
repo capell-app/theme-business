@@ -279,10 +279,12 @@ it('opens a menu item with pages under it as one disclosure, and drops unsafe ad
         $path = '//details[@class="' . $menu . '"]';
 
         expect($header->count($path))->toBe(1)
-            ->and(trim($header->element($path . '/summary')->textContent))->toBe('Services')
+            // Its name is the link to its own page. The arrow beside it opens the list, and says so to a screen reader.
+            ->and(trim($header->element($path . '/preceding-sibling::a[@href="/services"]')->textContent))->toBe('Services')
+            ->and(trim($header->element($path . '/summary')->textContent))->toBe('')
+            ->and($header->element($path . '/summary')->getAttribute('aria-label'))->toBe('More under Services')
             ->and($header->count($path . '//a[@href="/prices"]'))->toBe(1)
-            // The item's own page stays reachable, because its label now opens the menu.
-            ->and($header->count($path . '//a[@href="/services"]'))->toBe(1)
+            ->and($header->count($path . '//a[@href="/services"]'))->toBe(0)
             ->and($header->count($path . '//a[contains(@href, "javascript")]'))->toBe(0);
     }
 });

@@ -1,6 +1,45 @@
 @import '../../../theme-foundation/resources/css/theme/chrome.css';
 @import '../../../theme-foundation/resources/css/theme/error-recovery.css';
 @import '../../../theme-foundation/resources/css/theme/site-chrome.css';
+@import '../../../theme-foundation/resources/css/theme/site-column.css';
+
+body:has(.rco-shell) {
+    --site-column: 72rem;
+    --site-gutter: 1.5rem;
+}
+
+/* The whole page has one ground, also where Foundation or another package draws: the opening, a page's text, search. */
+body:has(.rco-shell) {
+    --foundation-page-bg: var(--site-light-page, var(--theme-surface, #ffffff));
+    --foundation-surface-bg: var(--foundation-page-bg);
+    --foundation-card-bg: var(--foundation-page-bg);
+    --foundation-muted-bg: color-mix(
+        in srgb,
+        var(--foundation-heading-fg) 6%,
+        var(--foundation-page-bg)
+    );
+    --foundation-heading-fg: var(--theme-foreground, #1c2430);
+    --foundation-body-fg: var(--foundation-heading-fg);
+    --foundation-muted-fg: color-mix(
+        in srgb,
+        var(--foundation-heading-fg) 76%,
+        var(--foundation-page-bg)
+    );
+    --foundation-border: color-mix(
+        in srgb,
+        var(--foundation-heading-fg) 18%,
+        var(--foundation-page-bg)
+    );
+    --foundation-primary-action: var(--theme-accent);
+    --foundation-primary-action-fg: var(--foundation-page-bg);
+}
+
+.dark body:has(.rco-shell) {
+    --foundation-page-bg: var(--site-dark-page, oklch(16% 0.018 255));
+    --foundation-heading-fg: oklch(96% 0.01 80);
+    --foundation-primary-action: oklch(78% 0.16 70);
+    --foundation-primary-action-fg: oklch(18% 0.025 65);
+}
 
 /* Business — for quote-led trades and local services. One bold element: an
    ink band, like the livery on a van, that carries the opening hours and the
@@ -42,7 +81,7 @@
         var(--rco-band)
     );
     --rco-radius: 0.65rem;
-    --rco-section-space: clamp(2.75rem, 5.5vw, 4.5rem);
+    --rco-section-space: clamp(2.25rem, 4.2vw, 3.25rem);
     --rco-ease: cubic-bezier(0.2, 0.9, 0.25, 1);
     background: var(--rco-surface);
     color: var(--rco-ink);
@@ -79,13 +118,13 @@
    outermost element, so the rule asks whatever holds it. */
 @container style(--theme-spacing: compact) {
     .rco-shell {
-        --rco-section-space: clamp(2rem, 4vw, 3.25rem);
+        --rco-section-space: clamp(1.75rem, 3.2vw, 2.5rem);
     }
 }
 
 @container style(--theme-spacing: airy) {
     .rco-shell {
-        --rco-section-space: clamp(3.75rem, 7.5vw, 6.5rem);
+        --rco-section-space: clamp(3rem, 6vw, 5rem);
     }
 }
 
@@ -223,6 +262,7 @@
 }
 
 .rco-header-links > li > a,
+.rco-header .capell-submenu__name,
 .rco-header .capell-submenu__toggle {
     align-items: center;
     color: var(--rco-muted);
@@ -234,6 +274,15 @@
     white-space: nowrap;
 }
 
+.rco-header .capell-submenu__name {
+    padding-inline-end: 0.25rem;
+}
+
+.rco-header .capell-submenu__name + .capell-submenu > .capell-submenu__toggle {
+    padding-inline: 0.25rem;
+}
+
+.rco-header .capell-submenu__name:is(:hover, :focus-visible, [aria-current]),
 .rco-header .capell-submenu__toggle:hover,
 .rco-header .capell-submenu[open] > .capell-submenu__toggle {
     color: var(--rco-ink);
@@ -405,15 +454,7 @@
     margin-inline-end: 0.35rem;
 }
 
-/* The site's own header and footer keep to the column of the sections, with links that are easy to tap and to read. */
-:is(
-    .rco-site-header .capell-product-header__inner,
-    .rco-site-footer .capell-product-footer__inner
-) {
-    max-width: 72rem;
-    padding-inline: 1.5rem;
-}
-
+/* Links in the site's own header and footer are easy to tap and to read. */
 :is(.rco-site-header, .rco-site-footer) :is(a, button) {
     align-items: center;
     min-block-size: 2.75rem;
@@ -614,15 +655,6 @@
     width: 100%;
 }
 
-/* A widget of Foundation, such as the first picture with its heading, keeps to that column too. The class is the side
-   space that a widget has unless it takes the whole width. */
-:is(.rco-shell, .rco-shell ~ .capell-layout-main) .widget > .px-\[6\%\] {
-    margin-inline: auto;
-    max-width: 72rem;
-    padding-inline: 1.5rem;
-    width: 100%;
-}
-
 :is(.rco-shell, .rco-shell ~ .capell-layout-main)
     .capell-standard-page-content {
     display: flow-root;
@@ -648,8 +680,8 @@
     color: var(--rco-accent);
 }
 
-/* On a phone the title comes before the picture. Text without a title of its own has the picture after it. */
-@media (max-width: 47.999rem) {
+/* Where the two do not fit beside each other, the title comes before the picture. Text without a title of its own has the picture after it. */
+@container capell-page (max-width: 43.999rem) {
     :is(.rco-shell, .rco-shell ~ .capell-layout-main)
         .capell-standard-page-content:has(> img) {
         display: flex;
@@ -665,7 +697,7 @@
     :is(.rco-shell, .rco-shell ~ .capell-layout-main)
         .capell-standard-page-content
         > img {
-        margin-block-end: 1.25rem;
+        margin-block: 1.5rem 1.25rem;
         order: 1;
     }
 
@@ -1296,7 +1328,7 @@
 }
 
 .rco-review-rating {
-    color: var(--rco-accent);
+    color: color-mix(in srgb, var(--rco-accent) 90%, var(--rco-ink));
     letter-spacing: 0.1em;
     line-height: 1.2;
 }

@@ -11,7 +11,7 @@ return [
     'back' => 'Way back',
     'back_label' => 'Text of the link back',
     'back_link' => 'Page it goes back to',
-    'link_invalid' => 'Start the link with / for a page on this site, or with https:// for another site.',
+    'link_invalid' => 'Start the link with / for a page on this site, https:// for another site, mailto: for an email address or tel: for a telephone number.',
     'phone' => 'Phone number',
     'phone_and_email' => 'Phone and email',
     'email' => 'Email address',

@@ -20,6 +20,7 @@ use Capell\FoundationTheme\Support\Providers\AbstractThemeServiceProvider;
 use Capell\FoundationTheme\Support\Providers\RegistersLayoutNativeThemeDefaults;
 use Capell\FoundationTheme\Support\Providers\RegistersWidgetPickerCopy;
 use Capell\LayoutBuilder\Contracts\Extenders\WidgetContentExtender;
+use Capell\LayoutBuilder\Enums\WidgetGeneralFieldEnum;
 use Capell\ThemeBusiness\Enums\WidgetComponentEnum;
 use Capell\ThemeBusiness\Filament\Extenders\BusinessWidgetContentExtender;
 use Capell\ThemeBusiness\Providers\ConsoleServiceProvider;
@@ -125,6 +126,7 @@ final class BusinessThemeServiceProvider extends AbstractThemeServiceProvider
             assets: ['css' => PackagedThemeStylesheet::publicPath(self::THEME_KEY)],
             runtime: FrontendRuntime::Blade,
             frontend: [
+                'colourUses' => ['primaryColor' => 'capell-theme-business::theme.primary_colour_use'],
                 'runtime' => ['uses_foundation_script' => true],
                 'editor' => StandardThemeEditorSchema::withExtraTokens(
                     groups: ['identity' => ['availabilityEmphasis']],
@@ -150,7 +152,7 @@ final class BusinessThemeServiceProvider extends AbstractThemeServiceProvider
     {
         $this->loadTranslationsFrom(__DIR__ . '/../resources/lang', 'capell-theme-business');
 
-        $this->registerWidgetPickerCopy('capell-theme-business', 'Business', array_column(WidgetComponentEnum::cases(), 'value', 'name'), static fn (string $key, string $field): mixed => trans('capell-theme-business::widget_picker.' . $key . '.' . $field), array_combine(array_column(WidgetComponentEnum::cases(), 'name'), array_map(static fn (WidgetComponentEnum $widget): string => $widget->icon(), WidgetComponentEnum::cases())));
+        $this->registerWidgetPickerCopy('capell-theme-business', 'Business', array_column(WidgetComponentEnum::cases(), 'value', 'name'), static fn (string $key, string $field): mixed => trans('capell-theme-business::widget_picker.' . $key . '.' . $field), array_combine(array_column(WidgetComponentEnum::cases(), 'name'), array_map(static fn (WidgetComponentEnum $widget): string => $widget->icon(), WidgetComponentEnum::cases())), [WidgetComponentEnum::Hero->value => [WidgetGeneralFieldEnum::Picture]]);
 
         // See RegistersLayoutNativeThemeDefaults::registerThemeViewNamespace()'s
         // docblock for why this theme needs both a plain view namespace AND
